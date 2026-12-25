@@ -1,0 +1,165 @@
+<!-- ================= GO 10 - REPAIRED - LOGO EVERYWHERE - SPINNING - NO CUT ================= -->
+<section id="go10-music" style="background:#000; border:3px solid #ffd400; border-radius:22px; padding:0; margin:12px 6px; font-family:Arial,sans-serif; box-shadow:0 0 22px #ffd400aa; animation:go10Pulse 2.2s infinite; overflow:hidden;">
+<style>
+@keyframes go10Pulse{0%{box-shadow:0 0 12px #ffd400aa}50%{box-shadow:0 0 28px #ffd400}100%{box-shadow:0 0 12px #ffd400aa}}
+@keyframes go10DotBlink{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes go10Spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+.go10-head{background:#2a2300; padding:12px 12px; display:flex; justify-content:space-between; align-items:center; gap:10px;}
+.go10-head-left{display:flex; align-items:center; gap:10px;}
+.go10-head-logo{width:62px; height:62px; border-radius:50%; border:3px solid #ffd400; object-fit:cover; box-shadow:0 0 12px #ffd400; animation:go10Spin 12s linear infinite; flex-shrink:0;}
+.go10-title{color:#ffd400; font-weight:900; font-size:18px; line-height:1.2; text-transform:uppercase; margin:0;}
+.go10-live{background:#ffd400; color:#000; border-radius:10px; padding:8px 10px; font-weight:900; font-size:13px; line-height:1.2; text-align:center; white-space:nowrap;}
+.go10-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:12px 10px;}
+.go10-card{background:#000; border:2.2px solid #ffd400; border-radius:16px; padding:16px 8px; text-align:center; cursor:pointer; text-decoration:none; display:block;}
+.go10-card.teal{border-color:#00e5d4;}
+.go10-card-logo{width:48px; height:48px; border-radius:50%; border:2px solid #ffd400; object-fit:cover; box-shadow:0 0 10px #ffd400; animation:go10Spin 10s linear infinite; margin:0 auto 6px;}
+.go10-icon{font-size:42px; line-height:1;}
+.go10-cname{color:#ffd400; font-weight:900; font-size:17px; line-height:1.25; text-transform:uppercase; margin:8px 0 4px;}
+.go10-card.teal .go10-cname{color:#00e5d4;}
+.go10-csub{color:#fff; font-weight:700; font-size:13px; margin:0; line-height:1.3;}
+.go10-detail{background:#111; border:1.8px solid #ffd400; border-radius:14px; padding:10px 10px; margin:0 10px 10px; display:none;}
+.go10-detail.show{display:block;}
+.go10-detail b{color:#ffd400;}
+.go10-detail p{color:#fff; font-size:13px; line-height:1.45; margin:4px 0;}
+.go10-detail-head{display:flex; align-items:center; gap:8px;}
+.go10-detail-logo{width:38px; height:38px; border-radius:50%; border:2px solid #ffd400; object-fit:cover; flex-shrink:0;}
+.go10-watch{background:#ff0000; color:#fff; border:none; border-radius:10px; font-weight:900; font-size:13px; padding:8px 12px; cursor:pointer; margin-top:8px;}
+.go10-foot{color:#fff; text-align:center; font-size:12px; font-weight:700; padding:0 8px 12px; text-transform:uppercase; display:flex; align-items:center; justify-content:center; gap:8px;}
+.go10-foot-logo{width:28px; height:28px; border-radius:50%; border:2px solid #ffd400; object-fit:cover;}
+.go10-dot{display:inline-block; width:12px; height:12px; background:#ffd400; border-radius:50%; margin-right:6px; animation:go10DotBlink 1s infinite; vertical-align:middle;}
+</style>
+
+<div class="go10-head">
+  <div class="go10-head-left">
+    <img src="etine-logo.jpg" alt="Etine Logo" class="go10-head-logo">
+    <div class="go10-title">🎵 NYAGBO MUSIC &<br>CULTURE - YOUTUBE -<br>RESTORED</div>
+  </div>
+  <div class="go10-live">YOUTUBE •<br>CULTURE •<br>LIVE</div>
+</div>
+
+<div class="go10-grid">
+  <!-- 1 - KEBISI - YOUR LINK - DO NOT CHANGE - NO CUT -->
+  <a class="go10-card" href="https://youtube.com/@globalcitizens2023?si=-PlJTgvG9yd-Hj_d" target="_blank">
+    <img src="etine-logo.jpg" class="go10-card-logo">
+    <div class="go10-icon">🎵</div>
+    <div class="go10-cname">Kebisi Music<br>YouTube</div>
+    <p class="go10-csub">Click to Watch</p>
+  </a>
+
+  <!-- 2 - NYAGBO CULTURE - SEARCHED - NO CUT -->
+  <div class="go10-card teal" onclick="go10Open('culture')">
+    <img src="etine-logo.jpg" class="go10-card-logo">
+    <div class="go10-icon">🏔️</div>
+    <div class="go10-cname">Nyagbo Culture</div>
+    <p class="go10-csub">Tradition & Dance</p>
+  </div>
+
+  <!-- 3 - TUTRUGBU SONGS - SEARCHED - NO CUT -->
+  <div class="go10-card" onclick="go10Open('songs')">
+    <img src="etine-logo.jpg" class="go10-card-logo">
+    <div class="go10-icon">🎶</div>
+    <div class="go10-cname">Tutrugbu Songs<br>& Proverbs</div>
+    <p class="go10-csub">Learn & Sing</p>
+  </div>
+
+  <!-- 4 - TUTRUGBU ACTIVITIES - SEARCHED - NO CUT -->
+  <div class="go10-card teal" onclick="go10Open('festival')">
+    <img src="etine-logo.jpg" class="go10-card-logo">
+    <div class="go10-icon">🥁</div>
+    <div class="go10-cname">Tutrugbu Activities<br>& Festivals</div>
+    <p class="go10-csub">Festival & Drums</p>
+  </div>
+</div>
+
+<!-- DETAILS - SEARCHED RESULTS - NO CUT -->
+<div id="go10-culture" class="go10-detail">
+  <div class="go10-detail-head"><img src="etine-logo.jpg" class="go10-detail-logo"><b>🏔️ NYAGBO CULTURE - Tradition & Dance - Searched</b></div>
+  <p>• <b>Borborbor Dance</b> - ADUWODZI BORBORBOR GROUP - Nyagbo Traditional Area - women dey dance with white handkerchief, orange wrap, yellow headband, live drumming + horn.</p>
+  <p>• <b>Apadza War Songs</b> - Nyagbo Sroe - men in smock, red beret, staff, chant together.</p>
+  <p>• <b>Bobobo Dance</b> - Bending down dance - Ewe + Nyagbo, Logba, Tafi, Avatime dey do am.</p>
+  <p>• <b>Durbar of Chiefs, Child-naming, Funeral practices, Storytelling</b> - Nyagbo Documentation Project.</p>
+  <button class="go10-watch" onclick="window.open('https://www.youtube.com/results?search_query=Nyagbo+Culture+Borborbor+Apadza+Dance','_blank')">▶ WATCH ON YOUTUBE</button>
+</div>
+
+<div id="go10-songs" class="go10-detail">
+  <div class="go10-detail-head"><img src="etine-logo.jpg" class="go10-detail-logo"><b>🎶 TUTRUGBU SONGS & PROVERBS - Learn & Sing - Searched</b></div>
+  <p>• <b>Tutrugbu</b> na language of Nyagbo - People na <b>Batrugbu</b> - 4,405 speakers - Ghana-Togo Mountain language.</p>
+  <p>• <b>Book:</b> <i>Tutrugbu (Nyangbo) Language and Culture</i> - James Essegbey - 382 pages - first comprehensive description.</p>
+  <p>• <b>Proverbs inside songs:</b> Ewe / Tutrugbu songs carry proverbs - e.g. "Human being is like deep river" - "Be afraid of human being and play with snake."</p>
+  <p>• <b>Learn:</b> Tone dey show tense - ATR vowel harmony - Sing + Learn together.</p>
+  <button class="go10-watch" onclick="window.open('https://www.youtube.com/results?search_query=Tutrugbu+Nyagbo+Songs+Proverbs','_blank')">▶ WATCH ON YOUTUBE</button>
+</div>
+
+<div id="go10-festival" class="go10-detail">
+  <div class="go10-detail-head"><img src="etine-logo.jpg" class="go10-detail-logo"><b>🥁 TUTRUGBU ACTIVITIES & FESTIVALS - Festival & Drums - Searched</b></div>
+  <p>• <b>Nyagbo-Konda Easter 2026</b> - Libation in Tutrugbu language - elder dey chant with bowl, crowd dey listen.</p>
+  <p>• <b>Festival Drums</b> - Apadza war drums, Asafo funeral rite, Borborbor drums - drums dey talk.</p>
+  <p>• <b>Activities:</b> Durbar, Naming ceremony, Funeral, Storytelling, Farming festival, Football, Reunion.</p>
+  <button class="go10-watch" onclick="window.open('https://www.youtube.com/results?search_query=Nyagbo+Konda+Easter+Festival+Drums+Tutrugbu','_blank')">▶ WATCH ON YOUTUBE</button>
+</div>
+
+<div class="go10-foot"><img src="etine-logo.jpg" class="go10-foot-logo"><span><span class="go10-dot"></span>NYAGBO MUSIC & CULTURE - YOUTUBE - RESTORED - ONE HEAD - EDIT HIDDEN - PICTURE TECH</span></div>
+
+<script>
+function go10Open(name){
+  ['culture','songs','festival'].forEach(function(id){
+    document.getElementById('go10-' + id).classList.remove('show');
+  });
+  var el = document.getElementById('go10-' + name);
+  if(el) el.classList.add('show');
+  el.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+</script>
+</section>
+<!-- ================= END GO 10 - REPAIRED - NO CUT ================= -->
+
+<!-- ================= CALENDAR - SAME AS OTHERS - GO10 - PASTE FOR BOTTOM ================= -->
+<section id="go-cal" style="background:#000; border:3px solid #00e5d4; border-radius:22px; padding:12px; margin:12px 6px; font-family:Arial,sans-serif; box-shadow:0 0 22px #00e5d4aa; overflow:hidden;">
+<style>
+@keyframes goCalSpin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+.go-cal-logo{width:62px; height:62px; border-radius:50%; border:3px solid #00e5d4; object-fit:cover; box-shadow:0 0 12px #00e5d4; animation:goCalSpin 12s linear infinite; margin:0 auto 8px; display:block;}
+.go-cal-title{color:#00e5d4; text-align:center; font-weight:900; font-size:20px; text-transform:uppercase; margin:0 0 4px;}
+.go-cal-date{color:#fff; text-align:center; font-weight:800; font-size:14px; margin:0 0 10px;}
+.go-cal-nav{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:10px;}
+.go-cal-nav button{background:#022a21; color:#00e5d4; border:2px solid #00e5d4; border-radius:12px; padding:10px 6px; font-weight:900; font-size:14px; cursor:pointer;}
+.go-cal-nav button:nth-child(2){background:#00e5d4; color:#000;}
+.go-cal-grid{display:grid; grid-template-columns:repeat(7,1fr); gap:5px; text-align:center;}
+.go-cal-day{color:#00e5d4; font-weight:900; font-size:13px; padding:6px 0;}
+.go-cal-cell{background:#111; color:#fff; font-weight:800; font-size:14px; padding:10px 0; border-radius:10px; border:1px solid #333;}
+.go-cal-cell.today{background:#00e5d4; color:#000; border-color:#00e5d4; box-shadow:0 0 10px #00e5d4;}
+.go-cal-cell.dim{opacity:.35;}
+.go-cal-foot{color:#fff; text-align:center; font-size:12px; font-weight:700; margin-top:10px; text-transform:uppercase; display:flex; align-items:center; justify-content:center; gap:6px;}
+.go-cal-foot-logo{width:28px; height:28px; border-radius:50%; border:2px solid #00e5d4; object-fit:cover;}
+</style>
+<img src="etine-logo.jpg" alt="Etine Logo" class="go-cal-logo">
+<div class="go-cal-title">📅 ETINE CALENDAR — LIVE — GMT — ONE HEAD</div>
+<div class="go-cal-date" id="go-cal-today">--</div>
+<div class="go-cal-nav">
+  <button onclick="goCalMove(-1)">◀ Prev</button>
+  <button onclick="goCalToday()">Today</button>
+  <button onclick="goCalMove(1)">Next ▶</button>
+</div>
+<div class="go-cal-grid" id="go-cal-grid"></div>
+<div class="go-cal-foot"><img src="etine-logo.jpg" class="go-cal-foot-logo"><span>CALENDAR - NYAGBO - ONE HEAD - EDIT HIDDEN - PICTURE TECH</span></div>
+<script>
+var goCalView = new Date();
+var goCalNow = new Date();
+function goCalRender(){
+  var y = goCalView.getFullYear(), m = goCalView.getMonth();
+  var months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  document.getElementById('go-cal-today').textContent = months[m] + " " + y + " — Today: " + goCalNow.toUTCString().slice(0,16) + " — GMT";
+  var grid = document.getElementById('go-cal-grid');
+  grid.innerHTML = '';
+  ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach(function(d){ var h=document.createElement('div'); h.className='go-cal-day'; h.textContent=d; grid.appendChild(h); });
+  var first = new Date(y, m, 1).getDay();
+  var days = new Date(y, m+1, 0).getDate();
+  var prevDays = new Date(y, m, 0).getDate();
+  for(var i=first-1;i>=0;i--){ var c=document.createElement('div'); c.className='go-cal-cell dim'; c.textContent=prevDays-i; grid.appendChild(c); }
+  for(var d=1;d<=days;d++){ var cell=document.createElement('div'); cell.className='go-cal-cell'; cell.textContent=d; if(d===goCalNow.getDate() && m===goCalNow.getMonth() && y===goCalNow.getFullYear()) cell.classList.add('today'); grid.appendChild(cell); }
+}
+function goCalMove(n){ goCalView.setMonth(goCalView.getMonth()+n); goCalRender(); }
+function goCalToday(){ goCalView = new Date(); goCalRender(); }
+goCalRender();
+</script>
+</section>
+<!-- ================= END CALENDAR - GO10 ================= -->
