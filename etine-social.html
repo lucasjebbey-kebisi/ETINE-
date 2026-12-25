@@ -13,8 +13,10 @@
 .top a{background:#fff;color:#000;text-decoration:none;padding:14px 20px;border-radius:26px;font-weight:900}
 .hero{max-width:1200px;margin:14px auto;text-align:center;padding:22px 14px;border:3px solid #00ff66;border-radius:18px;background:#021a1a;box-shadow:0 0 25px #00ff66}
 .hero h1{color:#00ff66;font-size:30px;margin:6px 0}.hero p{font-weight:900;line-height:1.6}
-.counters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.counter{background:#000;border:2px solid #FFD700;color:#FFD700;padding:10px 14px;border-radius:20px;font-weight:900}
-.jump{max-width:1200px;margin:14px auto;display:flex;gap:10px;flex-wrap:wrap}.jump button{border:none;padding:14px 20px;border-radius:26px;font-weight:900;cursor:pointer;font-size:16px}
+.counters{display:grid;grid-template-columns:1fr 1fr;gap:8px}.counter{background:#000;border:2px solid #FFD700;color:#FFD700;padding:10px 14px;border-radius:20px;font-weight:900;text-align:center}.counter:first-child{grid-column:1/-1}
+.jump{max-width:1200px;margin:14px auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}.jump button{border:none;padding:14px 10px;border-radius:26px;font-weight:900;cursor:pointer;font-size:16px;width:100%}
+.profileBtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:520px;margin-top:12px}
+.profileBtns>*{text-align:center;width:100%}.profileBtns>*:last-child{grid-column:1/-1}
 .red{background:#ff2d2d;color:#fff}.white{background:#fff;color:#000}.gold{background:#FFD700;color:#000}.green{background:#00ff66;color:#000}
 .page{max-width:1200px;margin:0 auto;background:#000;border:3px solid #00c2a8;border-radius:18px;overflow:hidden}
 .page h2{color:#00ff66;margin:14px}.page>p{color:#a8e8e0;font-size:13px;margin:0 14px 8px}
@@ -25,7 +27,7 @@
 .section input,.section textarea{width:100%;padding:14px;border:2px solid #00c2a8;border-radius:10px;margin-top:8px;background:#000;color:#fff;font-size:16px;font-weight:700}
 .btn{width:100%;border:none;padding:14px;border-radius:20px;font-weight:900;cursor:pointer;margin-top:8px;background:#1877f2;color:#fff;font-size:16px}
 .btn.gold{background:#FFD700;color:#000}.btn.dark{background:#042525;color:#00e5ff;border:1px solid #00c2a8}.btn.green{background:#00ff66;color:#000}
-.groups{display:flex;gap:8px;flex-wrap:wrap}.groups button{background:#000;color:#fff;border:2px solid #FFD700;padding:12px 16px;border-radius:20px;font-weight:900;cursor:pointer}
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:8px}.groups button{background:#000;color:#fff;border:2px solid #FFD700;padding:12px 10px;border-radius:20px;font-weight:900;cursor:pointer;width:100%}
 .groups button.active{background:#FFD700;color:#000}
 .post{margin-top:12px;border-top:1px solid #1a3a3a;padding-top:12px}.post-img{width:100%;border-radius:10px;margin:8px 0}
 .action-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
@@ -58,12 +60,12 @@
 <div id="etineProfileBox" style="width:140px;height:140px;border-radius:50%;border:5px solid #00c2a8;background:#1877f2;display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:900;overflow:hidden">K</div>
 <h1 id="etineProfileName" style="margin:10px 0 2px;font-size:26px;color:#00ff66">Kebisi Intn'l</h1>
 <div id="etineProfileBio" style="font-size:14px;font-weight:700">Your City • Your Country • From Nyagbo To The World</div>
-<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px">
-<label style="background:#1877f2;padding:11px 16px;border-radius:20px;font-weight:900;cursor:pointer">📷 Profile Picture<input type="file" accept="image/*" onchange="etineChangePic(this,'profile')" style="display:none"></label>
-<label style="background:#FFD700;color:#000;padding:11px 16px;border-radius:20px;font-weight:900;cursor:pointer">🌍 Cover Picture<input type="file" accept="image/*" onchange="etineChangePic(this,'cover')" style="display:none"></label>
-<button onclick="etineEditProfile()" style="background:#000;color:#00e5ff;border:1px solid #00c2a8;padding:11px 16px;border-radius:20px;font-weight:900">✏️ Edit Profile</button>
-<button onclick="etineEditBio()" style="background:#000;color:#FFD700;border:1px solid #FFD700;padding:11px 16px;border-radius:20px;font-weight:900">📝 Edit Bio</button>
-<button onclick="etineMyProfile()" style="background:#00ff66;color:#000;border:none;padding:11px 16px;border-radius:20px;font-weight:900">👤 My Profile</button>
+<div class="profileBtns">
+<label style="background:#1877f2;padding:11px 10px;border-radius:20px;font-weight:900;cursor:pointer">📷 Profile Picture<input type="file" accept="image/*" onchange="etineChangePic(this,'profile')" style="display:none"></label>
+<label style="background:#FFD700;color:#000;padding:11px 10px;border-radius:20px;font-weight:900;cursor:pointer">🌍 Cover Picture<input type="file" accept="image/*" onchange="etineChangePic(this,'cover')" style="display:none"></label>
+<button onclick="etineEditProfile()" style="background:#000;color:#00e5ff;border:1px solid #00c2a8;padding:11px 10px;border-radius:20px;font-weight:900">✏️ Edit Profile</button>
+<button onclick="etineEditBio()" style="background:#000;color:#FFD700;border:1px solid #FFD700;padding:11px 10px;border-radius:20px;font-weight:900">📝 Edit Bio</button>
+<button onclick="etineMyProfile()" style="background:#00ff66;color:#000;border:none;padding:11px 10px;border-radius:20px;font-weight:900">👤 My Profile</button>
 </div></div></div>
 
 <div class="section"><h3>🌍 Global Groups</h3><div class="groups" id="groups"></div></div>
@@ -194,8 +196,11 @@ window.etineLoginCloud=async()=>{
  if(!id||!pin)return alert('Type WhatsApp/Exact Name + your Password');
  if(!users.length)return alert('Cloud still loading, wait small then try again');
  const wa=cleanWa(id);
- const u=(wa.length>6&&users.find(x=>cleanWa(x.wa)===wa))
-       ||users.find(x=>(x.nameLower||String(x.name||'').toLowerCase())===id.toLowerCase());
+ const matches=users.filter(x=>(wa.length>6&&cleanWa(x.wa)===wa)
+       ||(x.nameLower||String(x.name||'').toLowerCase())===id.toLowerCase());
+ matches.sort((a,b)=>((b.profilePic?2:0)+(b.coverPic?2:0)+(b.pinHash?1:0))
+                    -((a.profilePic?2:0)+(a.coverPic?2:0)+(a.pinHash?1:0)));
+ const u=matches[0];
  if(!u)return alert('❌ Profile not found. Check exact name or WhatsApp number.');
  if(!u.pinHash&&pin.length<6)return alert('First time: create Password of 6 characters or more. No use MoMo PIN');
  const h=await pinHash(pin);
