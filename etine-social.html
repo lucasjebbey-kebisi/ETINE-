@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ETINE SOCIAL - LIVE | Your Village. Your Family. Your World.</title>
 <meta name="description" content="ETINE SOCIAL - LIVE. Profile, Cover, Posts, Friends, Inbox. From Nyagbo To The World.">
-<link rel="canonical" href="https://kebisi-etine.static.hf.space/etine-social.html">
 <meta name="theme-color" content="#00c2a8">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#000;font-family:Arial,sans-serif;color:#fff;padding:10px}
@@ -39,13 +38,13 @@
 </head>
 <body>
 <div class="top"><b>ETINE AI LAB <span>● LIVE</span></b><a href="index.html">← Back To Home</a></div>
-<div class="hero"><div style="font-size:42px">🌍👥</div><h1>ETINE SOCIAL — LIVE</h1>
-<p>YOUR VILLAGE. YOUR FAMILY. YOUR WORLD — LIVE.<br>From Nyagbo To The World 🇬🇭</p>
+<div class="hero"><div style="font-size:42px">🌍👥</div><h1>ETINE SOCIAL - LIVE</h1>
+<p>YOUR VILLAGE. YOUR FAMILY. YOUR WORLD - LIVE.<br>From Nyagbo To The World 🇬🇭</p>
 <div class="counters"><span class="counter">🟢 <span id="etineOnlineCount">1,247</span> Online Now</span><span class="counter">🌍 40+ Countries</span><span class="counter">📚 Literacy For All</span></div></div>
 <div class="jump">
 <button class="red" onclick="go('etineJoinedSocial')">👥 SOCIAL - LIVE</button>
 <button class="white" onclick="go('etineJoinedInbox')">💬 Inbox</button>
-<button class="gold" onclick="go('etineJoinedSignup')">✍️ Sign Up - Free</button>
+<button class="gold" onclick="go('etineJoinedSignup')">✍️ Sign Up / Login</button>
 <button class="green" onclick="go('etineWeatherBox')">🌦️ My City Weather</button></div>
 
 <div class="page">
@@ -64,16 +63,16 @@
 <label style="background:#FFD700;color:#000;padding:11px 16px;border-radius:20px;font-weight:900;cursor:pointer">🌍 Cover Picture<input type="file" accept="image/*" onchange="etineChangePic(this,'cover')" style="display:none"></label>
 <button onclick="etineEditProfile()" style="background:#000;color:#00e5ff;border:1px solid #00c2a8;padding:11px 16px;border-radius:20px;font-weight:900">✏️ Edit Profile</button>
 <button onclick="etineEditBio()" style="background:#000;color:#FFD700;border:1px solid #FFD700;padding:11px 16px;border-radius:20px;font-weight:900">📝 Edit Bio</button>
+<button onclick="etineMyProfile()" style="background:#00ff66;color:#000;border:none;padding:11px 16px;border-radius:20px;font-weight:900">👤 My Profile</button>
 </div></div></div>
 
 <div class="section"><h3>🌍 Global Groups</h3><div class="groups" id="groups"></div></div>
-
 <div class="section"><h3>🔎 Search ETINE Social</h3>
 <input id="etineSearchInput" placeholder="Search people, city, country...">
 <button class="btn green" onclick="etineSearchSocial()">🔎 Search</button></div>
 
 <div class="section"><h3>✍️ What's On Your Mind?</h3>
-<input id="etineSocName" placeholder="Your Name — e.g. Kebisi">
+<input id="etineSocName" placeholder="Your Name - e.g. Kebisi">
 <textarea id="etineSocPost" placeholder="What is on your mind? Tag friends like @Ama @Kwame"></textarea>
 <input id="etineSocLocation" placeholder="📍 Your City, Your Country">
 <div id="etinePostPreview" style="display:none"><img id="etinePostImg" style="width:100%;border-radius:10px;margin-top:8px"></div>
@@ -82,16 +81,15 @@
 <p id="etineVoiceText" style="text-align:center;color:#00ff66;font-weight:900"></p>
 <button class="btn" onclick="etinePostToCloud()">📢 Post to the World</button></div>
 
-<div id="etineWeatherBox" class="section"><h3>🌦️ MY CITY WEATHER — LIVE</h3>
+<div id="etineWeatherBox" class="section"><h3>🌦️ MY CITY WEATHER - LIVE</h3>
 <div id="etineWeatherResult" style="font-size:22px;font-weight:900;color:#00ff66">Type your city below.</div>
 <input id="etineWeatherCity" placeholder="e.g. London, New York, Accra">
 <button class="btn green" onclick="etineWeatherByCity()">🔎 Fetch Weather</button>
 <button class="btn" onclick="etineWeatherByLocation()">📍 Use My Location</button></div>
 
-<div class="section"><h3>👥 People On ETINE — Real Sign Ups</h3><div id="etinePeople"><p>Loading people...</p></div></div>
+<div class="section"><h3>👥 People On ETINE - Real Sign Ups</h3><div id="etinePeople"><p>Loading people...</p></div></div>
 <div class="section"><h3>🔔 Friend Requests</h3><div id="etineRequests"><p>No requests yet.</p></div>
 <h3 style="margin-top:16px">✅ My Friends</h3><div id="etineFriends"><p>No friends yet.</p></div></div>
-
 <div class="section"><h3>📰 Live Feed</h3><div id="etineSocFeed"><p>Loading posts...</p></div></div>
 <div class="section"><h3>🔔 Notifications</h3><div id="etineNotifBox"><p>Loading...</p></div></div>
 
@@ -105,12 +103,19 @@
 <input id="etineSignupName" placeholder="Your Name">
 <input id="etineSignupTown" placeholder="Your City">
 <input id="etineSignupCountry" placeholder="Your Country">
-<input id="etineSignupWhats" placeholder="WhatsApp Number (optional)">
+<input id="etineSignupWhats" placeholder="WhatsApp Number - for Login">
+<input id="etineSignupPin" type="password" placeholder="Create Password - 6 characters or more. No use MoMo PIN">
 <label style="display:block;color:#00ff66;border:2px solid #00c2a8;padding:13px;border-radius:10px;font-weight:900;margin-top:8px;cursor:pointer;text-align:center">📷 Add Profile Picture<input type="file" accept="image/*" onchange="etineChangePic(this,'profile')" style="display:none"></label>
 <label style="display:block;color:#FFD700;border:2px solid #FFD700;padding:13px;border-radius:10px;font-weight:900;margin-top:8px;cursor:pointer;text-align:center">🌍 Add Cover Picture<input type="file" accept="image/*" onchange="etineChangePic(this,'cover')" style="display:none"></label>
 <button class="btn gold" onclick="etineSignupCloud()">Sign Up - Free →</button>
+
+<h3 style="margin-top:26px">🔐 I ALREADY HAVE ACCOUNT</h3>
+<p>Use am for GitHub, Hugging Face, or new phone. First time, the Password wey you type here go become your Password. Password must be 6 characters or more. No use your MoMo PIN.</p>
+<input id="etineLoginId" placeholder="Your WhatsApp Number OR Exact Name">
+<input id="etineLoginPin" type="password" placeholder="Your Password - No use MoMo PIN">
+<button class="btn green" onclick="etineLoginCloud()">🔐 Login / Recover My Profile</button>
 <button class="btn dark" onclick="location.href='index.html'">← Back To Home</button></div>
-<p style="text-align:center;font-size:12px;color:#a8e8e0;padding:12px">🇬🇭 ETINE SOCIAL — Your Village. Your Family. Your World.</p>
+<p style="text-align:center;font-size:12px;color:#a8e8e0;padding:12px">🇬🇭 ETINE SOCIAL - Your Village. Your Family. Your World.</p>
 </div>
 
 <script>
@@ -144,6 +149,8 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const showTags=t=>esc(t).replace(/@([\w'-]+)/g,'<b class="tag">@$1</b>');
 const tagsOf=t=>[...new Set((t.match(/@([\w'-]+)/g)||[]).map(x=>x.slice(1)))];
+const cleanWa=s=>String(s||'').replace(/\D/g,'');
+const pinHash=async p=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('etine'+p)))].map(x=>x.toString(16).padStart(2,'0')).join('');
 let myId=localStorage.getItem('etineUserId')||('u-'+Date.now()+'-'+Math.floor(Math.random()*99999));
 localStorage.setItem('etineUserId',myId);
 let me=JSON.parse(localStorage.getItem('etineMe')||'{}'),users=[],requests=[],messages=[],posts=[];
@@ -153,10 +160,14 @@ const myName=()=>me.name||$('etineSocName').value.trim()||$('etineProfileName').
 async function saveMe(extra={}){me={...me,...extra,id:myId,name:extra.name||myName(),updatedAtMs:Date.now()};
  me.nameLower=me.name.toLowerCase();localStorage.setItem('etineMe',JSON.stringify(me));
  await setDoc(doc(db,'etineUsers',myId),me,{merge:true});renderMe();}
-function renderMe(){if(me.name){$('etineProfileName').textContent=me.name;$('etineSocName').value=me.name;}
- if(me.bio)$('etineProfileBio').textContent=me.bio;
- if(me.profilePic)$('etineProfileBox').innerHTML=`<img src="${me.profilePic}" style="width:100%;height:100%;object-fit:cover">`;
- if(me.coverPic){$('etineCoverImg').src=me.coverPic;$('etineCoverImg').style.display='block';$('etineCoverBox').style.display='none';}}
+function renderMe(){
+ if(me.name){$('etineProfileName').textContent=me.name;$('etineSocName').value=me.name;}
+ $('etineProfileBio').textContent=me.bio||[me.town,me.country].filter(Boolean).join(' • ')||'Your City • Your Country • From Nyagbo To The World';
+ if(me.town&&me.country&&!me.bio)$('etineProfileBio').textContent=me.town+' • '+me.country+' • From Nyagbo To The World';
+ $('etineProfileBox').innerHTML=me.profilePic?`<img src="${me.profilePic}" style="width:100%;height:100%;object-fit:cover">`:esc((me.name||'K')[0].toUpperCase());
+ if(me.coverPic){$('etineCoverImg').src=me.coverPic;$('etineCoverImg').style.display='block';$('etineCoverBox').style.display='none';}
+ else{$('etineCoverImg').style.display='none';$('etineCoverBox').style.display='flex';}}
+window.etineMyProfile=()=>{renderMe();scrollTo({top:0,behavior:'smooth'});};
 function compress(file,cb){const img=new Image(),url=URL.createObjectURL(file);
  img.onload=()=>{const s=Math.min(1,800/img.width),c=document.createElement('canvas');
  c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
@@ -169,12 +180,35 @@ window.etineChangePic=(input,type)=>{const f=input.files[0];if(!f)return;compres
  catch(e){alert('❌ '+e.message);}});};
 window.etineEditProfile=async()=>{const n=prompt('Edit Name:',myName());if(n)await saveMe({name:n});};
 window.etineEditBio=async()=>{const b=prompt('Edit Bio:',$('etineProfileBio').textContent);if(b)await saveMe({bio:b});};
-window.etineSignupCloud=async()=>{const n=$('etineSignupName').value.trim();if(!n)return alert('Type your name');
- try{await saveMe({name:n,town:$('etineSignupTown').value.trim(),country:$('etineSignupCountry').value.trim(),wa:$('etineSignupWhats').value.trim()});
- alert('✅ Welcome '+n+'! Everybody can now see you and add you.');}catch(e){alert('❌ '+e.message);}};
+
+window.etineSignupCloud=async()=>{const n=$('etineSignupName').value.trim();
+ const pin=$('etineSignupPin').value.trim();
+ if(!n)return alert('Type your name');
+ if(pin.length<6)return alert('Create Password of 6 characters or more. No use MoMo PIN');
+ try{await saveMe({name:n,town:$('etineSignupTown').value.trim(),country:$('etineSignupCountry').value.trim(),
+  wa:$('etineSignupWhats').value.trim(),pinHash:await pinHash(pin)});
+ alert('✅ Welcome '+n+'! Remember your Password. Everybody can now see you.');}catch(e){alert('❌ '+e.message);}};
+
+window.etineLoginCloud=async()=>{
+ const id=$('etineLoginId').value.trim(),pin=$('etineLoginPin').value.trim();
+ if(!id||!pin)return alert('Type WhatsApp/Exact Name + your Password');
+ if(!users.length)return alert('Cloud still loading, wait small then try again');
+ const wa=cleanWa(id);
+ const u=(wa.length>6&&users.find(x=>cleanWa(x.wa)===wa))
+       ||users.find(x=>(x.nameLower||String(x.name||'').toLowerCase())===id.toLowerCase());
+ if(!u)return alert('❌ Profile not found. Check exact name or WhatsApp number.');
+ if(!u.pinHash&&pin.length<6)return alert('First time: create Password of 6 characters or more. No use MoMo PIN');
+ const h=await pinHash(pin);
+ if(u.pinHash&&u.pinHash!==h)return alert('❌ Wrong Password');
+ myId=u.id;localStorage.setItem('etineUserId',myId);me={...u};
+ localStorage.setItem('etineMe',JSON.stringify(me));
+ if(!u.pinHash)await saveMe({pinHash:h});else renderMe();
+ renderPeople();
+ alert('✅ Welcome back '+me.name+'! Your profile and cover don return.');
+ scrollTo({top:0,behavior:'smooth'});};
 
 async function notify(to,text,type){await addDoc(collection(db,'etineNotifications'),
- {to,from:myName(),text,type,read:false,createdAt:serverTimestamp(),createdAtMs:Date.now()}).catch(()=>{});}
+ {to,toLower:String(to||'').toLowerCase(),from:myName(),text,type,read:false,createdAt:serverTimestamp(),createdAtMs:Date.now()}).catch(()=>{});}
 
 window.etinePostToCloud=async()=>{const text=$('etineSocPost').value.trim();
  if(!text&&!window.etinePostPicData)return alert('Write something first');
@@ -203,7 +237,7 @@ window.etineSendComment=async id=>{const i=$('commentInput-'+id),text=i.value.tr
  for(const t of tagsOf(text))await notify(t,'tagged you in comment: '+text,'TAG');
  i.value='';};
 window.etineDeletePost=async id=>{const s=await getDoc(doc(db,'etineSocial',id));
- if(s.data().authorId!==myId)return alert('Only owner can delete');
+ if(!s.exists()||s.data().authorId!==myId)return alert('Only owner can delete');
  if(confirm('Delete post?'))await deleteDoc(doc(db,'etineSocial',id));};
 window.etineShare=()=>{const link=location.href;
  navigator.share?navigator.share({title:'ETINE SOCIAL',url:link}):open('https://wa.me/?text='+encodeURIComponent(link));};
@@ -211,7 +245,7 @@ window.etineShare=()=>{const link=location.href;
 onSnapshot(query(collection(db,'etineSocial'),orderBy('createdAt','desc')),snap=>{
  posts=snap.docs.map(d=>({id:d.id,...d.data()})).filter(p=>(p.expiresAtMs||Infinity)>Date.now());
  $('cloudStatus').innerHTML='🌍 Cloud: <b style="color:#00ff66">CONNECTED ✅</b> • Posts: '+posts.length;
- $('cloudStatus').style.background='#003300';$('cloudDebug').textContent='✅ Cloud Connected — Cover, Friends, Inbox, Tags LIVE';
+ $('cloudStatus').style.background='#003300';$('cloudDebug').textContent='✅ Cloud Connected - Cover, Friends, Inbox, Tags, Login LIVE';
  $('etineSocFeed').innerHTML=posts.length?posts.map(x=>`<div class="post">
  <p><b>${esc(x.name)}</b> <small style="color:#a8e8e0">${esc(x.date||'')} • 📍 ${esc(x.town||'World')}</small><br>${showTags(x.text)}</p>
  ${x.photo?`<img class="post-img" src="${x.photo}">`:''}
@@ -221,27 +255,29 @@ onSnapshot(query(collection(db,'etineSocial'),orderBy('createdAt','desc')),snap=
  <div class="comment-box" id="comments-${x.id}"><div id="commentList-${x.id}"></div>
  <input id="commentInput-${x.id}" placeholder="Write a comment... tag @friend">
  <button class="btn" onclick="etineSendComment('${x.id}')">Send Comment</button></div></div>`).join('')
- :'<p>No posts yet — be first!</p>';},e=>$('cloudStatus').textContent='❌ '+e.message);
+ :'<p>No posts yet - be first!</p>';},e=>$('cloudStatus').textContent='❌ '+e.message);
 
 const reqBetween=(a,b)=>requests.find(r=>(r.fromId===a&&r.toId===b)||(r.fromId===b&&r.toId===a));
-window.etineSendFriend=async(toId,toName)=>{await saveMe();
+window.etineSendFriend=async toId=>{const u=users.find(x=>x.id===toId);if(!u)return;await saveMe();
  await setDoc(doc(db,'etineFriendRequests',myId+'_'+toId),
- {fromId:myId,fromName:myName(),toId,toName,status:'pending',createdAtMs:Date.now()});
- await notify(toName,'sent you a friend request','FRIEND');alert('✅ Request sent to '+toName);};
+ {fromId:myId,fromName:myName(),toId,toName:u.name,status:'pending',createdAtMs:Date.now()});
+ await notify(u.name,'sent you a friend request','FRIEND');alert('✅ Request sent to '+u.name);};
 window.etineAnswerFriend=async(id,status)=>{await updateDoc(doc(db,'etineFriendRequests',id),{status});
  alert(status==='accepted'?'✅ Friend accepted!':'Declined');};
-window.etineChatWith=n=>{$('etineInboxTo').value=n;renderChat();go('etineJoinedInbox');};
+window.etineChatWithId=id=>{const u=users.find(x=>x.id===id);if(!u)return;
+ $('etineInboxTo').value=u.name;renderChat();go('etineJoinedInbox');};
 window.etineViewPerson=id=>{const u=users.find(x=>x.id===id);if(!u)return;
  if(u.coverPic){$('etineCoverImg').src=u.coverPic;$('etineCoverImg').style.display='block';$('etineCoverBox').style.display='none';}
+ else{$('etineCoverImg').style.display='none';$('etineCoverBox').style.display='flex';}
  $('etineProfileBox').innerHTML=u.profilePic?`<img src="${u.profilePic}" style="width:100%;height:100%;object-fit:cover">`:esc((u.name||'E')[0]);
  $('etineProfileName').textContent=u.name;
  $('etineProfileBio').textContent=[u.town,u.country,u.bio].filter(Boolean).join(' • ')||'ETINE Member';
  scrollTo({top:0,behavior:'smooth'});};
 function renderPeople(){const others=users.filter(u=>u.id!==myId);
  $('etinePeople').innerHTML=others.length?others.map(u=>{const r=reqBetween(myId,u.id);
-  let btn=`<button onclick="etineSendFriend('${u.id}','${esc(u.name)}')">+ Add Friend</button>`;
+  let btn=`<button onclick="etineSendFriend('${u.id}')">+ Add Friend</button>`;
   if(r?.status==='pending')btn=`<button disabled>${r.fromId===myId?'✓ Request Sent':'⏳ Answer Below'}</button>`;
-  if(r?.status==='accepted')btn=`<button onclick="etineChatWith('${esc(u.name)}')">💬 Message</button>`;
+  if(r?.status==='accepted')btn=`<button onclick="etineChatWithId('${u.id}')">💬 Message</button>`;
   return `<div class="friend"><span onclick="etineViewPerson('${u.id}')" style="cursor:pointer">
   ${u.profilePic?`<img src="${u.profilePic}" style="width:44px;height:44px;border-radius:50%;object-fit:cover;vertical-align:middle">`:''}
   <b>${esc(u.name)}</b><br><small style="color:#a8e8e0">${esc(u.town||'')} ${esc(u.country||'')}</small></span>${btn}</div>`;}).join('')
@@ -252,11 +288,13 @@ function renderPeople(){const others=users.filter(u=>u.id!==myId);
  <button style="background:#ff2d2d" onclick="etineAnswerFriend('${r.id}','declined')">❌ Decline</button></span></div>`).join('')
  :'<p>No friend requests yet.</p>';
  const fr=requests.filter(r=>r.status==='accepted'&&(r.fromId===myId||r.toId===myId));
- $('etineFriends').innerHTML=fr.length?fr.map(r=>{const n=r.fromId===myId?r.toName:r.fromName;
-  return `<div class="friend"><span><b>${esc(n)}</b></span><button onclick="etineChatWith('${esc(n)}')">💬 Inbox</button></div>`;}).join('')
+ $('etineFriends').innerHTML=fr.length?fr.map(r=>{const oid=r.fromId===myId?r.toId:r.fromId;
+  const n=r.fromId===myId?r.toName:r.fromName;
+  return `<div class="friend"><span><b>${esc(n)}</b></span><button onclick="etineChatWithId('${oid}')">💬 Inbox</button></div>`;}).join('')
   :'<p>No friends yet.</p>';}
 onSnapshot(collection(db,'etineUsers'),s=>{users=s.docs.map(d=>({id:d.id,...d.data()}));
- const mine=users.find(u=>u.id===myId);if(mine){me={...me,...mine};renderMe();}renderPeople();});
+ const mine=users.find(u=>u.id===myId);if(mine){me={...me,...mine};
+ localStorage.setItem('etineMe',JSON.stringify(me));renderMe();}renderPeople();});
 onSnapshot(collection(db,'etineFriendRequests'),s=>{requests=s.docs.map(d=>({id:d.id,...d.data()}));renderPeople();});
 
 window.etineSendInbox=async()=>{const to=$('etineInboxTo').value.trim(),text=$('etineInboxInput').value.trim();
@@ -273,10 +311,10 @@ $('etineInboxTo').addEventListener('input',renderChat);
 onSnapshot(query(collection(db,'etineInboxMessages'),orderBy('createdAtMs','asc')),
  s=>{messages=s.docs.map(d=>d.data());renderChat();});
 onSnapshot(query(collection(db,'etineNotifications'),orderBy('createdAtMs','desc')),s=>{
- const mine=s.docs.map(d=>d.data()).filter(n=>n.to===myName()||n.to?.toLowerCase()===myName().toLowerCase()).slice(0,10);
+ const mine=s.docs.map(d=>d.data()).filter(n=>(n.toLower||String(n.to||'').toLowerCase())===myName().toLowerCase()).slice(0,10);
  $('etineNotifBox').innerHTML=mine.length?mine.map(n=>`<p>🔔 <b class="tag">${esc(n.from)}</b> ${esc(n.text)}</p>`).join(''):'<p>No notifications yet.</p>';});
 window.etineSearchSocial=()=>{const q=$('etineSearchInput').value.trim().toLowerCase();if(!q)return;
- const found=users.filter(u=>(u.name+' '+u.town+' '+u.country).toLowerCase().includes(q));
+ const found=users.filter(u=>(u.name+' '+(u.town||'')+' '+(u.country||'')).toLowerCase().includes(q));
  alert(found.length?'🔎 Found: '+found.map(u=>u.name).join(', '):'No person found. Invite them 🌍');};
 renderMe();
 </script>
