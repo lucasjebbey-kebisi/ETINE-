@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LUCASMUSIC Studio - By Etine for Father Lucas</title>
+<style>
+body{background:#0a1929;color:gold;font-family:sans-serif;text-align:center;padding:15px;margin:0}
+h1{color:gold}.panel{background:#122a45;border:2px solid gold;border-radius:15px;padding:15px;margin:12px 0}
+button{background:gold;color:#0a1929;border:none;padding:12px 20px;border-radius:25px;font-weight:bold;margin:5px;font-size:16px}
+#keys span{display:inline-block;width:45px;height:120px;background:white;color:black;margin:2px;border-radius:5px;line-height:120px;font-weight:bold}
+#keys span.black{background:black;color:white;height:80px;margin-top:0;position:relative;top:-20px;width:30px}
+.rec{background:red!important;color:white!important;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:0.5}}
+</style></head><body>
+<h1>🎵 LUCASMUSIC Virtual Studio 🎵</h1>
+<p>Built by Etinɛ for Father Lucas Jebbey Kebisi - Batugbu</p>
+
+<div class="panel">
+<h3>🎙️ Recorder</h3>
+<button id="recBtn" onclick="toggleRec()">● REC</button>
+<button onclick="playLast()">▶ PLAY</button>
+<button onclick="download()">💾 SAVE MP3</button>
+<p id="recStatus">Ready</p>
+<audio id="player" controls style="width:100%"></audio>
+</div>
+
+<div class="panel">
+<h3>🥁 Batugbu Beats</h3>
+<button onclick="playBeat('agbadza')">Agbadza</button>
+<button onclick="playBeat('borborbor')">Borborbor</button>
+<button onclick="playBeat('afro')">Afrobeat</button>
+<button onclick="stopBeat()">⏹ Stop</button>
+</div>
+
+<div class="panel">
+<h3>🎹 Piano</h3>
+<div id="keys">
+<span onclick="piano('C')">C</span>
+<span onclick="piano('D')" class="black">D</span>
+<span onclick="piano('E')">E</span>
+<span onclick="piano('F')">F</span>
+<span onclick="piano('G')" class="black">G</span>
+<span onclick="piano('A')">A</span>
+<span onclick="piano('B')" class="black">B</span>
+</div>
+</div>
+
+<div class="panel">
+<a href="index.html" style="color:gold">← Back to Etine AI</a>
+</div>
+
+<script>
+let mediaRecorder, chunks=[], isRec=false, audioBlob;
+let audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+async function toggleRec(){
+ let btn=document.getElementById('recBtn');
+ if(!isRec){
+  let stream=await navigator.mediaDevices.getUserMedia({audio:true});
+  mediaRecorder=new MediaRecorder(stream); chunks=[];
+  mediaRecorder.ondataavailable=e=>chunks.push(e.data);
+  mediaRecorder.onstop=()=>{
+   audioBlob=new Blob(chunks,{type:'audio/webm'});
+   document.getElementById('player').src=URL.createObjectURL(audioBlob);
+   document.getElementById('recStatus').innerText="Recorded! Play or Save";
+  };
+  mediaRecorder.start(); isRec=true; btn.classList.add('rec'); btn.innerText="■ STOP";
+  document.getElementById('recStatus').innerText="Recording... Sing!";
+ }else{
+  mediaRecorder.stop(); isRec=false; btn.classList.remove('rec'); btn.innerText="● REC";
+ }
+}
+function playLast(){ document.getElementById('player').play(); }
+function download(){
+ if(!audioBlob){alert('Record first!');return}
+ let a=document.createElement('a'); a.href=URL.createObjectURL(audioBlob);
+ a.download='LUCASMUSIC_'+Date.now()+'.webm'; a.click();
+}
+function piano(n){
+ let o=audioCtx.createOscillator(); let g=audioCtx.createGain();
+ o.connect(g); g.connect(audioCtx.destination);
+ o.frequency.value={C:261,D:293,E:329,F:349,G:392,A:440,B:493}[n];
+ o.start(); g.gain.exponentialRampToValueAtTime(0.01,audioCtx.currentTime+1);
+}
+let beatInt;
+function playBeat(t){
+ stopBeat();
+ let bpm={agbadza:120,borborbor:100,afro:95}[t];
+ beatInt=setInterval(()=>{
+  let o=audioCtx.createOscillator(); let g=audioCtx.createGain();
+  o.connect(g); g.connect(audioCtx.destination);
+  o.frequency.value=80; g.gain.value=0.5; o.start(); o.stop(audioCtx.currentTime+0.1);
+ },60000/bpm);
+}
+function stopBeat(){clearInterval(beatInt)}
+</script>
+</body></html>
