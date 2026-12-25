@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIRE ALERT | ETINE AI LABORATORIES - Live Fire Risk Nyagbo Ghana</title>
+<meta name="description" content="ETINE AI Fire Alert. Live fire risk for SROE FIAFE GAGBEFE ANYIGBE KONDA ODUMASE Nyagbo Ghana. NASA EONET + Open-Meteo. Green Safe, Gold Careful, Red Danger.">
+<meta name="keywords" content="ETINE AI Fire Alert, Fire Risk Nyagbo, NASA Fire Ghana, Harmattan Fire Alert, Satellite Dish Nyagbo, ISS Ghana, ETINE AI LAB, SROE FIAFE GAGBEFE ANYIGBE KONDA ODUMASE">
+<meta name="author" content="Kebisi Intn'l Multimedia - ETINE AI LABORATORIES">
+<meta name="geo.region" content="GH-VR"><meta name="geo.placename" content="Nyagbo, Volta Region, Ghana"><meta name="geo.position" content="6.83;0.45">
+<meta property="og:title" content="FIRE ALERT | ETINE AI"><meta property="og:description" content="Live Fire Risk for Nyagbo - SROE FIAFE GAGBEFE ANYIGBE KONDA ODUMASE. NASA Live Satellite."><meta property="og:type" content="website"><meta property="og:image" content="etine-logo.jpg"><meta name="robots" content="index, follow">
+<link rel="canonical" href="https://etineai.com/fire.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="🔥 FIRE ALERT | ETINE AI LAB">
+<meta name="twitter:description" content="📡🛰️ Live Fire Risk for Nyagbo 6 Towns - NASA Satellite - ETINE AI LAB">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#000;color:#fff}
+.child-head{background:#00332e;border-bottom:2px solid #00e5ff;position:relative !important;top:auto !important;z-index:1 !important;padding:10px 12px;text-align:center}
+.child-top{display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto;width:100%}
+.back-btn{background:#00e5ff;color:#000;border:none;padding:7px 12px;border-radius:20px;font-weight:bold;font-size:14px;cursor:pointer}
+.child-title{font-size:18px;font-weight:900}
+.child-logo{font-size:13px;font-weight:bold;color:#00e5ff}
+.dish-bar{max-width:1200px;margin:10px auto 0;padding:14px 12px;background:#1a0a00;border:2px solid #ff5a00;border-radius:16px;text-align:center;box-shadow:0 0 18px #ff5a00aa}
+.dish-icons{font-size:42px;line-height:1.2}
+.dish-title{color:#ff5a00;font-weight:900;font-size:18px;letter-spacing:1px;margin-top:6px}
+.dish-signal{color:#7CFF7C;font-weight:900;font-size:14px;margin-top:4px}
+.pills{display:flex;gap:6px;justify-content:center;margin-top:8px;flex-wrap:wrap;max-width:1200px;margin-left:auto;margin-right:auto}
+.pill{font-size:11px;padding:5px 10px;border-radius:20px;border:1px solid #00e5ff;background:#00211f;display:flex;align-items:center;gap:6px}
+.pill.green{color:#7CFF7C;border-color:#7CFF7C}
+.pill.gold{color:#FFD700;border-color:#FFD700}
+.traffic{display:inline-flex;gap:5px;align-items:center;background:#111;padding:4px 6px;border-radius:20px;border:1px solid #333}
+.blink-dot{width:10px;height:10px;border-radius:50%;display:inline-block;opacity:.25}
+.blink-dot.green{background:#22ff66;box-shadow:0 0 8px #22ff66}
+.blink-dot.gold{background:#FFD700;box-shadow:0 0 8px #FFD700}
+.blink-dot.red{background:#ff2222;box-shadow:0 0 8px #ff2222}
+.blink-dot.on{opacity:1;animation:etineBlink .7s infinite}
+@keyframes etineBlink{0%,100%{opacity:1}50%{opacity:.2}}
+.etine-traffic-big{display:flex;gap:10px;justify-content:center;align-items:center;margin:10px auto;max-width:1200px;padding:12px;background:#000;border:2px solid #00ffff;border-radius:15px;box-shadow:0 0 20px #00ffff}
+.etine-light-big{width:32px;height:32px;border-radius:50%;flex-shrink:0}
+.etine-light-big.red{background:#ff2d2d;color:#ff2d2d;box-shadow:0 0 8px #ff2d2d;opacity:.2}
+.etine-light-big.yellow{background:#FFD700;color:#FFD700;box-shadow:0 0 20px currentColor,0 0 35px currentColor;animation:etineBlinkBig 1.2s infinite;animation-delay:0.4s}
+.etine-light-big.green{background:#00ff66;color:#00ff66;box-shadow:0 0 20px currentColor,0 0 35px currentColor;animation:etineBlinkBig 1.2s infinite;animation-delay:0.8s}
+.etine-light-big.red.warn{opacity:1;box-shadow:0 0 20px currentColor,0 0 35px currentColor;animation:etineBlinkBig .5s infinite}
+.etine-light-big.off{opacity:.2;animation:none;box-shadow:0 0 8px currentColor}
+@keyframes etineBlinkBig{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.2;transform:scale(0.8)}}
+.etine-space-label{color:#00ffff;font-size:13px;font-weight:900;letter-spacing:1px;text-align:center;line-height:1.4}
+.etine-space-label span{color:#fff;font-size:11px;letter-spacing:1px}
+.wrap{padding:12px;max-width:1200px;margin:0 auto;width:100%}
+.fire-box{border:2px solid #ff5a00;border-radius:16px;padding:12px;background:#000;max-width:1200px;width:100%}
+.top2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.top-card{border:2px solid #ff5a00;border-radius:16px;padding:12px;text-align:center;background:#000}
+.top-card h2{font-size:16px;line-height:1.4}
+.cyan{color:#00e5ff}
+.green{color:#22ff66}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.stat{border:1px solid #ff5a00;border-radius:12px;padding:10px 4px;text-align:center;background:#0a0a0a}
+.stat span{display:block;font-size:11px;color:#fff}
+.stat b{font-size:17px}
+.bar-label{display:flex;justify-content:space-between;font-size:12px;color:#ff5a00;font-weight:bold;margin-top:12px}
+.bar{height:14px;background:#222;border-radius:20px;overflow:hidden;margin-top:4px}
+.bar-fill{width:5%;height:100%;background:#22ff66}
+.towns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.town{border:1px solid #ff5a00;border-radius:12px;padding:10px 4px;text-align:center;background:#0a0a0a;cursor:pointer}
+.town.active{background:#ff5a00 !important;border-color:#fff !important;box-shadow:0 0 12px #ff5a00}
+.town.active b{color:#fff}
+.town b{font-size:13px}
+.town span{display:block;font-size:11px;margin-top:3px}
+.town small{display:block;font-size:10px;color:#fff;margin-top:2px}
+.bottom-text{text-align:center;color:#ff5a00;font-weight:900;font-size:15px;line-height:1.4;margin-top:12px}
+.fire-breakdown{display:none;background:#1a0a00;border:2px solid #ff5a00;border-radius:16px;margin-top:10px;padding:12px;text-align:left}
+.fire-breakdown.open{display:block}
+.fire-bd-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.fire-bd-title{color:#ff5a00;font-weight:900;font-size:15px;text-transform:uppercase;margin:0}
+.fire-bd-close{background:#ff5a00;color:#000;border:none;width:30px;height:30px;border-radius:50%;font-weight:900;font-size:16px;cursor:pointer;flex-shrink:0}
+.fire-bd-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.fire-bd-cell{background:#000;border:1px solid #ff5a0066;border-radius:10px;padding:8px}
+.fire-bd-cell span{display:block;font-size:11px;color:#fff;text-transform:uppercase;font-weight:700}
+.fire-bd-cell b{font-size:16px;color:#ff5a00}
+.fire-bd-sentence{background:#000;border:1px solid #ff5a00;border-radius:10px;padding:10px;margin-top:10px;font-size:13px;line-height:1.6;color:#fff;font-weight:700}
+.fire-bd-btn{background:#ff5a00;color:#000;border:none;width:100%;padding:12px;border-radius:12px;font-weight:900;font-size:14px;cursor:pointer;margin-top:10px}
+.all-bd{margin-top:14px;background:#0a0a0a;border:2px solid #ff5a00;border-radius:16px;padding:12px}
+.all-bd h3{color:#ff5a00;font-size:16px;text-align:center;margin-bottom:4px}
+.all-bd p{color:#ccc;font-size:12px;text-align:center;line-height:1.5;margin-bottom:10px}
+.all-bd-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.all-bd-card{background:#000;border:1px solid #ff5a0066;border-radius:12px;padding:10px}
+.all-bd-card.high{border-color:#ff2222;box-shadow:0 0 10px #ff222233}
+.all-bd-card.med{border-color:#FFD700}
+.all-bd-card h4{color:#fff;font-size:14px;margin-bottom:6px}
+.all-bd-card h4 span{float:right;font-size:12px}
+.all-bd-card .row{display:flex;justify-content:space-between;font-size:12px;line-height:1.8;color:#ddd;border-bottom:1px solid #222}
+.all-bd-card .row b{color:#ff5a00}
+.all-bd-card .why{font-size:12px;line-height:1.6;color:#fff;background:#1a0a00;border:1px solid #ff5a00;border-radius:8px;padding:8px;margin-top:8px}
+@media(max-width:600px){.all-bd-grid{grid-template-columns:1fr}}
+.etine-quote{margin-top:12px;text-align:center}
+.etine-quote b{color:#ffffff;font-size:20px;font-weight:900;line-height:1.5}
+.etine-quote div{color:#00e5ff;font-size:12px;font-weight:900;letter-spacing:2px;margin-top:8px}
+.bottom-title{text-align:center;font-size:14px;font-weight:bold;margin:16px 0 8px;color:#00e5ff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 2px}
+.gbtn{background:#000;border:1px solid #00e5ff;color:#fff;padding:14px 6px;border-radius:12px;font-size:13px;font-weight:bold;text-align:center;cursor:pointer}
+.footer{text-align:center;font-size:11px;color:#888;margin-top:14px;padding-bottom:14px}
+.etine-footer{max-width:1200px;margin:24px auto 0;padding:25px 20px;text-align:center;border-top:2px solid #ff5a00}
+.etine-footer b{color:#fff;font-size:18px}
+.etine-footer p{color:#00e5ff;font-weight:700;line-height:1.6}
+.header-countdown{background:#000;color:#00ffff;text-align:center;padding:8px 10px;border:2px solid #00e5ff;border-radius:12px;margin:10px auto 0;max-width:1200px;width:calc(100% - 24px)}
+.header-countdown .hc-top{font-size:11px;letter-spacing:2px;color:#00ffff}
+.header-countdown b{font-size:20px;letter-spacing:1px;color:#fff;display:block;margin:2px 0}
+.header-countdown .hc-bot{font-size:11px;color:#00ffff}
+.goBottom-countdown{background:#000;color:#00ffff;text-align:center;padding:14px;border-radius:12px;margin:16px 0;border:2px solid #00e5ff}
+.goBottom-countdown b{font-size:26px;letter-spacing:1px;color:#fff}
+.goBottom-cal{background:#001f1f;color:#fff;border:2px solid #00e5ff;border-radius:16px;padding:16px;margin-top:16px}
+.goBottom-cal h3{text-align:center;margin:0 0 10px;color:#fff}
+.goBottom-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:13px}
+.goBottom-cal-grid div{padding:8px 2px;border-radius:8px;background:#002b2b;font-weight:700;color:#fff}
+.goBottom-cal-grid .head{background:#00e5ff;color:#000}
+.goBottom-cal-grid .today{background:#00e5ff;color:#000}
+.goBottom-cal-grid .sun{color:#ff8080}
+.goBottom-weekdays{margin-top:14px;background:#002b2b;padding:12px;border-radius:10px;line-height:1.7;font-weight:700;color:#fff;border:1px solid #00e5ff}
+img{width:100%;max-width:1200px;height:auto;display:block;border-radius:12px}
+video{width:100%;max-width:1200px;height:360px;object-fit:cover;display:block;border-radius:12px}
+iframe{max-width:100%;height:auto}
+.hero img{width:100%;max-width:1200px;height:auto}
+.gallery-img{width:100%;max-width:1200px;height:auto}
+.poster{width:100%;max-width:1200px;height:auto}
+@media(max-width:700px){.wrap{max-width:100%;padding:0 10px 24px} video{height:260px} .dish-icons{font-size:34px}}
+</style>
+</head>
+<body>
+<header class="child-head">
+<div class="child-top">
+<button class="back-btn" onclick="location.href='index.html'">← BACK</button>
+<div class="child-title">🔥 FIRE ALERT</div>
+<div class="child-logo">ETINE AI</div>
+</div>
+<div class="dish-bar">
+<div class="dish-icons">📡 🛰️ 🔥</div>
+<div class="dish-title">DISH CONTROL — TURN DISH TO FOLLOW SATELLITE</div>
+<div class="dish-signal">🔥 FIRE • Dish dey look Satellite — Signal Strong! 📶</div>
+</div>
+<div class="pills">
+<span class="pill green"><span class="traffic"><span id="dotRed" class="blink-dot red"></span><span id="dotGold" class="blink-dot gold"></span><span id="dotGreen" class="blink-dot green on"></span></span> <span id="stationText">ETINE AI LAB STATION ONLINE</span></span>
+<span class="pill gold" id="countdown">⌛ 31d : 11h : 58m : 30s</span>
+</div>
+</header>
+<div class="etine-traffic-big">
+  <span class="etine-light-big red" id="bigRed"></span>
+  <span class="etine-light-big yellow" id="bigGold"></span>
+  <span class="etine-light-big green" id="bigGreen"></span>
+  <div class="etine-space-label">● ETINE AI LIVE<br><span id="bigFireLabel">🛰️ INTERNATIONAL SPACE STATIONS CONNECTED<br>ETINE AI LABORATORIES • NYAGBO TO THE WORLD 🇬🇭</span></div>
+  <span class="etine-light-big red" id="bigRed2"></span>
+  <span class="etine-light-big yellow" id="bigGold2"></span>
+  <span class="etine-light-big green" id="bigGreen2"></span>
+</div>
+<div class="header-countdown">
+<div class="hc-top">COUNTDOWN TO NEW YEAR</div>
+<b id="header-countdown">31d : 11h : 58m : 30s</b>
+<div class="hc-bot">ETINƐ AI • Nyagbo • Ghana • NASA 🇬🇭</div>
+</div>
+<div class="wrap">
+<div class="fire-box">
+<div class="top2">
+<div class="top-card"><h2>🔥 <span class="cyan" id="topTown">FIRE SROE</span><br><span class="cyan">NO FIRE -<br>CLEAR - LOW<br>- LIVE SAT -<br>SAFE - ONE<br>HEAD - EDIT<br>HIDDEN -<br>PICTURE TECH</span></h2></div>
+<div class="top-card"><h2>🔥 <span class="green" id="topRisk">RISK</span><br><span class="green" id="topRiskDesc">LOW - LIVE<br>SAT - SAFE -<br>ONE HEAD<br>EDIT HIDDEN</span></h2></div>
+</div>
+<div class="stats">
+<div class="stat"><span>FIRE RISK</span><b style="color:#22ff66" id="statRisk">LOW</b></div>
+<div class="stat"><span>RISK SCORE</span><b style="color:#ff5a00" id="statScore">5 / 100</b></div>
+<div class="stat"><span>TEMP</span><b style="color:#ff5a00" id="statTemp">23.6°C</b></div>
+<div class="stat"><span>HUMIDITY</span><b style="color:#00e5ff" id="statHumidity">98%</b></div>
+<div class="stat"><span>WIND</span><b style="color:#ff5a00" id="statWind">1 km/h</b></div>
+<div class="stat"><span>STATUS</span><b style="color:#22ff66" id="statStatus">SAFE</b></div>
+</div>
+<div class="bar-label"><span>FIRE RISK LEVEL</span><span id="barLabel">5%</span></div>
+<div class="bar"><div class="bar-fill" id="barFill"></div></div>
+<div class="towns">
+<div class="town active" data-town="SROE"><b>SROE</b><span style="color:#ff5a00;font-weight:bold">LOW</span><small>No Fire - Safe</small></div>
+<div class="town" data-town="FIAFE"><b>FIAFE</b><span style="color:#ff5a00;font-weight:bold">LOW</span><small>No Fire - Safe</small></div>
+<div class="town" data-town="GAGBEFE"><b>GAGBEFE</b><span style="color:#ff5a00;font-weight:bold">LOW</span><small>No Fire - Safe</small></div>
+<div class="town" data-town="ANYIGBE"><b>ANYIGBE</b><span style="color:#ff5a00;font-weight:bold">LOW</span><small>No Fire - Safe</small></div>
+<div class="town" data-town="KONDA"><b>KONDA</b><span style="color:#ff5a00;font-weight:bold">LOW</span><small>No Fire - Safe</small></div>
+<div class="town" data-town="ODUMASE"><b>ODUM</b><span style="color:#ff5a00;font-weight:bold">LOW</span><small>No Fire - Safe</small></div>
+</div>
+<div class="fire-breakdown" id="fire-breakdown">
+<div class="fire-bd-head"><p class="fire-bd-title">🔥 BREAKDOWN • LIVE — <span id="fire-bd-town">SROE</span></p><button class="fire-bd-close" onclick="fireCloseBreakdown()">✕</button></div>
+<div class="fire-bd-grid">
+<div class="fire-bd-cell"><span>Fire Risk</span><b id="fire-bd-risk">LOW</b></div>
+<div class="fire-bd-cell"><span>Score</span><b id="fire-bd-score">-- / 100</b></div>
+<div class="fire-bd-cell"><span>Temp</span><b id="fire-bd-temp">--°C</b></div>
+<div class="fire-bd-cell"><span>Humidity</span><b id="fire-bd-hum">--%</b></div>
+<div class="fire-bd-cell"><span>Wind</span><b id="fire-bd-wind">-- km/h</b></div>
+<div class="fire-bd-cell"><span>Status</span><b id="fire-bd-status">SAFE</b></div>
+<div class="fire-bd-cell"><span>Lat / Lon</span><b id="fire-bd-lat">--</b></div>
+<div class="fire-bd-cell"><span>Updated</span><b id="fire-bd-time">--:--:--</b></div>
+<div class="fire-bd-cell"><span>Altitude</span><b id="fire-bd-alt">-- m</b></div>
+<div class="fire-bd-cell"><span>Pressure</span><b id="fire-bd-pressure">-- hPa</b></div>
+<div class="fire-bd-cell"><span>Dew Point</span><b id="fire-bd-dew">--°C</b></div>
+<div class="fire-bd-cell"><span>VPD - Dry Air</span><b id="fire-bd-vpd">-- kPa</b></div>
+<div class="fire-bd-cell"><span>Rain 24h</span><b id="fire-bd-rain">-- mm</b></div>
+<div class="fire-bd-cell"><span>Soil Moisture</span><b id="fire-bd-soil">--</b></div>
+</div>
+<div class="fire-bd-sentence" id="fire-bd-sentence">SROE — fetching live fire data...</div>
+<button class="fire-bd-btn" id="fire-bd-open" onclick="fireOpenFull()">🔥 OPEN FULL FIRE PAGE FOR THIS TOWN →</button>
+</div>
+<div class="bottom-text" id="bottomText">RISK LOW - LIVE SAT - SAFE - ONE HEAD<br>EDIT HIDDEN - PICTURE TECH</div>
+<div id="fireLastUpdated" style="text-align:center;color:#00e5ff;font-size:12px;font-weight:700;margin-top:8px;line-height:1.6">Last update: --:--:-- • Checking...</div>
+</div>
+<div class="all-bd">
+<h3>🔥 FULL BREAKDOWN — ALL 6 NYAGBO TOWNS • LIVE</h3>
+<p>Each town fetches its own real weather. Mountain towns stay cooler and wetter. Valley towns dry faster and risk goes higher. Tap any town above to see its full breakdown.</p>
+<div class="all-bd-grid" id="allTownsBreakdown"><div style="color:#fff;text-align:center;grid-column:1/-1">Fetching all 6 towns...</div></div>
+</div>
+<div class="etine-quote">
+<b>“Our ancestors looked at the sky.<br>We read it with satellites.”</b>
+<div>ETINƐ AI • NYAGBO • GHANA 🇬🇭</div>
+</div>
+<div class="goBottom-countdown">
+<div style="font-size:13px;letter-spacing:2px">COUNTDOWN TO NEW YEAR</div>
+<b id="goBottom-countdown">Loading...</b>
+<div style="font-size:13px;margin-top:6px">ETINƐ AI • Nyagbo • Ghana • NASA 🇬🇭</div>
+</div>
+<div class="goBottom-cal">
+<h3>📅 Calendar</h3>
+<div class="goBottom-cal-grid" id="goBottom-calendar"></div>
+<div class="goBottom-weekdays" id="goBottom-weekdays"></div>
+<p style="text-align:center;font-size:13px;color:#ccc;margin-bottom:0">Market Day: Every 5 days • Today is highlighted</p>
+</div>
+<div class="bottom-title">ETINE AI LABORATORIES - ALL PAGES</div>
+<div class="grid">
+<div class="gbtn" onclick="location.href='index.html'">🏠 HOME</div>
+<div class="gbtn" onclick="location.href='fire.html'">🔥 FIRE</div>
+<div class="gbtn" onclick="location.href='rain.html'">🌧️ RAIN</div>
+<div class="gbtn" onclick="location.href='soil.html'">🌱 SOIL</div>
+<div class="gbtn" onclick="location.href='clouds.html'">☁️ CLOUDS</div>
+<div class="gbtn" onclick="location.href='wind.html'">🌬️ WIND</div>
+<div class="gbtn" onclick="location.href='index.html#tutrugbu'">🔎 TUTRUGBU</div>
+<div class="gbtn" onclick="location.href='index.html#stats'">📊 STATISTICS</div>
+<div class="gbtn" onclick="location.href='index.html#chatbot'">🤖 CHATBOT</div>
+<div class="gbtn" onclick="location.href='index.html#okakala'">📢 ƆKAKALÁ</div>
+<div class="gbtn" onclick="location.href='index.html#news'">🚨 BREAKING NEWS</div>
+<div class="gbtn" onclick="location.href='index.html#adverts'">🗓️ BUSINESS ADVERTS</div>
+<div class="gbtn" onclick="location.href='index.html#video'">🎬 VIDEO ADVERTS</div>
+<div class="gbtn" onclick="location.href='index.html#trademark'">™️ TRADEMARK</div>
+<div class="gbtn" onclick="location.href='index.html#nasa'">🛰️ NASA SATELLITES</div>
+<div class="gbtn" onclick="location.href='index.html#founder'">👤 FOUNDER</div>
+</div>
+<footer class="etine-footer">
+<b>Yesterday's Answers Can't Solve Today's Problems.</b>
+<p>ETINE AI LAB — We Innovate In An Era Of Automation And Artificial Intelligence.<br>© ETINE AI LAB</p>
+</footer>
+<div class="footer">ETINE AI LABORATORIES • From Nyagbo to the World • © 2026</div>
+</div>
+<script>
+function updateCountdown(){
+var now=new Date();
+var target=new Date('Jan 1, 2027 00:00:00').getTime();
+var diff=target-now.getTime();
+var d=Math.floor(diff/(1000*60*60*24)), hh=Math.floor((diff%(1000*60*60*24))/(1000*60*60)), mm=Math.floor((diff%(1000*60*60))/(1000*60)), ss=Math.floor((diff%(1000*60))/1000);
+var txt=d+'d : '+String(hh).padStart(2,'0')+'h : '+String(mm).padStart(2,'0')+'m : '+String(ss).padStart(2,'0')+'s';
+var el=document.getElementById('countdown'); if(el) el.textContent='⌛ '+txt;
+var hc=document.getElementById('header-countdown'); if(hc) hc.textContent=txt;
+}
+updateCountdown(); setInterval(updateCountdown,1000);
+function goBottomUpdate(){
+var now=new Date();
+var target=new Date('Jan 1, 2027 00:00:00').getTime();
+var diff=target-now.getTime();
+var d=Math.floor(diff/(1000*60*60*24)), hh=Math.floor((diff%(1000*60*60*24))/(1000*60*60)), mm=Math.floor((diff%(1000*60*60))/(1000*60)), ss=Math.floor((diff%(1000*60))/1000);
+document.getElementById('goBottom-countdown').textContent=d+'d : '+String(hh).padStart(2,'0')+'h : '+String(mm).padStart(2,'0')+'m : '+String(ss).padStart(2,'0')+'s';
+}
+function goBottomBuildCal(){
+var now=new Date(); var y=now.getFullYear(), mo=now.getMonth();
+var first=new Date(y,mo,1); var last=new Date(y,mo+1,0);
+var html=''; var heads=['Su','Mo','Tu','We','Th','Fr','Sa'];
+heads.forEach(function(h){html+='<div class="head">'+h+'</div>';});
+for(var i=0;i<first.getDay();i++) html+='<div></div>';
+for(var d=1;d<=last.getDate();d++){ var cls=''; if(d===now.getDate()) cls='today'; if(new Date(y,mo,d).getDay()===0) cls+=' sun'; html+='<div class="'+cls+'">'+d+'</div>'; }
+document.getElementById('goBottom-calendar').innerHTML=html;
+var map={0:'Kɛpadziwi',1:'Kɛwalɔ̀',2:'Ɔwashu',3:'Ɔwashɔza',4:'Ehlowi',5:'Kishu',6:'Kɛpa'};
+var wd=''; for(var i=0;i<7;i++){ wd+=(i===0?'':'<br>')+['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][i]+' = <b>'+map[i]+'</b>'; }
+document.getElementById('goBottom-weekdays').innerHTML='🇬🇭 NYAGBO WEEKDAYS • TUTRUGBU<br>'+wd;
+}
+goBottomUpdate(); goBottomBuildCal(); setInterval(goBottomUpdate,1000);
+function setBigFireLights(mode){
+  var reds=[document.getElementById('bigRed'),document.getElementById('bigRed2')];
+  var label=document.getElementById('bigFireLabel');
+  reds.forEach(function(el){ if(!el) return; if(mode==='danger'){ el.classList.add('warn'); } else { el.classList.remove('warn'); } });
+  if(label){ if(mode==='danger'){ label.innerHTML='🔴 DANGER - HIGH FIRE POSSIBILITY - WARN!<br>ETINE AI LABORATORIES • NYAGBO TO THE WORLD 🇬🇭'; } else { label.innerHTML='🛰️ INTERNATIONAL SPACE STATIONS CONNECTED<br>ETINE AI LABORATORIES • NYAGBO TO THE WORLD 🇬🇭'; } }
+}
+function setLight(mode){
+  var r=document.getElementById('dotRed'),g=document.getElementById('dotGold'),gr=document.getElementById('dotGreen'),txt=document.getElementById('stationText');
+  if(!r||!g||!gr) return;
+  r.classList.remove('on');g.classList.remove('on');gr.classList.remove('on');
+  if(mode==='fetching'){g.classList.add('on'); if(txt) txt.textContent='FETCHING LIVE DATA...'; setBigFireLights('safe');}
+  else if(mode==='danger'){r.classList.add('on'); if(txt) txt.textContent='DANGER - HARMATTAN / FIRE RISK'; setBigFireLights('danger');}
+  else{gr.classList.add('on'); if(txt) txt.textContent='ETINE AI LAB STATION ONLINE'; setBigFireLights('safe');}
+}
+var TOWNS={SROE:{lat:6.60,lon:0.44,area:'Mountain side',altNote:'High'},FIAFE:{lat:6.59,lon:0.45,area:'Slope',altNote:'Medium-High'},GAGBEFE:{lat:6.61,lon:0.43,area:'Valley',altNote:'Low Valley'},ANYIGBE:{lat:6.58,lon:0.46,area:'Valley edge',altNote:'Low'},KONDA:{lat:6.57,lon:0.42,area:'Slope',altNote:'Medium'},ODUMASE:{lat:6.62,lon:0.47,area:'Mountain edge',altNote:'High'}};
+var selectedTown='SROE';
+var townLevels={SROE:'LOW',FIAFE:'LOW',GAGBEFE:'LOW',ANYIGBE:'LOW',KONDA:'LOW',ODUMASE:'LOW'};
+var fireLast={};
+var fireHotTowns=[];
+function distKm(a,b,c,d){var R=6371,rad=Math.PI/180,dl=(c-a)*rad,dn=(d-b)*rad;var h=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a*rad)*Math.cos(c*rad)*Math.sin(dn/2)*Math.sin(dn/2);return 2*R*Math.asin(Math.sqrt(h));}
+function applyTownHighlight(){document.querySelectorAll('.town').forEach(function(el){var t=el.getAttribute('data-town');if(t===selectedTown){el.classList.add('active');}else{el.classList.remove('active');}});}
+function setTown(name,level,msg){townLevels[name]=level;var el=document.querySelector('[data-town="'+name+'"]');if(!el)return;var s=el.querySelector('span'),sm=el.querySelector('small');if(level==='HIGH'){if(s){s.textContent='HIGH';s.style.color='#fff';}if(sm)sm.textContent=msg||'Fire Alert - Check';}else if(level==='MED'){if(s){s.textContent='MED';s.style.color='#FFD700';}if(sm)sm.textContent=msg||'Watch - Near Fire';}else{if(s){s.textContent='LOW';s.style.color='#ff5a00';}if(sm)sm.textContent='No Fire - Safe';}applyTownHighlight();}
+function fireUpdateMain(d){
+  document.getElementById('topTown').textContent='FIRE '+selectedTown;
+  document.getElementById('statTemp').textContent=d.temp.toFixed(1)+'°C';
+  document.getElementById('statHumidity').textContent=Math.round(d.hum)+'%';
+  document.getElementById('statWind').textContent=Math.round(d.wind)+' km/h';
+  document.getElementById('statScore').textContent=d.score+' / 100';
+  document.getElementById('statRisk').textContent=d.risk;
+  document.getElementById('statRisk').style.color=d.risk==='LOW'?'#22ff66':d.risk==='MED'?'#FFD700':'#ff3333';
+  document.getElementById('statStatus').textContent=d.status;
+  document.getElementById('statStatus').style.color=(d.isNearFire||d.isFireSeason)?'#ff3333':'#22ff66';
+  document.getElementById('barLabel').textContent=d.score+'%';
+  var bf=document.getElementById('barFill');bf.style.width=d.score+'%';bf.style.background=d.risk==='LOW'?'#22ff66':d.risk==='MED'?'#FFD700':'#ff3333';
+  document.getElementById('topRisk').textContent=d.risk;
+  document.getElementById('topRisk').style.color=d.risk==='LOW'?'#22ff66':d.risk==='MED'?'#FFD700':'#ff3333';
+  document.getElementById('topRiskDesc').textContent=(d.risk+' - LIVE\nSAT - '+(d.isNearFire?selectedTown+' FIRE':d.isFireSeason?'HARMATTAN SEASON':'SAFE')+' -\nONE HEAD\nEDIT HIDDEN');
+  document.getElementById('bottomText').innerHTML='RISK '+d.risk+' - LIVE SAT - '+(d.isNearFire?'FIRE NEAR '+selectedTown:d.isFireSeason?'HARMATTAN - FIRE SEASON - BE CAREFUL':'SAFE - ONE HEAD')+'<br>EDIT HIDDEN - PICTURE TECH';
+}
+function fireWhyText(name,d){
+  var info=TOWNS[name];
+  var parts=[];
+  parts.push(info.area+' • Alt '+d.alt+'m • Pressure '+Math.round(d.pressure)+' hPa');
+  if(d.vpd>1.5) parts.push('Dry air — VPD '+d.vpd.toFixed(2)+' kPa pulls water from bush, fire spreads fast.');
+  else if(d.vpd>1.0) parts.push('Air is getting dry — VPD '+d.vpd.toFixed(2)+' kPa.');
+  else parts.push('Air is still wet — VPD '+d.vpd.toFixed(2)+' kPa, bush holds water.');
+  if(d.soil<0.15) parts.push('Soil very dry ('+d.soil.toFixed(2)+') — valley dries quickly.');
+  else if(d.soil<0.22) parts.push('Soil getting dry ('+d.soil.toFixed(2)+').');
+  else parts.push('Soil still moist ('+d.soil.toFixed(2)+') — mountain holds water longer.');
+  if(d.rain24===0) parts.push('No rain in 24h.');
+  else parts.push('Rain 24h: '+d.rain24.toFixed(1)+'mm.');
+  if(name==='GAGBEFE'&&d.score>=(fireLast['SROE']?fireLast['SROE'].score:0)) parts.push('Valley effect: heat settles here, so risk is higher than SROE mountain.');
+  if(name==='SROE') parts.push('Mountain effect: cooler + higher, so risk stays lower than valley.');
+  return parts.join(' ');
+}
+function fireUpdateBreakdown(){
+  var d=fireLast[selectedTown]; if(!d) return;
+  var t=TOWNS[selectedTown];
+  var advice=d.risk==='HIGH'?'fire risk high — no burn bush, keep water near, stay alert.':d.risk==='MED'?'careful small — dry + harmattan, no burn bush.':'safe — no fire, but no burn bush for nothing.';
+  document.getElementById('fire-bd-town').textContent=selectedTown;
+  document.getElementById('fire-bd-risk').textContent=d.risk;
+  document.getElementById('fire-bd-score').textContent=d.score+' / 100';
+  document.getElementById('fire-bd-temp').textContent=d.temp.toFixed(1)+'°C';
+  document.getElementById('fire-bd-hum').textContent=Math.round(d.hum)+'%';
+  document.getElementById('fire-bd-wind').textContent=Math.round(d.wind)+' km/h';
+  document.getElementById('fire-bd-status').textContent=d.status;
+  document.getElementById('fire-bd-lat').textContent=t.lat.toFixed(2)+' / '+t.lon.toFixed(2);
+  var dt=new Date(); document.getElementById('fire-bd-time').textContent=dt.toLocaleTimeString('en-GB')+' GMT';
+  document.getElementById('fire-bd-alt').textContent=d.alt+' m ('+t.altNote+')';
+  document.getElementById('fire-bd-pressure').textContent=Math.round(d.pressure)+' hPa';
+  document.getElementById('fire-bd-dew').textContent=d.dew.toFixed(1)+'°C';
+  document.getElementById('fire-bd-vpd').textContent=d.vpd.toFixed(2)+' kPa';
+  document.getElementById('fire-bd-rain').textContent=d.rain24.toFixed(1)+' mm';
+  document.getElementById('fire-bd-soil').textContent=d.soil.toFixed(2);
+  document.getElementById('fire-bd-sentence').textContent=selectedTown+' — '+fireWhyText(selectedTown,d)+' — '+advice;
+  document.getElementById('fire-bd-open').textContent='🔥 OPEN FULL FIRE PAGE FOR '+selectedTown+' →';
+}
+function fireRenderAllBreakdown(){
+  var box=document.getElementById('allTownsBreakdown'); if(!box) return;
+  var html='';
+  Object.keys(TOWNS).forEach(function(name){
+    var d=fireLast[name]; if(!d){ html+='<div class="all-bd-card"><h4>'+name+' <span>...</span></h4><div style="color:#ccc;font-size:12px">Fetching...</div></div>'; return; }
+    var cls=d.risk==='HIGH'?'high':d.risk==='MED'?'med':'';
+    var riskColor=d.risk==='LOW'?'#22ff66':d.risk==='MED'?'#FFD700':'#ff3333';
+    html+='<div class="all-bd-card '+cls+'"><h4>🔥 '+name+' <span style="color:'+riskColor+'">'+d.risk+' • '+d.score+'/100</span></h4>'
+    +'<div class="row"><span>📍 Area / Altitude</span><b>'+TOWNS[name].area+' • '+d.alt+'m</b></div>'
+    +'<div class="row"><span>🌡️ Temp / Dew</span><b>'+d.temp.toFixed(1)+'°C / '+d.dew.toFixed(1)+'°C</b></div>'
+    +'<div class="row"><span>💧 Humidity / VPD</span><b>'+Math.round(d.hum)+'% / '+d.vpd.toFixed(2)+' kPa</b></div>'
+    +'<div class="row"><span>🌬️ Wind / Pressure</span><b>'+Math.round(d.wind)+' km/h / '+Math.round(d.pressure)+' hPa</b></div>'
+    +'<div class="row"><span>🌧️ Rain 24h / Soil</span><b>'+d.rain24.toFixed(1)+'mm / '+d.soil.toFixed(2)+'</b></div>'
+    +'<div class="row"><span>🛰️ NASA Fire Near?</span><b>'+(d.isNearFire?'YES - ALERT':'No')+'</b></div>'
+    +'<div class="why"><b>Why this score?</b><br>'+fireWhyText(name,d)+'</div></div>';
+  });
+  box.innerHTML=html;
+}
+function fireCalcScoreReal(d){
+  var score = 5;
+  if(d.temp > 35) score += 20;
+  else if(d.temp > 32) score += 15;
+  else if(d.temp > 28) score += 8;
+  if(d.hum < 30) score += 20;
+  else if(d.hum < 40) score += 15;
+  else if(d.hum < 60) score += 5;
+  if(d.vpd > 2.5) score += 20;
+  else if(d.vpd > 1.5) score += 12;
+  else if(d.vpd > 1.0) score += 5;
+  if(d.rain24 === 0) score += 8;
+  else if(d.rain24 < 1) score += 4;
+  if(d.soil < 0.15) score += 15;
+  else if(d.soil < 0.22) score += 8;
+  if(d.wind > 20) score += 15;
+  else if(d.wind > 10) score += 5;
+  var month = new Date().getMonth() + 1;
+  var isFireSeason = (month === 12 || month === 1 || month === 2);
+  if(isFireSeason) score += 10;
+  if(d.isNearFire) score += 40;
+  if(score > 100) score = 100;
+  return {score: score, risk: score < 30 ? 'LOW' : score < 60 ? 'MED' : 'HIGH', isFireSeason: isFireSeason};
+}
+async function fireFetchTown(name){
+  var t = TOWNS[name];
+  var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + t.lat + '&longitude=' + t.lon + '&current=temperature_2m,relative_humidity_2m,dew_point_2m,wind_speed_10m,precipitation,surface_pressure&hourly=temperature_2m,relative_humidity_2m,precipitation,soil_moisture_0_to_1cm&timezone=Africa%2FAccra&forecast_days=2';
+  var w = await fetch(url).then(function(r){ return r.json(); });
+  var temp = 23.6, hum = 98, dew = 23, wind = 1, rain24 = 0, soil = 0.25, pressure = 1013, alt = 0;
+  if(w && w.current){
+    temp = w.current.temperature_2m;
+    hum = w.current.relative_humidity_2m;
+    dew = w.current.dew_point_2m;
+    wind = w.current.wind_speed_10m;
+    if(w.current.surface_pressure) pressure = w.current.surface_pressure;
+  }
+  if(w && typeof w.elevation === 'number') alt = Math.round(w.elevation);
+  if(w && w.hourly && w.hourly.precipitation){
+    var prec = w.hourly.precipitation.slice(-24);
+    rain24 = prec.reduce(function(a,b){ return a + (b||0); }, 0);
+    var soils = w.hourly.soil_moisture_0_to_1cm;
+    if(soils && soils.length) soil = soils[soils.length - 1];
+  }
+  var es = 0.6108 * Math.exp((17.27 * temp) / (temp + 237.3));
+  var ea = 0.6108 * Math.exp((17.27 * dew) / (dew + 237.3));
+  var vpd = Math.max(0, es - ea);
+  var isNearFire = fireHotTowns.indexOf(name) !== -1;
+  var calc = fireCalcScoreReal({temp: temp, hum: hum, dew: dew, wind: wind, rain24: rain24, soil: soil, vpd: vpd, isNearFire: isNearFire});
+  var status = isNearFire ? 'ALERT - FIRE NEAR' : calc.isFireSeason ? 'HARMATTAN - HIGH RISK' : 'SAFE';
+  fireLast[name] = {temp: temp, hum: hum, dew: dew, wind: wind, score: calc.score, risk: calc.risk, status: status, isNearFire: isNearFire, isFireSeason: calc.isFireSeason, vpd: vpd, rain24: rain24, soil: soil, pressure: pressure, alt: alt};
+  return fireLast[name];
+}
+async function fireOpenBreakdown(name){
+  selectedTown=name; applyTownHighlight();
+  document.getElementById('fire-breakdown').classList.add('open');
+  document.getElementById('fire-bd-town').textContent=name;
+  document.getElementById('fire-bd-sentence').textContent=name+' — fetching live fire data...';
+  setLight('fetching');
+  try{ var d=await fireFetchTown(name); fireUpdateMain(d); fireUpdateBreakdown(); fireRenderAllBreakdown(); setTown(name,d.risk); if(d.risk==='HIGH'||d.isNearFire||d.isFireSeason) setLight('danger'); else setLight('safe'); }catch(e){ document.getElementById('fire-bd-sentence').textContent=name+' — live data no load, check network.'; setLight('safe'); }
+  setTimeout(function(){ document.getElementById('fire-breakdown').scrollIntoView({behavior:'smooth',block:'nearest'}); },80);
+}
+function fireCloseBreakdown(){ document.getElementById('fire-breakdown').classList.remove('open'); }
+function fireOpenFull(){ location.href='fire.html?town='+encodeURIComponent(selectedTown); }
+document.querySelectorAll('.town').forEach(function(el){el.addEventListener('click',function(){fireOpenBreakdown(el.getAttribute('data-town'));});});
+function etineExtractLonLat(g){
+  var c=g.coordinates;
+  if(!c) return null;
+  while(Array.isArray(c) && Array.isArray(c[0])){ c = c[0]; }
+  if(!Array.isArray(c) || typeof c[0] !== 'number' || typeof c[1] !== 'number') return null;
+  return {lon:c[0], lat:c[1]};
+}
+async function fetchLiveFire(){
+  setLight('fetching');
+  var updEl=document.getElementById('fireLastUpdated');
+  if(updEl) updEl.textContent='Last update: Checking... • ' + new Date().toLocaleTimeString('en-GB') + ' GMT';
+  var fireCount=0,hotTowns=[],eonetCount=0,eonetError='';
+  try{
+    var eonetUrl='https://eonet.gsfc.nasa.gov/api/v3/events?category=wildfires&status=open&limit=100&days=30&bbox=0.30,6.75,0.60,6.40';
+    var eonet=await fetch(eonetUrl).then(function(r){return r.json();});
+    var events=(eonet&&eonet.events)||[];
+    eonetCount=events.length;
+    events.forEach(function(ev){
+      (ev.geometry||[]).forEach(function(g){
+        var pt=etineExtractLonLat(g);
+        if(!pt) return;
+        Object.keys(TOWNS).forEach(function(t){
+          var d=distKm(pt.lat,pt.lon,TOWNS[t].lat,TOWNS[t].lon);
+          if(d<12){fireCount++;if(hotTowns.indexOf(t)===-1)hotTowns.push(t);}
+        });
+      });
+    });
+  }catch(e){ eonetError=String(e&&e.message||e); console.log('EONET ERROR:', eonetError); }
+  fireHotTowns=hotTowns;
+  try{
+    for(var ti=0; ti<Object.keys(TOWNS).length; ti++){ var tn=Object.keys(TOWNS)[ti]; try{ await fireFetchTown(tn); }catch(e){} }
+    var d=fireLast[selectedTown]||await fireFetchTown(selectedTown);
+    fireUpdateMain(d);
+    fireUpdateBreakdown();
+    fireRenderAllBreakdown();
+    Object.keys(TOWNS).forEach(function(t){ var ld=fireLast[t]; if(ld) setTown(t,ld.risk); else setTown(t,'LOW'); });
+    hotTowns.forEach(function(t){setTown(t,'HIGH','Fire Alert - Check');});
+    var month=new Date().getMonth()+1; var isFireSeason=(month===12||month===1||month===2);
+    if(isFireSeason && hotTowns.length===0){Object.keys(TOWNS).forEach(function(t){ if(townLevels[t]!=='HIGH') setTown(t,'MED','Harmattan - Dry'); });}
+    applyTownHighlight();
+    if(d.risk==='HIGH'||hotTowns.length>0||isFireSeason){setLight('danger');}else{setLight('safe');}
+    var nowStr=new Date().toLocaleTimeString('en-GB')+' GMT';
+    var sroe=fireLast['SROE'], gag=fireLast['GAGBEFE'];
+    if(updEl) updEl.textContent='Last update: '+nowStr+' • SROE Alt '+(sroe?sroe.alt+'m • '+Math.round(sroe.pressure)+' hPa • VPD '+sroe.vpd.toFixed(2):'--')+' • GAGBEFE Alt '+(gag?gag.alt+'m • '+Math.round(gag.pressure)+' hPa • VPD '+gag.vpd.toFixed(2):'--')+' • EONET: '+eonetCount+(eonetError?' • EONET error: '+eonetError:'');
+    console.log('FIRE UPDATE ALL:', nowStr, fireLast);
+  }catch(e){ console.log('FIRE FETCH ERROR:', e); if(updEl) updEl.textContent='Last update FAILED: '+new Date().toLocaleTimeString('en-GB')+' GMT • Check network'; setLight('safe'); }
+}
+fetchLiveFire(); setInterval(fetchLiveFire, 900000);
+(function(){ try{ var q=new URLSearchParams(location.search).get('town'); if(q && TOWNS[q.toUpperCase()]){ setTimeout(function(){ fireOpenBreakdown(q.toUpperCase()); },700); } }catch(e){} })();
+</script>
+</body>
+</html>
