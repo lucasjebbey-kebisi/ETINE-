@@ -1,0 +1,102 @@
+<!-- ================= GO 9 - FINAL - NYAGBO BIOGRAPHIES - WITH ETINE LOGO ================= -->
+<section id="go9-biographies" style="background:#000; border:3px solid #00e5d4; border-radius:22px; padding:0; margin:12px 6px; font-family:Arial,sans-serif; box-shadow:0 0 22px #00e5d4aa; overflow:hidden;">
+<style>
+.go9-head{background:#003a35; padding:14px 12px; text-align:center;}
+.go9-title{color:#fff; font-weight:900; font-size:22px; line-height:1.2; text-transform:uppercase; margin:0;}
+.go9-title span{color:#00e5d4;}
+.go9-readonly{color:#ffd400; font-weight:900; font-size:12px; letter-spacing:1px; margin:6px 0 0; text-transform:uppercase;}
+.go9-body{padding:14px 12px; text-align:center;}
+.go9-desc{color:#fff; font-size:14px; line-height:1.5; font-weight:600; margin:0 0 14px;}
+.go9-desc b{color:#00e5d4;}
+.go9-btns{display:flex; flex-direction:column; gap:12px;}
+.go9-btn{display:flex; align-items:center; gap:12px; text-decoration:none; border-radius:16px; padding:12px; font-weight:900; font-size:19px; line-height:1.3; text-transform:uppercase; text-align:left;}
+.go9-btn1{background:#00e5d4; color:#000; box-shadow:0 0 18px #00e5d4;}
+.go9-btn2{background:#00e5d4; color:#000; box-shadow:0 0 18px #00e5d4; border:3px solid #ffd400;}
+.go9-btn3{background:#ffd400; color:#000; box-shadow:0 0 18px #ffd400;}
+.go9-btn small{display:block; font-size:12px; font-weight:800; margin-top:4px; text-transform:none;}
+.go9-logo{width:62px; height:62px; border-radius:50%; border:3px solid #ffd400; object-fit:cover; flex-shrink:0; box-shadow:0 0 12px #ffd400;}
+.go9-head-logo{width:68px; height:68px; border-radius:50%; border:3px solid #ffd400; object-fit:cover; box-shadow:0 0 14px #ffd400; margin-bottom:6px;}
+.go9-foot{color:#fff; text-align:center; font-size:12px; font-weight:700; padding:0 8px 12px; text-transform:uppercase;}
+</style>
+
+<div class="go9-head">
+  <img src="etine-logo.jpg" alt="Etine Logo" class="go9-head-logo">
+  <div class="go9-title">📖 HEADER: <span>NYAGBO<br>BIOGRAPHIES</span></div>
+  <div class="go9-readonly">🔒 READ ONLY - NO EDIT - ONE HEAD</div>
+</div>
+
+<div class="go9-body">
+  <p id="go9Info" class="go9-desc">Read only history. Tap any button - e go open <b>Wikipedia</b> for full biography. No edit inside. One Head - Edit Hidden.</p>
+
+  <div class="go9-btns">
+    <a class="go9-btn go9-btn1" href="https://en.wikipedia.org/wiki/Clemence_Jackson_Honyenuga" target="_blank">
+      <img src="etine-logo.jpg" alt="Etine" class="go9-logo">
+      <span>📖 Biography<small>Tap to Read on Wikipedia ›</small></span>
+    </a>
+
+    <a class="go9-btn go9-btn2" href="https://en.wikipedia.org/w/index.php?search=Nyagbo" target="_blank">
+      <img src="etine-logo.jpg" alt="Etine" class="go9-logo">
+      <span>📖 Nyagbo Biographies<small>Tap to Read All Nyagbo on Wikipedia ›</small></span>
+    </a>
+
+    <a class="go9-btn go9-btn3" href="https://en.wikipedia.org/wiki/Guan_people" target="_blank">
+      <img src="etine-logo.jpg" alt="Etine" class="go9-logo">
+      <span>🏔️ Guans History<small>Tap to Read on Wikipedia ›</small></span>
+    </a>
+  </div>
+</div>
+
+<div class="go9-foot">NYAGBO BIOGRAPHIES - READ ONLY - WIKIPEDIA - ONE HEAD - EDIT HIDDEN - PICTURE TECH</div>
+</section>
+<!-- ================= END GO 9 - FINAL ================= -->
+
+<!-- ================= CALENDAR - SAME AS OTHERS - GO9 - PASTE FOR BOTTOM ================= -->
+<section id="go-cal" style="background:#000; border:3px solid #00e5d4; border-radius:22px; padding:12px; margin:12px 6px; font-family:Arial,sans-serif; box-shadow:0 0 22px #00e5d4aa; overflow:hidden;">
+<style>
+@keyframes goCalSpin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+.go-cal-logo{width:62px; height:62px; border-radius:50%; border:3px solid #00e5d4; object-fit:cover; box-shadow:0 0 12px #00e5d4; animation:goCalSpin 12s linear infinite; margin:0 auto 8px; display:block;}
+.go-cal-title{color:#00e5d4; text-align:center; font-weight:900; font-size:20px; text-transform:uppercase; margin:0 0 4px;}
+.go-cal-date{color:#fff; text-align:center; font-weight:800; font-size:14px; margin:0 0 10px;}
+.go-cal-nav{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:10px;}
+.go-cal-nav button{background:#022a21; color:#00e5d4; border:2px solid #00e5d4; border-radius:12px; padding:10px 6px; font-weight:900; font-size:14px; cursor:pointer;}
+.go-cal-nav button:nth-child(2){background:#00e5d4; color:#000;}
+.go-cal-grid{display:grid; grid-template-columns:repeat(7,1fr); gap:5px; text-align:center;}
+.go-cal-day{color:#00e5d4; font-weight:900; font-size:13px; padding:6px 0;}
+.go-cal-cell{background:#111; color:#fff; font-weight:800; font-size:14px; padding:10px 0; border-radius:10px; border:1px solid #333;}
+.go-cal-cell.today{background:#00e5d4; color:#000; border-color:#00e5d4; box-shadow:0 0 10px #00e5d4;}
+.go-cal-cell.dim{opacity:.35;}
+.go-cal-foot{color:#fff; text-align:center; font-size:12px; font-weight:700; margin-top:10px; text-transform:uppercase; display:flex; align-items:center; justify-content:center; gap:6px;}
+.go-cal-foot-logo{width:28px; height:28px; border-radius:50%; border:2px solid #00e5d4; object-fit:cover;}
+</style>
+<img src="etine-logo.jpg" alt="Etine Logo" class="go-cal-logo">
+<div class="go-cal-title">📅 ETINE CALENDAR — LIVE — GMT — ONE HEAD</div>
+<div class="go-cal-date" id="go-cal-today">--</div>
+<div class="go-cal-nav">
+  <button onclick="goCalMove(-1)">◀ Prev</button>
+  <button onclick="goCalToday()">Today</button>
+  <button onclick="goCalMove(1)">Next ▶</button>
+</div>
+<div class="go-cal-grid" id="go-cal-grid"></div>
+<div class="go-cal-foot"><img src="etine-logo.jpg" class="go-cal-foot-logo"><span>CALENDAR - NYAGBO - ONE HEAD - EDIT HIDDEN - PICTURE TECH</span></div>
+<script>
+var goCalView = new Date();
+var goCalNow = new Date();
+function goCalRender(){
+  var y = goCalView.getFullYear(), m = goCalView.getMonth();
+  var months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  document.getElementById('go-cal-today').textContent = months[m] + " " + y + " — Today: " + goCalNow.toUTCString().slice(0,16) + " — GMT";
+  var grid = document.getElementById('go-cal-grid');
+  grid.innerHTML = '';
+  ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach(function(d){ var h=document.createElement('div'); h.className='go-cal-day'; h.textContent=d; grid.appendChild(h); });
+  var first = new Date(y, m, 1).getDay();
+  var days = new Date(y, m+1, 0).getDate();
+  var prevDays = new Date(y, m, 0).getDate();
+  for(var i=first-1;i>=0;i--){ var c=document.createElement('div'); c.className='go-cal-cell dim'; c.textContent=prevDays-i; grid.appendChild(c); }
+  for(var d=1;d<=days;d++){ var cell=document.createElement('div'); cell.className='go-cal-cell'; cell.textContent=d; if(d===goCalNow.getDate() && m===goCalNow.getMonth() && y===goCalNow.getFullYear()) cell.classList.add('today'); grid.appendChild(cell); }
+}
+function goCalMove(n){ goCalView.setMonth(goCalView.getMonth()+n); goCalRender(); }
+function goCalToday(){ goCalView = new Date(); goCalRender(); }
+goCalRender();
+</script>
+</section>
+<!-- ================= END CALENDAR - GO9 ================= -->
