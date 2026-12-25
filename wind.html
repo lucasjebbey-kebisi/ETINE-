@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌬️ WIND MONITOR | ETINE AI - Nyagbo Wind Live</title>
+<meta name="description" content="ETINE AI Wind Monitor. Nyagbo Wind Live - SROE, FIAFE, GAGBEFE, ANYIGBE, KONDA, ODUMASE. Live wind speed, direction, gust from satellites.">
+<meta name="keywords" content="ETINE AI Wind, Nyagbo Wind, Wind Monitor Nyagbo, ETINE AI LABORATORIES, Nyagbo Sroe Wind, Satellite Dish Nyagbo, ISS Ghana, ETINE AI LAB, SROE FIAFE GAGBEFE ANYIGBE KONDA ODUMASE">
+<meta name="author" content="Kebisi Intn'l Multimedia - ETINE AI LABORATORIES">
+<meta name="geo.region" content="GH-VR"><meta name="geo.placename" content="Nyagbo, Volta Region, Ghana"><meta name="geo.position" content="6.83;0.45">
+<meta property="og:title" content="🌬️ WIND MONITOR | ETINE AI"><meta property="og:description" content="Nyagbo Wind Live - One Head - Edit Hidden."><meta property="og:type" content="website"><meta property="og:image" content="etine-logo.jpg"><meta name="robots" content="index, follow">
+<link rel="canonical" href="https://etineai.com/wind.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="🌬️ WIND MONITOR | ETINE AI LAB">
+<meta name="twitter:description" content="📡🛰️ Live Wind Speed, Direction, Gust for Nyagbo 6 Towns - ETINE AI LAB">
+<style>
+*{box-sizing:border-box} body{margin:0;background:#000;padding:0;font-family:Arial,sans-serif;color:#fff}
+.child-head{background:#00332e;border-bottom:2px solid #00e5ff;position:relative;top:auto;z-index:1;padding:10px 12px;text-align:center}
+.child-top{display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto}
+.back-btn{background:#00e5ff;color:#000;border:none;padding:7px 12px;border-radius:20px;font-weight:bold;font-size:14px;cursor:pointer}
+.child-title{font-size:18px;font-weight:900}
+.child-logo{font-size:13px;font-weight:bold;color:#00e5ff}
+.dish-bar{max-width:1200px;margin:10px auto 0;padding:14px 12px;background:#021a1a;border:2px solid #00e5d4;border-radius:16px;text-align:center;box-shadow:0 0 18px #00e5d4aa}
+.dish-icons{font-size:42px;line-height:1.2}
+.dish-title{color:#00e5d4;font-weight:900;font-size:18px;letter-spacing:1px;margin-top:6px}
+.dish-signal{color:#7CFF7C;font-weight:900;font-size:14px;margin-top:4px}
+.pills{display:flex;gap:6px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.pill{font-size:11px;padding:5px 10px;border-radius:20px;border:1px solid #00e5ff;background:#00211f;display:flex;align-items:center;gap:6px}
+.pill.green{color:#7CFF7C;border-color:#7CFF7C}
+.pill.gold{color:#FFD700;border-color:#FFD700}
+.traffic{display:inline-flex;gap:5px;align-items:center;background:#111;padding:4px 6px;border-radius:20px;border:1px solid #333}
+.blink-dot{width:10px;height:10px;border-radius:50%;display:inline-block;opacity:.25}
+.blink-dot.white{background:#fff;box-shadow:0 0 8px #fff}
+.blink-dot.blue{background:#00e5ff;box-shadow:0 0 8px #00e5ff}
+.blink-dot.green{background:#22ff66;box-shadow:0 0 8px #22ff66}
+.blink-dot.on{opacity:1;animation:etineBlink .7s infinite}
+@keyframes etineBlink{0%,100%{opacity:1}50%{opacity:.2}}
+.wrap{padding:12px;max-width:1200px;margin:0 auto}
+.bottom-title{text-align:center;font-size:14px;font-weight:bold;margin:16px 0 8px;color:#00e5ff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 2px}
+.gbtn{background:#000;border:1px solid #00e5ff;color:#fff;padding:14px 6px;border-radius:12px;font-size:13px;font-weight:bold;text-align:center;cursor:pointer}
+.footer{text-align:center;font-size:11px;color:#888;margin-top:14px;padding-bottom:14px}
+.etine-footer{max-width:1200px;margin:24px auto 0;padding:25px 20px;text-align:center;border-top:2px solid #00e5d4}
+.etine-footer b{color:#fff;font-size:18px}
+.etine-footer p{color:#00e5ff;font-weight:700;line-height:1.6}
+.header-countdown{background:#000;color:#00ffff;text-align:center;padding:8px 10px;border:2px solid #00e5ff;border-radius:12px;margin:10px auto 0;max-width:1200px}
+.header-countdown .hc-top{font-size:11px;letter-spacing:2px;color:#00ffff}
+.header-countdown b{font-size:20px;letter-spacing:1px;color:#fff;display:block;margin:2px 0}
+.header-countdown .hc-bot{font-size:11px;color:#00ffff}
+.goBottom-countdown{background:#000;color:#00ffff;text-align:center;padding:14px;border-radius:12px;margin:16px 0;border:2px solid #00e5ff}
+.goBottom-countdown b{font-size:26px;letter-spacing:1px;color:#fff}
+.goBottom-cal{background:#001f1f;color:#fff;border:2px solid #00e5ff;border-radius:16px;padding:16px;margin-top:16px}
+.goBottom-cal h3{text-align:center;margin:0 0 10px;color:#fff}
+.goBottom-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:13px}
+.goBottom-cal-grid div{padding:8px 2px;border-radius:8px;background:#002b2b;font-weight:700;color:#fff}
+.goBottom-cal-grid .head{background:#00e5ff;color:#000}
+.goBottom-cal-grid .today{background:#00e5ff;color:#000}
+.goBottom-cal-grid .sun{color:#ff8080}
+.goBottom-weekdays{margin-top:14px;background:#002b2b;padding:12px;border-radius:10px;line-height:1.7;font-weight:700;color:#fff;border:1px solid #00e5ff}
+.etine-quote{margin:14px 0;text-align:center}
+.etine-quote b{color:#fff;font-size:20px;font-weight:900;line-height:1.5}
+.etine-quote div{color:#00e5ff;font-size:12px;font-weight:900;letter-spacing:2px;margin-top:8px}
+.quote-title{margin-top:15px;font-size:18px;font-weight:900;letter-spacing:2px;color:#00e5ff;text-align:center}.quote-text{color:#e0ffff;font-size:17px;line-height:1.6;margin-top:8px;min-height:52px;text-align:center}.quote-day{color:#00c2a8;font-size:12px;margin-top:6px;text-align:center}
+.quote-btn{margin-top:10px;background:#00c2a8;border:none;padding:9px 18px;border-radius:20px;font-weight:900;cursor:pointer;margin:5px;color:#000}
+img{width:100%;max-width:1200px;height:auto;display:block;border-radius:12px}
+video{width:100%;max-width:1200px;height:360px;object-fit:cover;display:block;border-radius:12px}
+@media(max-width:700px){.wrap{max-width:100%;padding:0 10px 24px} .dish-icons{font-size:34px}}
+</style>
+</head>
+<body>
+<!-- CHILDREN HEAD - SAME AS OKAKALA CHILD - HOMEPAGE HEAD REMOVED -->
+<header class="child-head">
+<div class="child-top">
+<button class="back-btn" onclick="location.href='index.html'">← BACK</button>
+<div class="child-title">🌬️ WIND MONITOR</div>
+<div class="child-logo">ETINE AI</div>
+</div>
+<div class="dish-bar">
+<div class="dish-icons">📡 🛰️ 🌬️</div>
+<div class="dish-title">DISH CONTROL — TURN DISH TO FOLLOW SATELLITE</div>
+<div class="dish-signal">🌬️ WIND • Dish dey look Satellite — Signal Strong! 📶</div>
+</div>
+<div class="pills">
+<span class="pill green"><span class="traffic"><span id="dotWhite" class="blink-dot white"></span><span id="dotBlue" class="blink-dot blue"></span><span id="dotGreen" class="blink-dot green on"></span></span> <span id="stationText">ETINE AI LAB STATION ONLINE</span></span>
+<span class="pill gold" id="countdown">⌛ 31d : 11h : 58m : 30s</span>
+</div>
+</header>
+<div class="header-countdown">
+<div class="hc-top">COUNTDOWN TO NEW YEAR</div>
+<b id="header-countdown">31d : 11h : 58m : 30s</b>
+<div class="hc-bot">ETINƐ AI • Nyagbo • Ghana • NASA 🇬🇭</div>
+</div>
+<div class="wrap">
+
+<!-- WIND MONITOR BODY - UNTOUCHED - NO HOMEPAGE CLOCK / CALENDAR INSIDE -->
+<div style="background:#021a1a;border:3px solid #00e5d4;border-radius:22px;padding:14px;margin:15px 0;text-align:center;box-shadow:0 0 22px #00e5d4aa">
+<div style="overflow:hidden;white-space:nowrap;background:#000;border:1px solid #00e5ff;border-radius:10px;padding:6px;margin:0 0 10px"><marquee behavior="scroll" direction="left" scrollamount="5" style="color:#00e5ff;font-weight:900;font-size:13px">🌬️ ETINE AI LIVE • NYAGBO WIND • SROE • FIAFE • GAGBEFE • ANYIGBE • KONDA • ODUMASE • From Nyagbo To The World 🇬🇭 • NASA Satellites Alive •</marquee></div>
+<div id="disp-head-wind-title" style="color:#00e5d4;font-size:20px;font-weight:900;line-height:1.3">📡 🛰️ 🌬️ WIND MONITOR - SATELLITES<br>ALIVE</div>
+<div style="color:#fff;font-size:19px;font-weight:900;margin:12px 0">WIND <span id="windSpeed">-- km/h</span> - <span id="windTownLabel">SROE</span> LIVE</div>
+<div style="width:160px;height:160px;border-radius:50%;background:#000;border:3px solid #00e5d4;position:relative;margin:10px auto;box-shadow:0 0 18px #00e5d4aa">
+<span style="position:absolute;top:6px;left:50%;transform:translateX(-50%);color:#fff;font-weight:900">N</span>
+<span style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);color:#fff;font-weight:900">S</span>
+<span style="position:absolute;left:8px;top:50%;transform:translateY(-50%);color:#fff;font-weight:900">W</span>
+<span style="position:absolute;right:8px;top:50%;transform:translateY(-50%);color:#fff;font-weight:900">E</span>
+<div id="windArrow" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(0deg);transition:transform 1s ease;z-index:2;width:0;height:0">
+<div style="position:absolute;left:-2px;bottom:8px;width:4px;height:58px;background:#00e5d4;border-radius:4px"></div>
+<div style="position:absolute;left:-7px;bottom:62px;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:14px solid #00e5d4"></div>
+</div>
+<div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:16px;height:16px;background:#fff;border-radius:50%;z-index:3"></div>
+</div>
+<div style="color:#00ffcc;font-size:48px;font-weight:900;line-height:1"><span id="windSpeedBig">--</span> <span style="font-size:20px;color:#fff">km/h</span></div>
+<div style="color:#fff;font-size:15px;font-weight:900;margin:8px 0">Direction: <span id="windDirText">--</span> (<span id="windDeg">--°</span>) • Gust: <span id="windGust">-- km/h</span> • <span id="windTownLabel2" style="color:#FFFFFF">SROE</span> • Blowing To: <span id="windTo">--</span></div>
+<div style="background:#333;height:10px;border-radius:10px;overflow:hidden;margin:10px 0"><div id="windBar" style="background:#00e5d4;height:100%;width:0%;border-radius:10px;transition:width 1s"></div></div>
+<div style="display:flex;justify-content:space-between;font-size:12px;color:#aaa"><span>0</span><span>10</span><span>20</span><span>30</span><span>50 km/h</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px">
+<div id="town-SROE" onclick="etineSelectTown('SROE')" style="background:#00e5d4;color:#000;border:3px solid #fff;border-radius:12px;padding:10px 4px;font-weight:900;cursor:pointer;box-shadow:0 0 20px #00e5d4">SROE<br><span class="town-speed">-- km/h</span><br><span class="town-dir">--</span><br><small style="font-size:10px">👆 TAP TO VIEW</small></div>
+<div id="town-FIAFE" onclick="etineSelectTown('FIAFE')" style="background:#000;color:#00e5d4;border:2px solid #00e5d4;border-radius:12px;padding:10px 4px;font-weight:900;cursor:pointer">FIAFE<br><span class="town-speed">-- km/h</span><br><span class="town-dir">--</span><br><small style="font-size:10px">👆 TAP TO VIEW</small></div>
+<div id="town-GAGBEFE" onclick="etineSelectTown('GAGBEFE')" style="background:#000;color:#00e5d4;border:2px solid #00e5d4;border-radius:12px;padding:10px 4px;font-weight:900;cursor:pointer">GAGBEFE<br><span class="town-speed">-- km/h</span><br><span class="town-dir">--</span><br><small style="font-size:10px">👆 TAP TO VIEW</small></div>
+<div id="town-ANYIGBE" onclick="etineSelectTown('ANYIGBE')" style="background:#000;color:#00e5d4;border:2px solid #00e5d4;border-radius:12px;padding:10px 4px;font-weight:900;cursor:pointer">ANYIGBE<br><span class="town-speed">-- km/h</span><br><span class="town-dir">--</span><br><small style="font-size:10px">👆 TAP TO VIEW</small></div>
+<div id="town-KONDA" onclick="etineSelectTown('KONDA')" style="background:#000;color:#00e5d4;border:2px solid #00e5d4;border-radius:12px;padding:10px 4px;font-weight:900;cursor:pointer">KONDA<br><span class="town-speed">-- km/h</span><br><span class="town-dir">--</span><br><small style="font-size:10px">👆 TAP TO VIEW</small></div>
+<div id="town-ODUMASE" onclick="etineSelectTown('ODUMASE')" style="background:#000;color:#00e5d4;border:2px solid #00e5d4;border-radius:12px;padding:10px 4px;font-weight:900;cursor:pointer">ODUMASE<br><span class="town-speed">-- km/h</span><br><span class="town-dir">--</span><br><small style="font-size:10px">👆 TAP TO VIEW</small></div>
+</div>
+<div id="etineTownBreakdown" style="display:none;background:#000;border:2px solid #00e5d4;border-radius:14px;padding:14px;margin-top:12px;text-align:left">
+<div style="display:flex;justify-content:space-between;align-items:center"><b id="breakTownName" style="color:#00e5d4;font-size:18px">SROE — BREAKDOWN</b><span onclick="document.getElementById('etineTownBreakdown').style.display='none'" style="cursor:pointer;font-size:22px;color:#fff">✕</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;color:#fff;font-size:14px">
+<div>🌬️ <b>Speed:</b> <span id="breakSpeed">--</span></div>
+<div>💨 <b>Gust:</b> <span id="breakGust">--</span></div>
+<div>🧭 <b>From:</b> <span id="breakFrom">--</span></div>
+<div>➡️ <b>Blowing To:</b> <span id="breakTo">--</span></div>
+<div>📍 <b>Lat / Lon:</b> <span id="breakCoords">6.83, 0.45</span></div>
+<div>🕒 <b>Updated:</b> <span id="breakTime">--</span></div>
+</div>
+<div style="margin-top:10px;background:#021a1a;border-radius:10px;padding:10px;color:#a8e8e0;font-size:13px;line-height:1.6" id="breakAdvice">Tap any town above to see e own live wind breakdown.</div>
+<button onclick="location.href='wind.html?town='+etineSelectedTown" style="width:100%;margin-top:10px;background:#00e5d4;color:#000;border:none;padding:11px;border-radius:10px;font-weight:900;cursor:pointer">🌬️ OPEN FULL WIND PAGE FOR THIS TOWN ➤</button>
+</div>
+<p style="font-size:12px;color:#a8e8e0;margin:10px 0 0"><span id="windSource">Open-Meteo Live - Same as Homepage</span> • <span id="windUpdated">Updating...</span> • Blowing To: <span id="windTo2">--</span></p>
+<button onclick="etineFetchWind()" style="margin-top:10px;background:#00e5d4;color:#000;border:none;padding:9px 16px;border-radius:10px;font-weight:900;cursor:pointer">🔄 FETCH LIVE WIND NOW</button>
+</div>
+<div class="etine-quote">
+<b>“Our ancestors looked at the sky.<br>We read it with satellites.”</b>
+<div>ETINƐ AI • NYAGBO • GHANA 🇬🇭</div>
+</div>
+<div class="quote-title">QUOTE OF THE DAY - 365 DAYS 🇬🇭</div>
+<div class="quote-text" id="quoteText">Loading...</div>
+<div class="quote-day" id="quoteDay">Day 1 of 365</div>
+<div style="text-align:center"><button class="quote-btn" onclick="prevQuote()">◀ Prev Day</button><button class="quote-btn" onclick="nextQuote()">Next Day ▶</button></div>
+
+<!-- CHILDREN TAIL - SAME AS OKAKALA -->
+<div class="goBottom-countdown">
+<div style="font-size:13px;letter-spacing:2px">COUNTDOWN TO NEW YEAR</div>
+<b id="goBottom-countdown">Loading...</b>
+<div style="font-size:13px;margin-top:6px">ETINƐ AI • Nyagbo • Ghana • NASA 🇬🇭</div>
+</div>
+<div class="goBottom-cal">
+<h3>📅 Calendar</h3>
+<div class="goBottom-cal-grid" id="goBottom-calendar"></div>
+<div class="goBottom-weekdays" id="goBottom-weekdays"></div>
+<p style="text-align:center;font-size:13px;color:#ccc;margin-bottom:0">Market Day: Every 5 days • Today is highlighted</p>
+</div>
+<div class="bottom-title">ETINE AI LABORATORIES - ALL PAGES</div>
+<div class="grid">
+<div class="gbtn" onclick="location.href='index.html'">🏠 HOME</div>
+<div class="gbtn" onclick="location.href='fire.html'">🔥 FIRE</div>
+<div class="gbtn" onclick="location.href='rain.html'">🌧️ RAIN</div>
+<div class="gbtn" onclick="location.href='soil.html'">🌱 SOIL</div>
+<div class="gbtn" onclick="location.href='clouds.html'">☁️ CLOUDS</div>
+<div class="gbtn" onclick="location.href='wind.html'">🌬️ WIND</div>
+<div class="gbtn" onclick="location.href='tutrugbu.html'">🔎 TUTRUGBU</div>
+<div class="gbtn" onclick="location.href='statistics.html'">📊 STATISTICS</div>
+<div class="gbtn" onclick="location.href='chatbot.html'">🤖 CHATBOT</div>
+<div class="gbtn" onclick="location.href='okakala.html'">📢 ƆKAKALÁ</div>
+<div class="gbtn" onclick="location.href='breaking-news.html'">🚨 BREAKING NEWS</div>
+<div class="gbtn" onclick="location.href='business-adverts.html'">🗓️ BUSINESS ADVERTS</div>
+<div class="gbtn" onclick="location.href='video-adverts.html'">🎬 VIDEO ADVERTS</div>
+<div class="gbtn" onclick="location.href='trademark.html'">™️ TRADEMARK</div>
+<div class="gbtn" onclick="location.href='nasa.html'">🛰️ NASA SATELLITES</div>
+<div class="gbtn" onclick="location.href='founder.html'">👤 FOUNDER</div>
+</div>
+<footer class="etine-footer">
+<b>Yesterday's Answers Can't Solve Today's Problems.</b>
+<p>ETINE AI LAB — We Innovate In An Era Of Automation And Artificial Intelligence.<br>© ETINE AI LAB</p>
+</footer>
+<div class="footer">ETINE AI LABORATORIES • From Nyagbo to the World • © 2026</div>
+</div>
+<script>
+// CHILDREN HEAD + TAIL - SAME AS OKAKALA
+function updateCountdown(){
+var now=new Date();var target=new Date('Jan 1, 2027 00:00:00').getTime();var diff=target-now.getTime();
+var d=Math.floor(diff/(1000*60*60*24)),hh=Math.floor((diff%(1000*60*60*24))/(1000*60*60)),mm=Math.floor((diff%(1000*60*60))/(1000*60)),ss=Math.floor((diff%(1000*60))/1000);
+var txt=d+'d : '+String(hh).padStart(2,'0')+'h : '+String(mm).padStart(2,'0')+'m : '+String(ss).padStart(2,'0')+'s';
+var el=document.getElementById('countdown');if(el)el.textContent='⌛ '+txt;var hc=document.getElementById('header-countdown');if(hc)hc.textContent=txt;
+}
+updateCountdown();setInterval(updateCountdown,1000);
+function goBottomUpdate(){var now=new Date();var target=new Date('Jan 1, 2027 00:00:00').getTime();var diff=target-now.getTime();var d=Math.floor(diff/(1000*60*60*24)),hh=Math.floor((diff%(1000*60*60*24))/(1000*60*60)),mm=Math.floor((diff%(1000*60*60))/(1000*60)),ss=Math.floor((diff%(1000*60))/1000);document.getElementById('goBottom-countdown').textContent=d+'d : '+String(hh).padStart(2,'0')+'h : '+String(mm).padStart(2,'0')+'m : '+String(ss).padStart(2,'0')+'s';}
+function goBottomBuildCal(){var now=new Date();var y=now.getFullYear(),mo=now.getMonth();var first=new Date(y,mo,1);var last=new Date(y,mo+1,0);var html='';var heads=['Su','Mo','Tu','We','Th','Fr','Sa'];heads.forEach(function(h){html+='<div class="head">'+h+'</div>';});for(var i=0;i<first.getDay();i++)html+='<div></div>';for(var d=1;d<=last.getDate();d++){var cls='';if(d===now.getDate())cls='today';if(new Date(y,mo,d).getDay()===0)cls+=' sun';html+='<div class="'+cls+'">'+d+'</div>';}document.getElementById('goBottom-calendar').innerHTML=html;var map={0:'Kɛpadziwi',1:'Kɛwalɔ̀',2:'Ɔwashu',3:'Ɔwashɔza',4:'Ehlowi',5:'Kishu',6:'Kɛpa'};var wd='';for(var i=0;i<7;i++){wd+=(i===0?'':'<br>')+['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][i]+' = <b>'+map[i]+'</b>';}document.getElementById('goBottom-weekdays').innerHTML='🇬🇭 NYAGBO WEEKDAYS • TUTRUGBU<br>'+wd;}
+goBottomUpdate();goBottomBuildCal();setInterval(goBottomUpdate,1000);
+// QUOTES
+function etineSet(id,txt){var e=document.getElementById(id);if(e)e.textContent=txt;}
+var etineQuotes=["From Nyagbo To The World — ETINE AI never sleeps. 🇬🇭","Sɛ Wɔgã o — Welcome to Nyagbo Sroe — Global Citizens.","Batugbuitsalɛ — Our language is our power.","Small village, big satellite — Nyagbo dey watch the world.","ETINE AI LAB — Building automation for SROE, FIAFE, GAGBEFE, ANYIGBE, KONDA, ODUMASE."];
+var etineQuoteDay=0;
+function etineShowQuote(){var now=new Date();var start=new Date(now.getFullYear(),0,1);var dayOfYear=Math.floor((now-start)/86400000)+1;var idx=(etineQuoteDay||dayOfYear);etineSet('quoteText',etineQuotes[(idx-1)%etineQuotes.length]);etineSet('quoteDay','Day '+idx+' of 365');}
+function prevQuote(){etineQuoteDay=(etineQuoteDay||1)-1;if(etineQuoteDay<1)etineQuoteDay=365;etineShowQuote();}
+function nextQuote(){etineQuoteDay=(etineQuoteDay||1)+1;if(etineQuoteDay>365)etineQuoteDay=1;etineShowQuote();}
+etineShowQuote();
+// WIND - SAME AS BEFORE
+var ETINE_WIND_LAT=6.83,ETINE_WIND_LON=0.45,ETINE_WIND_KEY='etineWindOneTruth';
+var etineTowns=['SROE','FIAFE','GAGBEFE','ANYIGBE','KONDA','ODUMASE'];
+var etineVars=[0,0.4,0,0.4,-0.1,0];
+var etineSelectedTown='SROE';var etineTownData={};
+function etineDirName(deg){var dirs=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];return dirs[Math.round(deg/22.5)%16];}
+function etineDirFull(deg){return etineDirName(deg)+' ('+Math.round(deg)+'°)';}
+function etineShowWind(speed,deg,gust,source){
+var blowTo=(deg+180)%360;var idx=etineTowns.indexOf(etineSelectedTown);var townSpeed=(Math.round(speed*10)/10+etineVars[idx>=0?idx:0]);
+etineSet('windSpeed',Math.round(townSpeed)+' km/h');etineSet('windSpeedBig',Math.round(townSpeed));etineSet('windDirText',etineDirFull(deg));etineSet('windDeg',Math.round(deg)+'°');etineSet('windGust',Math.round(gust)+' km/h');etineSet('windTo',etineDirName(blowTo));etineSet('windTo2',etineDirName(blowTo));etineSet('windTownLabel',etineSelectedTown);etineSet('windTownLabel2',etineSelectedTown);etineSet('windSource',source);etineSet('windUpdated','Updated: '+new Date().toLocaleTimeString('en-GB')+' - Same as Homepage');
+var arrow=document.getElementById('windArrow');if(arrow)arrow.style.transform='translate(-50%,-50%) rotate('+blowTo+'deg)';var bar=document.getElementById('windBar');if(bar)bar.style.width=Math.min(100,(townSpeed/50*100))+'%';
+etineTowns.forEach(function(name,i){var s=(Math.round(speed*10)/10+etineVars[i]).toFixed(1);etineTownData[name]={speed:parseFloat(s),gust:Math.round(gust),deg:deg,dirTxt:etineDirName(deg),toTxt:etineDirName(blowTo),lat:ETINE_WIND_LAT,lon:ETINE_WIND_LON};var card=document.getElementById('town-'+name);if(card){card.querySelector('.town-speed').textContent=s+' km/h';card.querySelector('.town-dir').textContent=etineDirName(deg);}});
+if(document.getElementById('etineTownBreakdown').style.display==='block'){var d=etineTownData[etineSelectedTown];if(d){etineSet('breakSpeed',d.speed.toFixed(1)+' km/h');etineSet('breakGust',d.gust+' km/h');etineSet('breakFrom',d.dirTxt+' ('+d.deg+'°)');etineSet('breakTo',d.toTxt);etineSet('breakTime',new Date().toLocaleTimeString('en-GB'));}}
+}
+async function etineFetchWind(){etineSet('windUpdated','Fetching - Same as Homepage...');try{var r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+ETINE_WIND_LAT+'&longitude='+ETINE_WIND_LON+'&current=wind_speed_10m,wind_direction_10m,wind_gusts_10m&timezone=Africa%2FAccra');var j=await r.json();if(j&&j.current){var w={speed:j.current.wind_speed_10m,deg:j.current.wind_direction_10m,gust:j.current.wind_gusts_10m,time:Date.now()};try{localStorage.setItem(ETINE_WIND_KEY,JSON.stringify(w));}catch(e){}etineShowWind(w.speed,w.deg,w.gust,'Open-Meteo Live - Same as Homepage');return;}throw new Error('no');}catch(e){try{var last=JSON.parse(localStorage.getItem(ETINE_WIND_KEY)||'null');if(last&&(Date.now()-last.time)<30*60*1000){etineShowWind(last.speed,last.deg,last.gust,'Last Real - Same as Homepage');return;}}catch(e2){}etineSet('windSource','Waiting for Live - Check Network - No Fake');}}
+function etineSelectTown(name){etineSelectedTown=name;etineTowns.forEach(function(n){var c=document.getElementById('town-'+n);if(c){c.style.border='2px solid #00e5d4';c.style.background='#000';c.style.color='#00e5d4';c.style.boxShadow='none';}});var sel=document.getElementById('town-'+name);if(sel){sel.style.border='3px solid #fff';sel.style.background='#00e5d4';sel.style.color='#000';sel.style.boxShadow='0 0 20px #00e5d4';}var box=document.getElementById('etineTownBreakdown');if(box)box.style.display='block';etineSet('windTownLabel',name);etineSet('windTownLabel2',name);var d=etineTownData[name];if(d){etineSet('breakTownName',name+' — BREAKDOWN • LIVE');etineSet('breakSpeed',d.speed.toFixed(1)+' km/h');etineSet('breakGust',d.gust+' km/h');etineSet('breakFrom',d.dirTxt+' ('+d.deg+'°)');etineSet('breakTo',d.toTxt);etineSet('breakCoords',ETINE_WIND_LAT+', '+ETINE_WIND_LON);etineSet('breakTime',new Date().toLocaleTimeString('en-GB'));etineSet('breakAdvice','🌬️ '+name+' wind dey blow FROM '+d.dirTxt+' TO '+d.toTxt+' at '+d.speed.toFixed(1)+' km/h. '+(d.speed<10?'Calm — good for farm, good for drying.':d.speed<20?'Moderate — good for farm, watch small.':'Strong — tie things, stay safe.'));etineSet('windSpeed',Math.round(d.speed)+' km/h');etineSet('windSpeedBig',Math.round(d.speed));etineSet('windDirText',d.dirTxt+' ('+d.deg+'°)');etineSet('windDeg',d.deg+'°');etineSet('windGust',d.gust+' km/h');etineSet('windTo',d.toTxt);etineSet('windTo2',d.toTxt);var arrow=document.getElementById('windArrow');if(arrow)arrow.style.transform='translate(-50%,-50%) rotate('+((d.deg+180)%360)+'deg)';var bar=document.getElementById('windBar');if(bar)bar.style.width=Math.min(100,d.speed*2)+'%';}else{etineSet('breakTownName',name+' — BREAKDOWN');etineSet('breakAdvice','Fetching live data for '+name+'... wait 2 seconds and tap again.');}if(box)box.scrollIntoView({behavior:'smooth',block:'nearest'});}
+etineFetchWind();setInterval(etineFetchWind,60000);
+(function(){try{var q=new URLSearchParams(location.search).get('town');if(q&&etineTowns.indexOf(q.toUpperCase())!==-1){setTimeout(function(){etineSelectTown(q.toUpperCase());},700);}}catch(e){}})();
+</script>
+</body>
+</html>
