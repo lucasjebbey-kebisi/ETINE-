@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLOUDS DATA | ETINE AI LABORATORIES - Live Clouds Rain Satellite Nyagbo</title>
+<meta name="description" content="ETINE AI Clouds Data. Live clouds, rain satellite for SROE FIAFE GAGBEFE ANYIGBE KONDA ODUMASE Nyagbo Ghana. RainViewer Live Radar.">
+<meta name="keywords" content="ETINE AI Clouds Data, Clouds Nyagbo, RainViewer Ghana, Satellite Clouds Nyagbo">
+<meta name="author" content="Kebisi Intn'l Multimedia - ETINE AI LABORATORIES">
+<meta name="geo.region" content="GH-VR"><meta name="geo.placename" content="Nyagbo, Volta Region, Ghana"><meta name="geo.position" content="6.83;0.45">
+<meta property="og:title" content="CLOUDS DATA | ETINE AI"><meta property="og:description" content="Live Clouds + Rain Radar for Nyagbo - 6 Towns - RainViewer Live."><meta property="og:type" content="website"><meta name="robots" content="index, follow">
+<style>
+*{box-sizing:border-box} body{margin:0;background:#000;padding:0;font-family:Arial,sans-serif;color:#fff}
+.child-head{background:#00332e;border-bottom:2px solid #00e5ff;position:relative !important;top:auto !important;z-index:1 !important;padding:10px 12px;text-align:center}
+.child-top{display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto}
+.back-btn{background:#00e5ff;color:#000;border:none;padding:7px 12px;border-radius:20px;font-weight:bold;font-size:14px;cursor:pointer}
+.child-title{font-size:18px;font-weight:900}
+.child-logo{font-size:13px;font-weight:bold;color:#00e5ff}
+.dish-bar{max-width:1200px;margin:10px auto 0;padding:14px 12px;background:#001f1f;border:2px solid #00e5d4;border-radius:16px;text-align:center;box-shadow:0 0 18px #00e5d4aa}
+.dish-icons{font-size:42px;line-height:1.2}
+.dish-title{color:#00e5d4;font-weight:900;font-size:18px;letter-spacing:1px;margin-top:6px}
+.dish-signal{color:#7CFF7C;font-weight:900;font-size:14px;margin-top:4px}
+.pills{display:flex;gap:6px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.pill{font-size:11px;padding:5px 10px;border-radius:20px;border:1px solid #00e5ff;background:#00211f;display:flex;align-items:center;gap:6px}
+.pill.green{color:#7CFF7C;border-color:#7CFF7C}
+.pill.gold{color:#FFD700;border-color:#FFD700}
+.traffic{display:inline-flex;gap:5px;align-items:center;background:#111;padding:4px 6px;border-radius:20px;border:1px solid #333}
+.blink-dot{width:10px;height:10px;border-radius:50%;display:inline-block;opacity:.25}
+.blink-dot.white{background:#ffffff;box-shadow:0 0 8px #ffffff}
+.blink-dot.blue{background:#00e5ff;box-shadow:0 0 8px #00e5ff}
+.blink-dot.green{background:#22ff66;box-shadow:0 0 8px #22ff66}
+.blink-dot.on{opacity:1;animation:etineBlink .7s infinite}
+@keyframes etineBlink{0%,100%{opacity:1}50%{opacity:.2}}
+.etine-traffic-big{display:flex;gap:10px;justify-content:center;align-items:center;margin:10px auto;max-width:1200px;padding:12px;background:#000;border:2px solid #00ffff;border-radius:15px;box-shadow:0 0 20px #00ffff}
+.etine-light-big{width:32px;height:32px;border-radius:50%;box-shadow:0 0 20px currentColor,0 0 35px currentColor;animation:etineBlinkBig 1.2s infinite;flex-shrink:0}
+.etine-light-big.white{background:#ffffff;color:#ffffff;animation-delay:0s}
+.etine-light-big.blue{background:#2aa5ff;color:#2aa5ff;animation-delay:0.4s}
+.etine-light-big.green{background:#00ff66;color:#00ff66;animation-delay:0.8s}
+@keyframes etineBlinkBig{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.2;transform:scale(0.8)}}
+.etine-space-label{color:#00ffff;font-size:13px;font-weight:900;letter-spacing:1px;text-align:center;line-height:1.4}
+.etine-space-label span{color:#fff;font-size:11px;letter-spacing:1px}
+.wrap{padding:12px;max-width:1200px;margin:0 auto}
+.etine-quote{margin:14px 0;text-align:center}
+.etine-quote b{color:#ffffff;font-size:20px;font-weight:900;line-height:1.5}
+.etine-quote div{color:#00e5ff;font-size:12px;font-weight:900;letter-spacing:2px;margin-top:8px}
+.bottom-title{text-align:center;font-size:14px;font-weight:bold;margin:16px 0 8px;color:#00e5ff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 2px}
+.gbtn{background:#000;border:1px solid #00e5ff;color:#fff;padding:14px 6px;border-radius:12px;font-size:13px;font-weight:bold;text-align:center;cursor:pointer}
+.footer{text-align:center;font-size:11px;color:#888;margin-top:14px;padding-bottom:14px}
+.etine-footer{max-width:1200px;margin:24px auto 0;padding:25px 20px;text-align:center;border-top:2px solid #00e5ff}
+.etine-footer b{color:#fff;font-size:18px}
+.etine-footer p{color:#00e5ff;font-weight:700;line-height:1.6}
+@keyframes go18Pulse{0%{box-shadow:0 0 12px #00e5d4aa}50%{box-shadow:0 0 28px #00e5d4}100%{box-shadow:0 0 12px #00e5d4aa}}
+@keyframes go18DotBlink{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes go18Spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+.go18-title{color:#00e5d4;text-align:center;font-weight:900;font-size:22px;line-height:1.2;text-transform:uppercase;margin:4px 2px 10px}
+.go18-search{display:flex;gap:8px;margin:0 0 10px}
+.go18-input{flex:1;background:#111;border:2px solid #00e5d4;border-radius:14px;color:#fff;font-size:17px;font-weight:700;padding:12px;outline:none}
+.go18-input::placeholder{color:#888}
+.go18-btn{background:#00e5d4;color:#000;border:none;border-radius:14px;font-weight:900;font-size:18px;padding:0 16px;cursor:pointer}
+.go18-live{color:#00e5d4;text-align:center;font-weight:900;font-size:18px;margin:0 0 8px}
+.go18-dot{display:inline-block;width:12px;height:12px;background:#ff3b30;border-radius:50%;margin-right:6px;animation:go18DotBlink 1s infinite;vertical-align:middle}
+.go18-towns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:0 0 10px}
+.go18-town{background:#111;border:1.5px solid #00e5d4;color:#fff;border-radius:20px;padding:7px 4px;font-weight:800;font-size:13px;cursor:pointer;text-align:center}
+.go18-town.active{background:#00e5d4;color:#000;box-shadow:0 0 14px #00e5d4}
+.go18-breakdown{display:none;background:#001f1f;border:2px solid #00e5d4;border-radius:16px;padding:12px;text-align:left;margin:0 0 10px}
+.go18-breakdown.open{display:block}
+.go18-bd-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.go18-bd-title{color:#00e5d4;font-weight:900;font-size:15px;text-transform:uppercase;margin:0}
+.go18-bd-close{background:#00e5d4;color:#000;border:none;width:30px;height:30px;border-radius:50%;font-weight:900;font-size:16px;cursor:pointer;flex-shrink:0}
+.go18-bd-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.go18-bd-cell{background:#000;border:1px solid #00e5d466;border-radius:10px;padding:8px}
+.go18-bd-cell span{display:block;font-size:11px;color:#fff;text-transform:uppercase;font-weight:700}
+.go18-bd-cell b{font-size:16px;color:#00e5d4}
+.go18-bd-sentence{background:#000;border:1px solid #00e5d4;border-radius:10px;padding:10px;margin-top:10px;font-size:13px;line-height:1.6;color:#fff;font-weight:700}
+.go18-bd-btn{background:#00e5d4;color:#000;border:none;width:100%;padding:12px;border-radius:12px;font-weight:900;font-size:14px;cursor:pointer;margin-top:10px}
+.go18-map{position:relative;border:2px solid #00e5d4;border-radius:14px;overflow:hidden;background:#222;height:380px}
+.go18-map iframe{width:100%;height:100%;border:0}
+.go18-badge{position:absolute;top:8px;left:8px;background:#000000cc;color:#fff;font-weight:900;font-size:13px;padding:5px 9px;border-radius:20px;z-index:2}
+.go18-badge2{position:absolute;top:8px;right:8px;background:#000000cc;color:#fff;font-weight:800;font-size:12px;padding:5px 9px;border-radius:20px;z-index:2}
+.go18-play{position:absolute;left:10px;bottom:34px;background:#fff;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:2;cursor:pointer}
+.go18-time{position:absolute;left:56px;bottom:36px;background:#ffaa00;color:#000;font-weight:900;font-size:13px;padding:4px 10px;border-radius:8px;z-index:2}
+.go18-scale{display:flex;justify-content:space-between;background:linear-gradient(90deg,#2aa5ff,#7ed6ff,#ffd400,#00c853,#ff6a00,#ff00aa);color:#fff;font-weight:900;font-size:12px;padding:6px 8px;border-radius:0 0 12px 12px;margin-top:-2px}
+.go18-foot{color:#fff;text-align:center;font-size:12px;font-weight:700;margin:10px 4px 0;text-transform:uppercase}
+.go18-head-logo{width:62px;height:62px;border-radius:50%;border:3px solid #00e5d4;object-fit:cover;box-shadow:0 0 12px #00e5d4;animation:go18Spin 12s linear infinite;margin:0 auto 8px;display:block}
+.go18-foot-logo{width:28px;height:28px;border-radius:50%;border:2px solid #00e5d4;object-fit:cover;vertical-align:middle;margin-right:6px}
+.header-countdown{background:#000;color:#00ffff;text-align:center;padding:8px 10px;border:2px solid #00e5ff;border-radius:12px;margin:10px auto 0;max-width:1200px}
+.header-countdown .hc-top{font-size:11px;letter-spacing:2px;color:#00ffff}
+.header-countdown b{font-size:20px;letter-spacing:1px;color:#fff;display:block;margin:2px 0}
+.header-countdown .hc-bot{font-size:11px;color:#00ffff}
+.goBottom-countdown{background:#000;color:#00ffff;text-align:center;padding:14px;border-radius:12px;margin:16px 0;border:2px solid #00e5ff}
+.goBottom-countdown b{font-size:26px;letter-spacing:1px;color:#fff}
+.goBottom-cal{background:#001f1f;color:#fff;border:2px solid #00e5ff;border-radius:16px;padding:16px;margin-top:16px}
+.goBottom-cal h3{text-align:center;margin:0 0 10px;color:#fff}
+.goBottom-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:13px}
+.goBottom-cal-grid div{padding:8px 2px;border-radius:8px;background:#002b2b;font-weight:700;color:#fff}
+.goBottom-cal-grid .head{background:#00e5ff;color:#000}
+.goBottom-cal-grid .today{background:#00e5ff;color:#000}
+.goBottom-cal-grid .sun{color:#ff8080}
+.goBottom-weekdays{margin-top:14px;background:#002b2b;padding:12px;border-radius:10px;line-height:1.7;font-weight:700;color:#fff;border:1px solid #00e5ff}
+img{width:100%;max-width:1200px;height:auto;display:block;border-radius:12px}
+video{width:100%;max-width:1200px;height:360px;object-fit:cover;display:block;border-radius:12px}
+iframe{width:100%;max-width:1200px;height:380px}
+.hero img{width:100%;max-width:1200px;height:auto}
+.gallery-img{width:100%;max-width:1200px;height:auto}
+.poster{width:100%;max-width:1200px;height:auto}
+@media(max-width:700px){.wrap{max-width:100%;padding:0 10px 24px} video{height:260px} iframe{height:320px} .dish-icons{font-size:34px}}
+</style>
+</head>
+<body>
+<header class="child-head">
+<div class="child-top">
+<button class="back-btn" onclick="location.href='index.html'">← BACK</button>
+<div class="child-title">☁️ CLOUDS DATA</div>
+<div class="child-logo">ETINE AI</div>
+</div>
+<div class="dish-bar">
+<div class="dish-icons">📡 🛰️ ☁️</div>
+<div class="dish-title">DISH CONTROL — TURN DISH TO FOLLOW SATELLITE</div>
+<div class="dish-signal">☁️ CLOUDS • Dish dey look Satellite — Signal Strong! 📶</div>
+</div>
+<div class="pills">
+<span class="pill green"><span class="traffic"><span id="dotWhite" class="blink-dot white"></span><span id="dotBlue" class="blink-dot blue"></span><span id="dotGreen" class="blink-dot green on"></span></span> <span id="stationText">ETINE AI LAB STATION ONLINE</span></span>
+<span class="pill gold" id="countdown">⌛ 31d : 11h : 58m : 30s</span>
+</div>
+</header>
+<div class="etine-traffic-big">
+  <span class="etine-light-big white"></span><span class="etine-light-big blue"></span><span class="etine-light-big green"></span>
+  <div class="etine-space-label">● ETINE AI LIVE<br><span>🛰️ INTERNATIONAL SPACE STATIONS CONNECTED<br>ETINE AI LABORATORIES • NYAGBO TO THE WORLD 🇬🇭</span></div>
+  <span class="etine-light-big white"></span><span class="etine-light-big blue"></span><span class="etine-light-big green"></span>
+</div>
+<div class="header-countdown">
+<div class="hc-top">COUNTDOWN TO NEW YEAR</div>
+<b id="header-countdown">31d : 11h : 58m : 30s</b>
+<div class="hc-bot">ETINƐ AI • Nyagbo • Ghana • NASA 🇬🇭</div>
+</div>
+<div class="wrap">
+<section id="go18-sat" style="background:#000;border:3px solid #00e5d4;border-radius:22px;padding:12px 10px;margin:0;font-family:Arial,sans-serif;box-shadow:0 0 22px #00e5d4aa;animation:go18Pulse 2.2s infinite;overflow:hidden">
+<img src="etine-logo.jpg" alt="Etine Logo" class="go18-head-logo">
+<div class="go18-title">📡 🛰️ ☁️ NYAGBO 6 TOWNS - LIVE RADAR</div>
+<div class="go18-search">
+<input id="go18-input" class="go18-input" type="text" placeholder="Type town: SROE, FIAFE..." value="">
+<button class="go18-btn" onclick="go18Search()">GO 🛰️</button>
+</div>
+<div class="go18-live"><span class="go18-dot"></span><span id="go18-townname">SROE</span> • Live Radar • <span id="go18-coord">6.44 0.41</span> • <span id="go18-clock">11:21:13</span></div>
+<div class="go18-towns">
+<div class="go18-town active" data-town="SROE" onclick="go18Pick('SROE')">SROE</div>
+<div class="go18-town" data-town="FIAFE" onclick="go18Pick('FIAFE')">FIAFE</div>
+<div class="go18-town" data-town="GAGBEFE" onclick="go18Pick('GAGBEFE')">GAGBEFE</div>
+<div class="go18-town" data-town="ANYIGBE" onclick="go18Pick('ANYIGBE')">ANYIGBE</div>
+<div class="go18-town" data-town="KONDA" onclick="go18Pick('KONDA')">KONDA</div>
+<div class="go18-town" data-town="ODUMASE" onclick="go18Pick('ODUMASE')">ODUMASE</div>
+</div>
+<div class="go18-breakdown" id="go18-breakdown">
+<div class="go18-bd-head"><p class="go18-bd-title">☁️ BREAKDOWN • LIVE — <span id="go18-bd-town">SROE</span></p><button class="go18-bd-close" onclick="go18CloseBreakdown()">✕</button></div>
+<div class="go18-bd-grid">
+<div class="go18-bd-cell"><span>Cloud Cover</span><b id="go18-bd-cloud">--%</b></div>
+<div class="go18-bd-cell"><span>Rain</span><b id="go18-bd-rain">-- mm</b></div>
+<div class="go18-bd-cell"><span>Temp</span><b id="go18-bd-temp">--°C</b></div>
+<div class="go18-bd-cell"><span>Humidity</span><b id="go18-bd-hum">--%</b></div>
+<div class="go18-bd-cell"><span>Wind</span><b id="go18-bd-wind">-- km/h</b></div>
+<div class="go18-bd-cell"><span>Status</span><b id="go18-bd-status">--</b></div>
+<div class="go18-bd-cell"><span>Lat</span><b id="go18-bd-lat">6.44</b></div>
+<div class="go18-bd-cell"><span>Updated</span><b id="go18-bd-time">--:--:--</b></div>
+</div>
+<div class="go18-bd-sentence" id="go18-bd-sentence">SROE sky — fetching live cloud data...</div>
+<button class="go18-bd-btn" id="go18-bd-open" onclick="go18OpenFull()">☁️ OPEN FULL CLOUDS PAGE FOR THIS TOWN →</button>
+</div>
+<div class="go18-map">
+<div class="go18-badge">🌧️ RainViewer - Live Rain Radar</div>
+<div class="go18-badge2">Blue = Light Rain • Red = Heavy</div>
+<iframe id="go18-frame" src="https://www.rainviewer.com/map.html?loc=6.44,0.41,10&oFa=0&oC=1&oU=0&oCS=1&oF=0&oAP=1&rmt=4&c=3&o=83&lm=0&th=0&sm=1&sn=1" allowfullscreen></iframe>
+<div class="go18-play" onclick="go18ReloadRadar()">🔄</div>
+<div class="go18-time" id="go18-time">Friday 6 - 14:00</div>
+</div>
+<div class="go18-scale"><span>Rain</span><span>Light</span><span>Medium</span><span>Heavy</span><span>Storm</span></div>
+<div class="go18-foot"><img src="etine-logo.jpg" alt="Etine Logo" class="go18-foot-logo">NYAGBO - 6 TOWNS - LIVE RADAR - ONE HEAD - EDIT HIDDEN - PICTURE TECH - NASA - RAINVIEWER</div>
+</section>
+<div class="etine-quote">
+<b>“Our ancestors looked at the sky.<br>We read it with satellites.”</b>
+<div>ETINƐ AI • NYAGBO • GHANA 🇬🇭</div>
+</div>
+<div class="goBottom-countdown">
+<div style="font-size:13px;letter-spacing:2px">COUNTDOWN TO NEW YEAR</div>
+<b id="goBottom-countdown">Loading...</b>
+<div style="font-size:13px;margin-top:6px">ETINƐ AI • Nyagbo • Ghana • NASA 🇬🇭</div>
+</div>
+<div class="goBottom-cal">
+<h3>📅 Calendar</h3>
+<div class="goBottom-cal-grid" id="goBottom-calendar"></div>
+<div class="goBottom-weekdays" id="goBottom-weekdays"></div>
+<p style="text-align:center;font-size:13px;color:#ccc;margin-bottom:0">Market Day: Every 5 days • Today is highlighted</p>
+</div>
+<div class="bottom-title">ETINE AI LABORATORIES - ALL PAGES</div>
+<div class="grid">
+<div class="gbtn" onclick="location.href='index.html'">🏠 HOME</div>
+<div class="gbtn" onclick="location.href='fire.html'">🔥 FIRE</div>
+<div class="gbtn" onclick="location.href='rain.html'">🌧️ RAIN</div>
+<div class="gbtn" onclick="location.href='soil.html'">🌱 SOIL</div>
+<div class="gbtn" onclick="location.href='clouds.html'">☁️ CLOUDS</div>
+<div class="gbtn" onclick="location.href='wind.html'">🌬️ WIND</div>
+<div class="gbtn" onclick="location.href='tutrugbu.html'">🔎 TUTRUGBU</div>
+<div class="gbtn" onclick="location.href='statistics.html'">📊 STATISTICS</div>
+<div class="gbtn" onclick="location.href='chatbot.html'">🤖 CHATBOT</div>
+<div class="gbtn" onclick="location.href='okakala.html'">📢 ƆKAKALÁ</div>
+<div class="gbtn" onclick="location.href='breaking-news.html'">🚨 BREAKING NEWS</div>
+<div class="gbtn" onclick="location.href='business-adverts.html'">🗓️ BUSINESS ADVERTS</div>
+<div class="gbtn" onclick="location.href='video-adverts.html'">🎬 VIDEO ADVERTS</div>
+<div class="gbtn" onclick="location.href='trademark.html'">™️ TRADEMARK</div>
+<div class="gbtn" onclick="location.href='nasa.html'">🛰️ NASA SATELLITES</div>
+<div class="gbtn" onclick="location.href='founder.html'">👤 FOUNDER</div>
+</div>
+<footer class="etine-footer">
+<b>Yesterday's Answers Can't Solve Today's Problems.</b>
+<p>ETINE AI LAB — We Innovate In An Era Of Automation And Artificial Intelligence.<br>© ETINE AI LAB</p>
+</footer>
+<div class="footer">ETINE AI LABORATORIES • From Nyagbo to the World • © 2026</div>
+</div>
+<script>
+function updateCountdown(){
+var now=new Date();
+var target=new Date('Jan 1, 2027 00:00:00').getTime();
+var diff=target-now.getTime();
+var d=Math.floor(diff/(1000*60*60*24)), hh=Math.floor((diff%(1000*60*60*24))/(1000*60*60)), mm=Math.floor((diff%(1000*60*60))/(1000*60)), ss=Math.floor((diff%(1000*60))/1000);
+var txt=d+'d : '+String(hh).padStart(2,'0')+'h : '+String(mm).padStart(2,'0')+'m : '+String(ss).padStart(2,'0')+'s';
+var el=document.getElementById('countdown'); if(el) el.textContent='⌛ '+txt;
+var hc=document.getElementById('header-countdown'); if(hc) hc.textContent=txt;
+}
+updateCountdown(); setInterval(updateCountdown,1000);
+function setLight(mode){
+  var w=document.getElementById('dotWhite'),b=document.getElementById('dotBlue'),gr=document.getElementById('dotGreen'),txt=document.getElementById('stationText');
+  if(!w||!b||!gr) return;
+  w.classList.remove('on');b.classList.remove('on');gr.classList.remove('on');
+  if(mode==='fetching'){b.classList.add('on'); if(txt) txt.textContent='FETCHING LIVE DATA...';}
+  else if(mode==='danger'){w.classList.add('on'); if(txt) txt.textContent='DANGER - HEAVY CLOUDS / STORM';}
+  else{gr.classList.add('on'); if(txt) txt.textContent='ETINE AI LAB STATION ONLINE';}
+}
+setLight('fetching');setTimeout(function(){setLight('safe');},1800);
+var go18Towns={'SROE':{lat:6.44,lon:0.41,label:'6.44 0.41'},'FIAFE':{lat:6.45,lon:0.42,label:'6.45 0.42'},'GAGBEFE':{lat:6.46,lon:0.40,label:'6.46 0.40'},'ANYIGBE':{lat:6.43,lon:0.43,label:'6.43 0.43'},'KONDA':{lat:6.47,lon:0.44,label:'6.47 0.44'},'ODUMASE':{lat:6.42,lon:0.39,label:'6.42 0.39'}};
+var go18Current='SROE';
+function go18FetchBreakdown(name){
+  var t=go18Towns[name]; if(!t) return;
+  document.getElementById('go18-bd-sentence').textContent=name+' sky — fetching live cloud data...';
+  fetch('https://api.open-meteo.com/v1/forecast?latitude='+t.lat+'&longitude='+t.lon+'&current=temperature_2m,relative_humidity_2m,precipitation,cloud_cover,wind_speed_10m&timezone=Africa%2FAccra').then(function(r){return r.json();}).then(function(j){
+    var c=j.current||{};
+    var cloud=c.cloud_cover!=null?Math.round(c.cloud_cover):0;
+    var rain=c.precipitation!=null?c.precipitation:0;
+    var temp=c.temperature_2m!=null?c.temperature_2m.toFixed(1):'--';
+    var hum=c.relative_humidity_2m!=null?Math.round(c.relative_humidity_2m):'--';
+    var wind=c.wind_speed_10m!=null?Math.round(c.wind_speed_10m):'--';
+    var status=cloud>=80?'HEAVY CLOUD':cloud>=50?'CLOUDY':cloud>=20?'PARTLY CLOUDY':'CLEAR SKY';
+    var advice=rain>2?'rain dey fall — carry umbrella, no dry cloth outside.':cloud>=80?'sky full cloud — rain fit come, carry umbrella small.':cloud>=50?'sky cloudy small — sun fit show small.':'sky clear — sun dey shine, good for farm.';
+    document.getElementById('go18-bd-town').textContent=name;
+    document.getElementById('go18-bd-cloud').textContent=cloud+'%';
+    document.getElementById('go18-bd-rain').textContent=rain+' mm';
+    document.getElementById('go18-bd-temp').textContent=temp+'°C';
+    document.getElementById('go18-bd-hum').textContent=hum+'%';
+    document.getElementById('go18-bd-wind').textContent=wind+' km/h';
+    document.getElementById('go18-bd-status').textContent=status;
+    document.getElementById('go18-bd-lat').textContent=t.lat.toFixed(2)+' / '+t.lon.toFixed(2);
+    var d=new Date(); document.getElementById('go18-bd-time').textContent=d.toUTCString().slice(17,25)+' GMT';
+    document.getElementById('go18-bd-sentence').textContent=name+' sky get '+cloud+'% cloud, rain '+rain+'mm, temp '+temp+'°C — '+advice;
+    document.getElementById('go18-bd-open').textContent='☁️ OPEN FULL CLOUDS PAGE FOR '+name+' →';
+    if(cloud>=80||rain>2) setLight('danger'); else setLight('safe');
+  }).catch(function(){ document.getElementById('go18-bd-sentence').textContent=name+' — live data no load, check network.'; });
+}
+function go18OpenBreakdown(name){
+  go18Current=name;
+  document.getElementById('go18-breakdown').classList.add('open');
+  go18FetchBreakdown(name);
+  setTimeout(function(){ document.getElementById('go18-breakdown').scrollIntoView({behavior:'smooth',block:'nearest'}); },80);
+}
+function go18CloseBreakdown(){ document.getElementById('go18-breakdown').classList.remove('open'); }
+function go18OpenFull(){ location.href='clouds.html?town='+encodeURIComponent(go18Current); }
+function go18RadarURL(lat,lon){ return 'https://www.rainviewer.com/map.html?loc='+lat+','+lon+',10&oFa=0&oC=1&oU=0&oCS=1&oF=0&oAP=1&rmt=4&c=3&o=83&lm=0&th=0&sm=1&sn=1'; }
+function go18ReloadRadar(){ var t=go18Towns[go18Current]; document.getElementById('go18-frame').src=go18RadarURL(t.lat,t.lon); }
+function go18Pick(name){setLight('fetching');name=name.toUpperCase().trim();var t=go18Towns[name];if(!t)return;go18Current=name;document.getElementById('go18-townname').textContent=name;document.getElementById('go18-coord').textContent=t.label;document.getElementById('go18-input').value=name;document.querySelectorAll('.go18-town').forEach(function(b){if(b.getAttribute('data-town')===name)b.classList.add('active');else b.classList.remove('active');});document.getElementById('go18-frame').src=go18RadarURL(t.lat,t.lon);go18OpenBreakdown(name);setTimeout(function(){setLight('safe');},1200);}
+function go18Search(){var v=document.getElementById('go18-input').value.toUpperCase().trim();if(go18Towns[v]){go18Pick(v);}else{alert('Town not found. Try: SROE, FIAFE, GAGBEFE, ANYIGBE, KONDA, ODUMASE');}}
+function go18Tick(){var d=new Date();var t=d.toUTCString().slice(17,25);var el=document.getElementById('go18-clock');if(el)el.textContent=t;var days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];var day=days[d.getDay()];var hh=String(d.getHours()).padStart(2,'0');var mm=String(d.getMinutes()).padStart(2,'0');var te=document.getElementById('go18-time');if(te)te.textContent=day+' '+d.getDate()+' - '+hh+':'+mm;}
+document.getElementById('go18-input').addEventListener('keypress',function(e){if(e.key==='Enter')go18Search();});setInterval(go18Tick,1000);go18Tick();
+(function(){ try{ var q=new URLSearchParams(location.search).get('town'); if(q && go18Towns[q.toUpperCase()]){ setTimeout(function(){ go18Pick(q.toUpperCase()); },600); } }catch(e){} })();
+function goBottomUpdate(){
+var now=new Date();
+var target=new Date('Jan 1, 2027 00:00:00').getTime();
+var diff=target-now.getTime();
+var d=Math.floor(diff/(1000*60*60*24)), hh=Math.floor((diff%(1000*60*60*24))/(1000*60*60)), mm=Math.floor((diff%(1000*60*60))/(1000*60)), ss=Math.floor((diff%(1000*60))/1000);
+document.getElementById('goBottom-countdown').textContent=d+'d : '+String(hh).padStart(2,'0')+'h : '+String(mm).padStart(2,'0')+'m : '+String(ss).padStart(2,'0')+'s';
+}
+function goBottomBuildCal(){
+var now=new Date(); var y=now.getFullYear(), mo=now.getMonth();
+var first=new Date(y,mo,1); var last=new Date(y,mo+1,0);
+var html=''; var heads=['Su','Mo','Tu','We','Th','Fr','Sa'];
+heads.forEach(function(h){html+='<div class="head">'+h+'</div>';});
+for(var i=0;i<first.getDay();i++) html+='<div></div>';
+for(var d=1;d<=last.getDate();d++){ var cls=''; if(d===now.getDate()) cls='today'; if(new Date(y,mo,d).getDay()===0) cls+=' sun'; html+='<div class="'+cls+'">'+d+'</div>'; }
+document.getElementById('goBottom-calendar').innerHTML=html;
+var map={0:'Kɛpadziwi',1:'Kɛwalɔ̀',2:'Ɔwashu',3:'Ɔwashɔza',4:'Ehlowi',5:'Kishu',6:'Kɛpa'};
+var wd=''; for(var i=0;i<7;i++){ wd+=(i===0?'':'<br>')+['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][i]+' = <b>'+map[i]+'</b>'; }
+document.getElementById('goBottom-weekdays').innerHTML='🇬🇭 NYAGBO WEEKDAYS • TUTRUGBU<br>'+wd;
+}
+goBottomUpdate(); goBottomBuildCal(); setInterval(goBottomUpdate,1000);
+</script>
+</body>
+</html>
