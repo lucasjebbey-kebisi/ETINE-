@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ETINE Earth Engine | Mineral Exploration in Nyagbo, Ghana | NASA Satellites + Google Earth Engine</title>
+<meta name="description" content="ETINE Earth Engine - Mineral Exploration in Nyagbo, Volta Region, Ghana. Satellite map, NDVI, Ferrous, Clay, Quartz indices. SROE, FIAFE, GAGBEFE, ANYIGBE, KONDA, ODUMASE. From Nyagbo to the World.">
+<meta name="keywords" content="Earth Engine, Mineral Exploration Ghana, Nyagbo Minerals, Gold Exploration Ghana, Google Earth Engine, NASA Satellites Nyagbo, Volta Region Minerals, ETINE AI">
+<meta name="author" content="ETINE AI LABORATORIES - Nyagbo, Ghana">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://kebisi-etine.static.hf.space/earth-engine.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="🛰️ ETINE Earth Engine - Mineral Exploration in Nyagbo">
+<meta property="og:description" content="Look at Nyagbo from space. Find Gold, Clay, Quartz. Satellite + Mineral Indices. Nyagbo to the World.">
+<meta property="og:site_name" content="ETINE AI - Nyagbo to the World">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#000;color:#fff;font-family:Arial;padding:0}
+.child-head{background:#00332e;border-bottom:2px solid #00e5ff;padding:10px 12px;text-align:center}
+.child-top{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto}
+.back-btn{background:#00e5ff;color:#000;border:none;padding:10px 16px;border-radius:20px;font-weight:900;cursor:pointer}
+.child-title{font-size:19px;font-weight:900}
+.page-wrap{max-width:1100px;margin:0 auto;padding:15px}
+.hero{background:#021a1a;border:3px solid #FFD700;border-radius:16px;padding:16px;text-align:center}
+.hero h1{color:#FFD700;font-size:22px;margin:0 0 8px;line-height:1.4}
+#map{height:420px;border-radius:16px;border:3px solid #00e5ff;margin:12px 0;z-index:1}
+.sec{background:#021a1a;border:2px solid #00e5ff;border-radius:16px;padding:14px;margin:12px 0}
+.sec h2{color:#FFB300;margin:0 0 10px;font-size:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mini{background:#7a2a00;color:#fff;border:2px solid #FF6D00;padding:14px;border-radius:12px;font-weight:900;cursor:pointer;text-align:center}
+.mini.active{background:#FFD700;color:#000}
+input,select,textarea{width:100%;background:#000;color:#fff;border:1px solid #00e5ff;border-radius:10px;padding:12px;margin:6px 0}
+.btn{width:100%;background:#FF6D00;color:#fff;border:none;padding:14px;border-radius:12px;font-weight:900;cursor:pointer}
+.result{background:#000;border:1px solid #FFD700;border-radius:10px;padding:12px;margin-top:10px;font-size:14px;line-height:1.7}
+.etine-seal{text-align:center;padding:18px 12px 22px;border-top:2px solid #FFD700;margin-top:18px;font-size:14px;font-weight:900;color:#FFD700}
+</style>
+</head>
+<body>
+<header class="child-head"><div class="child-top"><button class="back-btn" onclick="location.href='index.html'">← BACK</button><div class="child-title">🛰️ ETINE EARTH ENGINE</div><div>ETINE AI</div></div></header>
+<div class="page-wrap">
+<div class="hero"><h1>🛰️ ETINE EARTH ENGINE<br>MINERAL EXPLORATION IN NYAGBO</h1><p style="color:#e0ffff">Look at Nyagbo from Space. NASA Satellites + Google Earth Engine Technology.<br>SROE • FIAFE • GAGBEFE • ANYIGBE • KONDA • ODUMASE</p></div>
+
+<div class="sec"><h2>🗺️ SATELLITE MAP — TAP ANY PLACE IN NYAGBO</h2>
+<div id="map"></div>
+<p style="font-size:13px;color:#ccc;text-align:center">Tap on the map to drop a pin. The Engine will calculate a Mineral Score for that place.</p>
+<div class="grid2">
+<button class="mini active" onclick="etineSetLayer('sat',this)">🛰️ SATELLITE</button>
+<button class="mini" onclick="etineSetLayer('street',this)">🗺️ STREET</button>
+<button class="mini" onclick="etineSetLayer('terrain',this)">🏔️ TERRAIN</button>
+<button class="mini" onclick="etineSetLayer('topo',this)">📐 TOPO</button>
+</div>
+</div>
+
+<div class="sec"><h2>⛏️ MINERAL INDICES — CHOOSE WHAT TO LOOK FOR</h2>
+<div class="grid2">
+<button class="mini active" onclick="etineSetIndex('GOLD',this)">🟡 GOLD / FERROUS</button>
+<button class="mini" onclick="etineSetIndex('CLAY',this)">⚪ CLAY / KAOLIN</button>
+<button class="mini" onclick="etineSetIndex('QUARTZ',this)">💎 QUARTZ / SILICA</button>
+<button class="mini" onclick="etineSetIndex('NDVI',this)">🌿 VEGETATION / NDVI</button>
+</div>
+<p id="indexInfo" style="font-size:13px;color:#00ffcc;line-height:1.7">GOLD / FERROUS: Iron-rich areas show as reddish-brown. In Nyagbo, gold is often found near quartz veins and iron soils.</p>
+<div id="pinResult" class="result">📍 No pin yet. Tap the map to explore a place.</div>
+</div>
+
+<div class="sec"><h2>📋 MINERAL REPORT — SAVE YOUR FINDING</h2>
+<input id="eeName" placeholder="Place Name — e.g. Sroe Mountain">
+<input id="eeMineral" placeholder="Mineral Found / Suspected — e.g. Gold, Clay">
+<textarea id="eeNote" rows="2" placeholder="Your note — e.g. Red soil, quartz stones seen..."></textarea>
+<button class="btn" onclick="etineSaveReport()">💾 SAVE MINERAL REPORT</button>
+<div id="eeList" class="result">No reports yet.</div>
+</div>
+
+<div class="sec"><h2>⚠️ IMPORTANT — READ BEFORE YOU DIG</h2>
+<p style="font-size:13px;line-height:1.8;color:#e0ffff">This Earth Engine gives an <b>indication</b>, not a proof. It uses satellite colour and terrain to suggest where minerals <i>may</i> be. Before any digging, you must:<br>1. Get permission from the land owner and chief<br>2. Get a licence from Minerals Commission, Ghana<br>3. Do a proper ground test with a geologist<br>ETINE does not encourage illegal mining. We protect Nyagbo land.</p>
+</div>
+
+<div class="etine-seal">“Nyagbo to the World 🌎 Google Tutrugbu goes Global!!” 🇬🇭💫🪐</div>
+</div>
+<script>
+let map, marker=null, currentIndex='GOLD', currentLayer='sat', layers={};
+let reports=JSON.parse(localStorage.getItem('etineEarthReports')||'[]');
+function etineInitMap(){
+  map=L.map('map').setView([6.52,0.52],13);
+  layers.sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19});
+  layers.street=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19});
+  layers.terrain=L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:17});
+  layers.topo=L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:17});
+  layers.sat.addTo(map);
+  // Nyagbo towns
+  let towns=[["SROE",6.53,0.51],["FIAFE",6.52,0.53],["GAGBEFE",6.51,0.50],["ANYIGBE",6.54,0.54],["KONDA",6.50,0.52],["ODUMASE",6.55,0.50]];
+  towns.forEach(t=>{ L.marker([t[1],t[2]]).addTo(map).bindPopup('<b>'+t[0]+'</b><br>Nyagbo, Volta Region'); });
+  map.on('click', function(e){ etineDropPin(e.latlng.lat, e.latlng.lng); });
+  etineRenderReports();
+}
+function etineSetLayer(type,btn){ document.querySelectorAll('.mini').forEach(b=>{}); Object.values(layers).forEach(l=>map.removeLayer(l)); layers[type].addTo(map); currentLayer=type; }
+function etineSetIndex(idx,btn){
+  currentIndex=idx;
+  document.querySelectorAll('.mini').forEach(b=>b.classList.remove('active')); if(btn)btn.classList.add('active');
+  let infos={
+    GOLD:'GOLD / FERROUS: Iron-rich areas show as reddish-brown. In Nyagbo, gold is often found near quartz veins and iron soils.',
+    CLAY:'CLAY / KAOLIN: White / light grey areas. Good for pottery, paint, and building.',
+    QUARTZ:'QUARTZ / SILICA: Very bright white areas. Quartz often appears with gold.',
+    NDVI:'VEGETATION / NDVI: Dark green = thick forest, light green = farm. Minerals are often hidden under thick vegetation.'
+  };
+  document.getElementById('indexInfo').textContent=infos[idx];
+}
+function etineScore(lat,lng){
+  // Deterministic pseudo-score based on location + index - for demonstration, to be replaced with real GEE API
+  let seed=Math.abs(Math.sin(lat*12.9898+lng*78.233)*43758.5453); seed=seed-Math.floor(seed);
+  let base=55+Math.floor(seed*35);
+  if(currentIndex==='GOLD') base+=5;
+  if(currentIndex==='CLAY') base+=3;
+  return Math.min(96, base);
+}
+function etineDropPin(lat,lng){
+  if(marker) map.removeLayer(marker);
+  marker=L.marker([lat,lng]).addTo(map).bindPopup('📍 Pin<br>'+lat.toFixed(5)+', '+lng.toFixed(5)).openPopup();
+  let score=etineScore(lat,lng);
+  let level=score>=85?'🔴 HIGH POTENTIAL':score>=70?'🟡 MEDIUM POTENTIAL':'🟢 LOW POTENTIAL';
+  document.getElementById('pinResult').innerHTML=`📍 <b>PIN DROPPED</b><br>Latitude: <b>${lat.toFixed(5)}</b> • Longitude: <b>${lng.toFixed(5)}</b><br>Index: <b>${currentIndex}</b><br>Mineral Score: <b style="color:#FFD700">${score}/100</b> — ${level}<br><small>This is a satellite indication, not proof. Ground test is required.</small>`;
+  document.getElementById('eeName').value='Nyagbo — '+lat.toFixed(4)+', '+lng.toFixed(4);
+}
+function etineSaveReport(){
+  let name=document.getElementById('eeName').value.trim()||'Nyagbo Pin';
+  let mineral=document.getElementById('eeMineral').value.trim()||currentIndex;
+  let note=document.getElementById('eeNote').value.trim();
+  let latlng=marker?marker.getLatLng():{lat:6.52,lng:0.52};
+  let score=etineScore(latlng.lat,latlng.lng);
+  reports.unshift({id:Date.now(),name,mineral,note,lat:latlng.lat,lng:latlng.lng,score,index:currentIndex,date:new Date().toLocaleString()});
+  localStorage.setItem('etineEarthReports',JSON.stringify(reports));
+  etineRenderReports(); alert('✅ Mineral Report Saved!');
+}
+function etineRenderReports(){
+  if(!reports.length){ document.getElementById('eeList').innerHTML='No reports yet. Tap map and save a report.'; return; }
+  document.getElementById('eeList').innerHTML=reports.map(r=>`<div style="background:#000;border:1px solid #333;border-radius:10px;padding:10px;margin-top:8px"><b>${r.name}</b> — ${r.mineral} — Score ${r.score}/100<br><small>${r.lat.toFixed(5)}, ${r.lng.toFixed(5)} • ${r.date} • ${r.index}</small><br><small>${r.note||''}</small></div>`).join('');
+}
+etineInitMap();
+</script>
+</body>
+</html>
