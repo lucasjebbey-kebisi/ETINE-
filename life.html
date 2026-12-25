@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ETINE LIFE | Health + Farm + Weather | ETINE AI</title>
+<meta name="description" content="ETINE LIFE. Health symptoms, medicine reminder, farm, weather, soil, fire risk. Tutrugbu Ewe English. Nyagbo Ghana.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#000;padding:15px;font-family:Arial,sans-serif;color:#fff}
+.etime-live-header{max-width:1100px;margin:20px auto 14px;border-radius:25px;background:#021a1a;padding:20px;text-align:center;border:3px solid #00c2a8;box-shadow:0 0 20px #00e5ff}
+.head-logo{font-size:28px;font-weight:900;letter-spacing:2px}.head-logo span{color:#00c2a8}
+.back-btn{background:#00e5ff;color:#000;border:none;padding:8px 14px;border-radius:20px;font-weight:900;cursor:pointer}
+.voice-space{background:#000;border:2px solid #00e5d4;border-radius:16px;padding:12px;margin:14px 0;text-align:center}
+.voice-space p{font-size:13px;line-height:1.6}
+.voice-big{background:#00e5d4;color:#000;border:none;padding:12px 18px;border-radius:20px;font-weight:900;cursor:pointer;font-size:15px}
+.sec{background:#021a1a;border:2px solid #00c2a8;border-radius:16px;padding:14px;margin:14px 0}
+.sec h2{color:#00e5ff;font-size:18px;margin:0 0 10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mini{background:#008080;color:#fff;border:2px solid #00e5ff;padding:12px;border-radius:12px;font-weight:900;cursor:pointer;text-align:center}
+textarea{width:100%;background:#000;color:#fff;border:1px solid #333;border-radius:10px;padding:11px;margin:10px 0}
+.btn{width:100%;background:#00c2a8;color:#000;border:none;padding:13px;border-radius:12px;font-weight:900;cursor:pointer}
+.result{background:#000;border:1px solid #00e5d4;border-radius:10px;padding:12px;margin-top:10px;font-size:14px;line-height:1.6}
+.towns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.town{background:#000;border:2px solid #00e5d4;border-radius:12px;padding:10px 4px;text-align:center;cursor:pointer;font-weight:900}
+.town.active{background:#00e5d4;color:#000}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.stats div{background:#000;border:1px solid #333;border-radius:10px;padding:10px;text-align:center}
+.stats span{display:block;font-size:11px;color:#ccc}.stats b{font-size:16px;color:#00e5ff}
+.footer-links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.footer-links a{background:#008080;color:#fff;padding:10px 14px;border-radius:12px;text-decoration:none;font-weight:900;font-size:13px}
+.footer{text-align:center;font-size:11px;color:#888;margin-top:12px}
+</style>
+<script>
+function etineSpeak(t){try{var u=new SpeechSynthesisUtterance(t);u.lang='en-GH';speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function etineStartVoice(){var p=document.getElementById('voiceText');if(p)p.textContent='Listening... Say: I have fever, My farm is dry, Will it rain?';etineSpeak('I am listening. Say your health or farm problem.');try{var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;var r=new SR();r.lang='en-GH';r.onresult=function(e){var s=e.results[0][0].transcript;document.getElementById('lifeSymptomText').value=s;if(p)p.textContent='You said: '+s;etineLifeCheck();};r.start();}catch(e){}}
+function etineLifeSymptom(s){document.getElementById('lifeSymptomText').value=s;etineLifeCheck();}
+function etineLifeCheck(){var t=(document.getElementById('lifeSymptomText').value||'').toLowerCase();var r=document.getElementById('lifeHealthResult');var msg='';if(t.indexOf('fever')!==-1||t.indexOf('hot')!==-1)msg='🤒 FEVER — Drink plenty water, rest, check temperature. If fever + shivering + headache, go to hospital fast — it may be malaria. Do NOT self-treat for long.';else if(t.indexOf('headache')!==-1)msg='🤕 HEADACHE — Rest, drink water, avoid sun. If headache + fever + stiff neck + vomiting, go to hospital NOW.';else if(t.indexOf('malaria')!==-1)msg='🦟 MALARIA — Fever + chills + headache = see nurse fast. Use mosquito net. This is NOT a doctor — go for test.';else if(t.indexOf('stomach')!==-1||t.indexOf('diarrhea')!==-1||t.indexOf('vomit')!==-1)msg='🤢 STOMACH — Drink ORS / clean water small-small. If blood, severe pain, or child is weak, go to hospital NOW.';else if(t==='')msg='Type or talk your symptoms first.';else msg='You said: '+t+' — Rest, drink water. If pain is strong, fever, or breathing is hard, go to hospital fast. ETINE is not a doctor.';r.textContent=msg;etineSpeak(msg);}
+var TOWNS={SROE:{lat:6.60,lon:0.44},FIAFE:{lat:6.59,lon:0.45},GAGBEFE:{lat:6.61,lon:0.43},ANYIGBE:{lat:6.58,lon:0.46},KONDA:{lat:6.57,lon:0.42},ODUMASE:{lat:6.62,lon:0.47}};var sel='SROE';
+async function etineLifeTown(n){sel=n;document.querySelectorAll('.town').forEach(function(e){e.classList.toggle('active',e.getAttribute('data-town')===n);});await etineLifeRefresh();}
+async function etineLifeRefresh(){try{var t=TOWNS[sel];var u='https://api.open-meteo.com/v1/forecast?latitude='+t.lat+'&longitude='+t.lon+'&current=temperature_2m,relative_humidity_2m,dew_point_2m,wind_speed_10m,precipitation,surface_pressure&hourly=precipitation,soil_moisture_0_to_1cm&timezone=Africa%2FAccra&forecast_days=2';var w=await fetch(u).then(function(r){return r.json();});var temp=w.current.temperature_2m,hum=w.current.relative_humidity_2m,dew=w.current.dew_point_2m,wind=w.current.wind_speed_10m,pres=w.current.surface_pressure||1013;var rain=w.hourly.precipitation.slice(-24).reduce(function(a,b){return a+(b||0);},0);var soil=w.hourly.soil_moisture_0_to_1cm.slice(-1)[0]||0;var es=0.6108*Math.exp((17.27*temp)/(temp+237.3));var ea=0.6108*Math.exp((17.27*dew)/(dew+237.3));var vpd=Math.max(0,es-ea);var score=5;if(temp>32)score+=15;else if(temp>28)score+=8;if(hum<40)score+=15;else if(hum<60)score+=5;if(vpd>1.5)score+=12;else if(vpd>1.0)score+=5;if(rain===0)score+=8;if(soil<0.15)score+=15;else if(soil<0.22)score+=8;if(wind>20)score+=15;else if(wind>10)score+=5;var risk=score<30?'LOW':score<60?'MED':'HIGH';document.getElementById('lifeTemp').textContent=temp.toFixed(1)+'°C';document.getElementById('lifeHum').textContent=Math.round(hum)+'%';document.getElementById('lifeRain').textContent=rain.toFixed(1)+'mm';document.getElementById('lifeSoil').textContent=soil.toFixed(2);document.getElementById('lifeFire').textContent=risk+' '+score+'/100';document.getElementById('lifeAdvice').textContent=risk==='HIGH'?'No burn bush':risk==='MED'?'Careful':'Safe to farm';document.getElementById('lifeDetail').textContent=sel+' — Temp '+temp.toFixed(1)+'°C • Hum '+Math.round(hum)+'% • Dew '+dew.toFixed(1)+'°C • VPD '+vpd.toFixed(2)+' kPa • Pressure '+Math.round(pres)+' hPa • Alt '+w.elevation+'m • Rain 24h '+rain.toFixed(1)+'mm • Soil '+soil.toFixed(2)+' • Fire '+risk+' '+score+'/100 • Updated '+new Date().toLocaleTimeString('en-GB')+' GMT';}catch(e){document.getElementById('lifeDetail').textContent='Live data no load — check network.';}}
+document.addEventListener('DOMContentLoaded',function(){etineLifeRefresh();});
+</script>
+</head>
+<body>
+<div class="etime-live-header">
+<div style="display:flex;justify-content:space-between;align-items:center"><button class="back-btn" onclick="location.href='index.html'">← BACK</button><div class="head-logo">❤️ ETINE <span>LIFE</span></div><button class="back-btn" onclick="etineSpeak('ETINE Life. Health, farm, weather.')">🔊</button></div>
+<p style="color:#a8e8e0;font-size:12px">HEALTH + FARM + WEATHER • NYAGBO TO THE WORLD 🇬🇭</p>
+<div class="voice-space"><p id="voiceText">🎙️ VOICE SPACE — LIFE — Press and talk: “I have fever” / “My farm is dry” / “Will it rain?”</p><button class="voice-big" onclick="etineStartVoice()">🎙️ PRESS TO TALK</button></div>
+<div class="sec"><h2>❤️ HEALTH — Talk Your Symptoms</h2><div class="grid2"><button class="mini" onclick="etineLifeSymptom('fever')">🤒 FEVER</button><button class="mini" onclick="etineLifeSymptom('headache')">🤕 HEADACHE</button><button class="mini" onclick="etineLifeSymptom('malaria')">🦟 MALARIA</button><button class="mini" onclick="etineLifeSymptom('stomach pain')">🤢 STOMACH</button></div><textarea id="lifeSymptomText" placeholder="Type or talk your symptoms here..."></textarea><button class="btn" onclick="etineLifeCheck()">🔍 CHECK MY HEALTH →</button><div id="lifeHealthResult" class="result">Result will show here. This is not a doctor. If danger signs, go to hospital fast.</div><div class="grid2" style="margin-top:10px"><button class="mini" onclick="etineSpeak('Remember to take your medicine. Drink water. Rest.')">💊 MEDICINE REMINDER</button><button class="mini" onclick="location.href='safe.html'">🚨 NEAREST HOSPITAL →</button></div></div>
+<div class="sec"><h2>🌱🌦️ FARM + WEATHER — LIVE 6 TOWNS</h2><div class="towns"><div class="town active" data-town="SROE" onclick="etineLifeTown('SROE')"><b>SROE</b></div><div class="town" data-town="FIAFE" onclick="etineLifeTown('FIAFE')"><b>FIAFE</b></div><div class="town" data-town="GAGBEFE" onclick="etineLifeTown('GAGBEFE')"><b>GAGBEFE</b></div><div class="town" data-town="ANYIGBE" onclick="etineLifeTown('ANYIGBE')"><b>ANYIGBE</b></div><div class="town" data-town="KONDA" onclick="etineLifeTown('KONDA')"><b>KONDA</b></div><div class="town" data-town="ODUMASE" onclick="etineLifeTown('ODUMASE')"><b>ODUM</b></div></div><div class="stats"><div><span>TEMP</span><b id="lifeTemp">--</b></div><div><span>HUMIDITY</span><b id="lifeHum">--</b></div><div><span>RAIN 24H</span><b id="lifeRain">--</b></div><div><span>SOIL</span><b id="lifeSoil">--</b></div><div><span>FIRE RISK</span><b id="lifeFire">--</b></div><div><span>FARM ADVICE</span><b id="lifeAdvice">--</b></div></div><div id="lifeDetail" class="result">Tap a town to see full live breakdown.</div><button class="btn" style="margin-top:10px" onclick="etineLifeRefresh()">🔄 REFRESH LIVE FARM DATA</button></div>
+<div class="sec"><h2>💰 TODAY FARM PRICE — QUICK</h2><p style="font-size:13px;color:#ccc">Ask in voice: “Price of maize today?”</p><button class="btn" onclick="location.href='market.html'">🛒 OPEN MARKET FOR FULL PRICES →</button></div>
+<div class="footer-links"><a href="index.html">🏠 HOME</a><a href="safe.html">🚨 SAFE</a><a href="market.html">🛒 MARKET</a><a href="voice.html">🎙️ VOICE</a></div>
+<div class="footer">ETINE AI LABORATORIES • From Nyagbo to the World • © 2026</div>
+</div>
+</body>
+</html>
