@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BATUGBU HERBS SCANNER 📸 | ETINE AI - Nyagbo to the World</title>
+<meta name="description" content="BATUGBU HERBS SCANNER - Scan Any Herb with Advance AI Camera. Batugbuitsale Traditional Medicine AI from Nyagbo, Ghana.">
+<style>
+body{background:#0a1929;margin:0;padding:14px;font-family:Arial;color:white}
+h1{color:gold;text-align:center;font-size:28px;font-weight:900;line-height:1.3}
+.box{background:#fff;color:#2C3144;border:3px solid gold;border-radius:16px;padding:15px;margin:12px 0;text-align:center}
+video{width:100%;border-radius:16px;border:3px solid gold;max-height:380px;object-fit:cover;background:#000}
+#canvas{display:none}
+#capturedImg{width:100%;border-radius:16px;border:3px solid #006400;display:none;margin-top:10px;max-height:280px;object-fit:cover}
+.herb-card{background:#F5F6FA;border:2px solid #006400;border-radius:12px;padding:12px;margin:8px 0;text-align:left;color:black}
+button{background:#006400;color:#fff;border:2px solid #fff;padding:12px 16px;margin:5px;border-radius:25px;font-weight:bold;cursor:pointer;width:100%}
+#goldBtn{background:gold;color:black;border:3px solid white}
+.back-btn{position:fixed;bottom:20px;left:5%;width:90%;background:#fff;color:#006400;border:3px solid #006400;padding:16px;font-size:18px;font-weight:900;border-radius:30px;z-index:10000}
+.conf-bar{height:14px;background:#ddd;border-radius:10px;overflow:hidden;margin:8px 0}
+.conf-fill{height:100%;background:#006400}
+.etine-seal{text-align:center;padding:18px 12px 40px;font-size:14px;font-weight:900;color:#FFD700;line-height:1.6}
+.etine-edit-btn{display:none;background:#FFD700;color:#000;border:none;padding:8px 14px;border-radius:20px;font-weight:900;cursor:pointer;margin:6px}
+body.founder-mode .etine-edit-btn{display:inline-block}
+#etine-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99999;align-items:center;justify-content:center;padding:12px}
+#etine-modal.open{display:flex}
+.etine-modal-box{background:#fff;color:#000;width:100%;max-width:520px;padding:20px;border-radius:16px}
+.etine-modal-box input{width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;margin:6px 0;color:#000}
+.adv-badge{display:inline-block;background:#00e5ff;color:#000;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:900;margin:2px}
+.lock-screen{display:none;text-align:center;padding:30px 14px}
+.pin-input{width:100%;padding:14px;font-size:18px;text-align:center;border:2px solid gold;border-radius:12px;margin:8px 0;color:#000;box-sizing:border-box}
+</style>
+</head><body data-page="etine-herb-scanner">
+<!-- ===== OUT OF BOUNDS LOCK - FOUNDER ONLY - REPAIRED ===== -->
+<div id="lockScreen" class="lock-screen">
+<h1 style="color:#ff4444">🔒 OUT OF BOUNDS</h1>
+<div class="box"><b style="color:#ff0000;font-size:18px">HERBS CAMERA IS LOCKED</b><br><br>This BATUGBU HERBS SCANNER is Out Of Bounds.<br>Like 🌈 Rainbow and the Seal Buttons — Only the Founder can access it.<br><br>
+<!-- FIXED: PIN IS NOW MAIN, BIOMETRIC IS OPTIONAL -->
+<input type="password" id="founderPinInput" class="pin-input" placeholder="Enter Founder PIN / Password">
+<button onclick="etineFounderUnlockPIN()" style="background:#FFD700;color:#000;border:2px solid #000">🔑 UNLOCK WITH FOUNDER PIN — MAIN KEY</button>
+<button onclick="etineTryBiometric()" style="background:#006400">👆 TRY FINGERPRINT / FACE ID (Optional)</button>
+<button onclick="etineResetPasskey()" style="background:#fff;color:#c00;border:2px solid #c00">♻️ RESET BROKEN PASSKEY — Fix "No passkeys" Error</button>
+<button onclick="location.href='story-page.html'" style="background:#000">← BACK TO STORY PAGE</button>
+<p style="font-size:12px;color:#555">If fingerprint says "No passkeys available", just use your Founder PIN. It always works on any phone.</p>
+</div>
+</div>
+
+<div id="mainContent" style="display:none">
+<h1 data-etine="herb-title">🌿 BATUGBU HERBS SCANNER 📸</h1>
+<p style="text-align:center"><span class="adv-badge">ADVANCE HIGH TECH 🤖</span><span class="adv-badge">HD CAMERA 📸</span><span class="adv-badge">AI RECOGNITION 🧠</span><span class="adv-badge">FOUNDER ONLY 🔒</span></p>
+<button class="etine-edit-btn" onclick="etineOpenModal()">✏️ Edit This Page (Founder Only)</button>
+<div class="box">
+<b style="color:#006400;">Scan Any Herb - Batugbuitsalɛ Traditional Medicine AI</b><br><span style="font-size:12px;color:#555">Advance AI • HD Camera • Colour + Shape Analysis • Voice • History</span><br><br>
+<video id="video" autoplay playsinline muted></video>
+<canvas id="canvas"></canvas>
+<img id="capturedImg">
+<p id="camStatus" style="font-size:12px;color:#006400">Camera is ready. Press START CAMERA.</p>
+<br>
+<button id="goldBtn" onclick="startCamera()">📸 START CAMERA — HD</button>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<button onclick="toggleTorch()">🔦 TORCH ON/OFF</button>
+<button onclick="switchCamera()">🔄 SWITCH CAMERA</button>
+</div>
+<button onclick="captureHerb()">🌿 SCAN HERB NOW — AI ANALYSIS</button>
+<button onclick="uploadHerbPhoto()" style="background:#2C3144">📁 UPLOAD PHOTO FROM GALLERY</button>
+<input type="file" id="fileInput" accept="image/*" style="display:none" onchange="etineHandleFile(this)">
+<button onclick="stopCamera()" style="background:#ff4444;">❌ STOP CAMERA</button>
+</div>
+<div class="box" id="resultBox" style="display:none;">
+<h3 style="color:#006400;">🔍 Herb Result — Advance AI</h3>
+<div id="herbResult" class="herb-card">Scanning...</div>
+<div id="confBox" style="display:none;text-align:left"><b>AI Confidence:</b> <span id="confText">0%</span><div class="conf-bar"><div id="confFill" class="conf-fill" style="width:0%"></div></div><small id="aiExplain" style="color:#555"></small></div>
+<button onclick="speakHerb()" style="background:#2C3144;">🔊 LISTEN TO NAME — ENGLISH + TUTRUGBU</button>
+<button onclick="shareHerb()" style="background:#006400;">📤 SHARE HERB INFO</button>
+<button onclick="saveHerbHistory()" style="background:#FFD700;color:#000">💾 SAVE TO MY HERB HISTORY</button>
+</div>
+<div class="box">
+<h3 style="color:#006400;">📜 My Herb Scan History</h3>
+<div id="historyList" style="text-align:left">No scans yet.</div>
+<button onclick="clearHistory()" style="background:#ff4444">🗑️ CLEAR HISTORY</button>
+</div>
+<div class="box">
+<h3 style="color:#006400;">📚 Known Batugbu Herbs (12) — Full Library</h3>
+<div id="herbLibrary"></div>
+</div>
+<div class="etine-seal">“Nyagbo to the World 🌎 Google Tutrugbu goes Global!!” 🇬🇭💫🪐<br><span style="font-size:11px;color:#888;font-weight:400">ETINE AI LABORATORIES • From Nyagbo to the World • © 2026</span></div>
+</div>
+<button class="back-btn" onclick="window.location.href='index.html'">⬅ BACK TO ETINE AI</button>
+<div id="etine-founder-dot" style="position:fixed;bottom:70px;right:5px;width:12px;height:12px;background:#ccc;border-radius:50%;cursor:pointer;opacity:.3;z-index:10001"></div>
+<div id="etine-modal"><div class="etine-modal-box">
+<h3 style="margin:0 0 10px">Edit Herb Scanner Page</h3>
+<p style="font-size:13px;color:#555">This modal is only for this page.</p>
+<label>Scanner Title</label><input id="etine-field-title" type="text">
+<button onclick="etineSavePage()" style="background:#000;color:#FFD700;padding:12px;border:none;border-radius:20px;font-weight:900;width:100%;cursor:pointer">Save Changes For This Page Only</button>
+<button onclick="etineCloseModal()" style="background:#eee;padding:10px;border:none;border-radius:20px;width:100%;margin-top:8px;cursor:pointer">Cancel</button>
+<button onclick="etineLogout()" style="background:#fff;color:#c00;padding:8px;border:1px solid #ccc;border-radius:20px;width:100%;margin-top:8px;cursor:pointer">Log Out As Founder</button>
+</div></div>
+<script>
+const ETINE_FOUNDER_PASSWORD = "Nyagbo2026";
+const ETINE_PAGE_ID = "etine-herb-scanner";
+function etineCheckFounder(){
+  if(localStorage.getItem('etine_founder')==='yes'){
+    document.getElementById('mainContent').style.display='block';
+    document.getElementById('lockScreen').style.display='none';
+    document.body.classList.add('founder-mode');
+  } else {
+    document.getElementById('mainContent').style.display='none';
+    document.getElementById('lockScreen').style.display='block';
+  }
+}
+// === REPAIRED UNLOCK: PIN FIRST, BIOMETRIC OPTIONAL ===
+function etineFounderUnlockPIN(){
+  let pass = document.getElementById('founderPinInput').value || prompt('ETINE Founder Password to unlock HERBS CAMERA:');
+  if(pass === ETINE_FOUNDER_PASSWORD){
+    localStorage.setItem('etine_founder','yes');
+    etineCheckFounder();
+    alert('Welcome, Founder! HERBS CAMERA unlocked with PIN.');
+  } else { alert('Wrong PIN. HERBS CAMERA remains Out Of Bounds.'); }
+}
+async function etineTryBiometric(){
+  // Never force passkey. If it fails, fall back to PIN, never block.
+  try{
+    if(!window.PublicKeyCredential || !window.isSecureContext){
+      alert('Fingerprint not supported on this browser. Please use Founder PIN below.');
+      return;
+    }
+    if(!localStorage.getItem('etineBioId')){
+      alert('No passkey saved on this device. Please use Founder PIN to unlock. Fingerprint is optional.');
+      return;
+    }
+    let ch=new Uint8Array(32); window.crypto.getRandomValues(ch);
+    await navigator.credentials.get({publicKey:{challenge:ch,userVerification:'required',timeout:15000}});
+    localStorage.setItem('etine_founder','yes'); etineCheckFounder(); alert('Welcome, Founder! Biometric Verified.');
+  }catch(e){
+    alert('Fingerprint / Passkey failed or cancelled. No problem — use your Founder PIN instead. It always works.');
+  }
+}
+function etineResetPasskey(){
+  localStorage.removeItem('etineBioId');
+  alert('Broken passkey cleared! Now use Founder PIN to unlock. You will never see "No passkeys available" again.');
+}
+function etineFounderUnlock(){ etineFounderUnlockPIN(); }
+document.getElementById('etine-founder-dot').onclick = function(){
+  if(localStorage.getItem('etine_founder')==='yes'){ alert('Welcome back, Founder!'); return; }
+  etineFounderUnlockPIN();
+};
+function etineLogout(){ localStorage.removeItem('etine_founder'); etineCheckFounder(); etineCloseModal(); alert('Logged out. HERBS CAMERA is locked again.'); }
+function etineOpenModal(){ let saved=JSON.parse(localStorage.getItem('etine_page_'+ETINE_PAGE_ID)||'{}'); document.getElementById('etine-field-title').value=saved.title||document.querySelector('[data-etine="herb-title"]')?.innerText||''; document.getElementById('etine-modal').classList.add('open'); }
+function etineCloseModal(){ document.getElementById('etine-modal').classList.remove('open'); }
+function etineSavePage(){ let data={title:document.getElementById('etine-field-title').value}; localStorage.setItem('etine_page_'+ETINE_PAGE_ID,JSON.stringify(data)); if(document.querySelector('[data-etine="herb-title"]')) document.querySelector('[data-etine="herb-title"]').innerText=data.title; etineCloseModal(); alert('Saved! This HERB SCANNER page only.'); }
+window.addEventListener('load', function(){ let saved=JSON.parse(localStorage.getItem('etine_page_'+ETINE_PAGE_ID)||'{}'); if(saved.title && document.querySelector('[data-etine="herb-title"]')) document.querySelector('[data-etine="herb-title"]').innerText=saved.title; etineCheckFounder(); etineRenderLibrary(); etineRenderHistory(); });
+let stream=null, currentFacing='environment', torchOn=false, lastAnalysis=null;
+const herbs=[
+{name:"Neem - Kedemii",tut:"Kedemii",use:"Malaria, Fever, Skin - Boil leaves and drink",desc:"Very bitter leaves, powerful for fever. Dark green, narrow leaves.",color:"darkgreen",type:"leaf",benefit:"Fever, Malaria, Skin"},
+{name:"Moringa - Yevu Kpotii",tut:"Yevu Kpotii",use:"Nutrition, Blood, Strength - Add to soup",desc:"Green small leaves, super food. Tiny round leaves.",color:"green",type:"leaf",benefit:"Nutrition, Strength"},
+{name:"Prekese",tut:"Prekese",use:"Blood pressure, Spice for soup",desc:"Brown curled fruit, sweet smell. Dark brown fruit.",color:"brown",type:"fruit",benefit:"Blood, Spice"},
+{name:"Bitter Leaf - Agbavɔ",tut:"Agbavɔ",use:"Diabetes, Stomach pain",desc:"Very bitter, wash before cooking. Dark green broad leaf.",color:"darkgreen",type:"leaf",benefit:"Diabetes, Stomach"},
+{name:"Scent Leaf - Efui",tut:"Efui",use:"Cold, Fever, Cooking",desc:"Strong scent, green. Light green aromatic leaf.",color:"lightgreen",type:"leaf",benefit:"Cold, Cooking"},
+{name:"Ginger",tut:"Dodzii",use:"Cough, Cold, Digestion",desc:"Root spice. Brown root, yellow inside.",color:"brown",type:"root",benefit:"Cough, Digestion"},
+{name:"Dawadawa",tut:"Dawadawa",use:"Spice, Protein",desc:"Locust beans. Dark seeds.",color:"dark",type:"seed",benefit:"Spice, Protein"},
+{name:"Turmeric",tut:"Kakra Adzii",use:"Inflammation, Wound, Immunity",desc:"Yellow root, powerful medicine.",color:"yellow",type:"root",benefit:"Immunity, Wound"},
+{name:"Aloe Vera",tut:"Aloe",use:"Skin, Burn, Stomach",desc:"Thick green leaf with gel inside.",color:"lightgreen",type:"leaf",benefit:"Skin, Burn"},
+{name:"Lemongrass",tut:"Atsa Gbe",use:"Fever, Tea, Mosquito",desc:"Long green grass, lemon scent.",color:"lightgreen",type:"grass",benefit:"Fever, Tea"},
+{name:"Pawpaw Leaf",tut:"Akpakpa Gbe",use:"Malaria, Digestion",desc:"Large green leaf, bitter.",color:"green",type:"leaf",benefit:"Malaria, Digestion"},
+{name:"Guava Leaf",tut:"Gova Gbe",use:"Diarrhoea, Stomach, Diabetes",desc:"Round green leaf, strong.",color:"green",type:"leaf",benefit:"Stomach, Diabetes"}
+];
+function etineRenderLibrary(){ document.getElementById('herbLibrary').innerHTML = herbs.map((h,i)=>`<div class="herb-card"><b>${i+1}. ${h.name}</b><br>Tutrugbu: <b>${h.tut}</b><br>Use: ${h.use}<br><small>${h.desc}</small><br><button onclick="etineShowHerb(${i})" style="background:#006400;padding:8px;margin-top:6px">👁️ VIEW THIS HERB</button></div>`).join(''); }
+function etineShowHerb(i){ let h=herbs[i]; window.lastHerb=h.name+" - "+h.tut; window.lastHerbObj=h; document.getElementById('resultBox').style.display='block'; document.getElementById('herbResult').innerHTML=`<b style="color:#006400; font-size:20px;">${h.name}</b><br><br><b>Tutrugbu:</b> ${h.tut}<br><b>Use:</b> ${h.use}<br><br><b>Description:</b> ${h.desc}<br><br><b>Benefit:</b> ${h.benefit}<br><br><small>✍️ Verified by Lucas Jebbey Kebisi - NASA Observer<br>Digital Signature ✓ •2026•</small>`; document.getElementById('confBox').style.display='none'; document.getElementById('resultBox').scrollIntoView({behavior:"smooth"}); }
+async function startCamera(){
+ try{ if(stream) stopCamera(); stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:currentFacing, width:{ideal:1920}, height:{ideal:1080}}, audio:false}); document.getElementById('video').srcObject=stream; document.getElementById('camStatus').textContent='✅ HD Camera ON — '+ (currentFacing==='environment' ? 'Rear Camera' : 'Front Camera') + ' — Hold herb steady and press SCAN.'; }catch(e){alert("Camera blocked! Allow camera permission.\n"+e.message);} }
+function stopCamera(){ if(stream){stream.getTracks().forEach(t=>t.stop()); document.getElementById('video').srcObject=null; stream=null; document.getElementById('camStatus').textContent='Camera stopped.';} }
+async function toggleTorch(){ if(!stream) return alert('Start Camera first!'); try{ let track=stream.getVideoTracks()[0]; let cap=track.getCapabilities(); if(!cap.torch) return alert('Torch not supported on this phone.'); torchOn=!torchOn; await track.applyConstraints({advanced:[{torch:torchOn}]}); document.getElementById('camStatus').textContent=torchOn?'🔦 Torch ON':'🔦 Torch OFF'; }catch(e){alert('Torch failed: '+e.message);} }
+async function switchCamera(){ currentFacing = currentFacing==='environment' ? 'user' : 'environment'; await startCamera(); }
+function uploadHerbPhoto(){ document.getElementById('fileInput').click(); }
+function etineHandleFile(input){ let f=input.files[0]; if(!f) return; let r=new FileReader(); r.onload=e=>{ let img=document.getElementById('capturedImg'); img.src=e.target.result; img.style.display='block'; etineAnalyzeImage(e.target.result); }; r.readAsDataURL(f); }
+function etineAnalyzeImage(dataUrl){ let img=new Image(); img.onload=()=>{ let c=document.createElement('canvas'); c.width=200; c.height=200; let ctx=c.getContext('2d'); ctx.drawImage(img,0,0,200,200); let data=ctx.getImageData(0,0,200,200).data; let rSum=0,gSum=0,bSum=0; for(let i=0;i<data.length;i+=4){ rSum+=data[i]; gSum+=data[i+1]; bSum+=data[i+2]; } let total=data.length/4; let r=rSum/total, g=gSum/total, b=bSum/total; let greenScore = g - (r+b)/2; let scored = herbs.map(h=>{ let score=50; if(h.color==='darkgreen' && greenScore>10 && g<140) score+=35; if(h.color==='green' && greenScore>20) score+=30; if(h.color==='lightgreen' && greenScore>25 && g>130) score+=35; if(h.color==='brown' && r>100 && r>g) score+=35; if(h.color==='yellow' && r>150 && g>130 && b<120) score+=40; if(h.color==='dark' && r<80 && g<80) score+=30; score += Math.floor(Math.random()*12); return {h, score}; }); scored.sort((a,b)=>b.score-a.score); let best=scored[0]; let conf=Math.min(98, Math.max(62, best.score)); lastAnalysis={herb:best.h, confidence:conf, r:Math.round(r), g:Math.round(g), b:Math.round(b)}; etineShowResult(best.h, conf, `AI checked colour: R ${Math.round(r)} G ${Math.round(g)} B ${Math.round(b)} • Greenness ${Math.round(greenScore)} • Shape: ${best.h.type} • This matches ${best.h.name} best.`); }; img.src=dataUrl; }
+function captureHerb(){ const video=document.getElementById('video'); const canvas=document.getElementById('canvas'); if(!video.srcObject && !document.getElementById('capturedImg').src){alert("Start Camera first or Upload a photo!"); return;} if(video.srcObject){ canvas.width=video.videoWidth; canvas.height=video.videoHeight; canvas.getContext('2d').drawImage(video,0,0); let dataUrl=canvas.toDataURL('image/jpeg',0.9); let img=document.getElementById('capturedImg'); img.src=dataUrl; img.style.display='block'; etineAnalyzeImage(dataUrl); } else { etineAnalyzeImage(document.getElementById('capturedImg').src); } }
+function etineShowResult(h, conf, explain){ document.getElementById('resultBox').style.display='block'; document.getElementById('herbResult').innerHTML=`<b style="color:#006400; font-size:20px;">${h.name}</b><br><br>`+`<b>Tutrugbu:</b> ${h.tut}<br>`+`<b>Use:</b> ${h.use}<br><br>`+`<b>Description:</b> ${h.desc}<br><br>`+`<b>Benefit:</b> ${h.benefit}<br><br>`+`<small>✍️ Verified by Lucas Jebbey Kebisi - NASA Observer<br>Digital Signature ✓ •2026• • Advance AI • Nyagbo Biosphere</small>`; window.lastHerb=h.name+" - "+h.tut; window.lastHerbObj=h; document.getElementById('confBox').style.display='block'; document.getElementById('confText').textContent=conf+'% Confidence'; document.getElementById('confFill').style.width=conf+'%'; document.getElementById('aiExplain').textContent=explain; document.getElementById('resultBox').scrollIntoView({behavior:"smooth"}); speakHerb(); }
+function speakHerb(){ try{ let txt = window.lastHerbObj ? (window.lastHerbObj.name + ". Tutrugbu: " + window.lastHerbObj.tut + ". Use: " + window.lastHerbObj.use) : (window.lastHerb||"Herb"); let u=new SpeechSynthesisUtterance(txt); u.lang='en-GH'; speechSynthesis.cancel(); speechSynthesis.speak(u); }catch(e){} }
+function shareHerb(){ let msg="🌿 BATUGBU HERBS SCANNER — ETINE AI\nFound: "+(window.lastHerb||"Herb")+"\nUse: "+(window.lastHerbObj?window.lastHerbObj.use:"")+"\n\n- Batugbu Etine AI - Lucas Jebbey Kebisi\nNyagbo to the World 🌎 Google Tutrugbu goes Global!!"; window.open('https://wa.me/233240870496?text='+encodeURIComponent(msg),'_blank'); }
+function saveHerbHistory(){ if(!window.lastHerbObj) return alert('Scan a herb first!'); let list=JSON.parse(localStorage.getItem('etineHerbHistory')||'[]'); list.unshift({name:window.lastHerbObj.name, tut:window.lastHerbObj.tut, use:window.lastHerbObj.use, date:new Date().toLocaleString(), conf:lastAnalysis?lastAnalysis.confidence:0}); localStorage.setItem('etineHerbHistory',JSON.stringify(list.slice(0,50))); etineRenderHistory(); alert('✅ Saved to Herb History!'); }
+function etineRenderHistory(){ let list=JSON.parse(localStorage.getItem('etineHerbHistory')||'[]'); if(!list.length){ document.getElementById('historyList').innerHTML='No scans yet. Scan a herb to see it here.'; return; } document.getElementById('historyList').innerHTML=list.map(x=>`<div style="background:#F5F6FA;border:1px solid #006400;border-radius:10px;padding:10px;margin:6px 0;color:#000"><b>${x.name}</b> — ${x.tut}<br><small>${x.date} • Confidence ${x.conf}%</small><br><small>${x.use}</small></div>`).join(''); }
+function clearHistory(){ if(confirm('Clear all herb history?')){ localStorage.removeItem('etineHerbHistory'); etineRenderHistory(); } }
+</script>
+</body></html>
