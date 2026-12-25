@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ETINE AI RADIO - From Nyagbo To The World | ETINE AI LAB</title>
+<meta name="description" content="ETINE AI RADIO - Live Voice from Nyagbo Sroe. Weather, News, Farm Advice, Tutrugbu, Stories. From Nyagbo To The World.">
+<style>
+*{box-sizing:border-box} body{margin:0;background:#000;padding:15px;font-family:Arial,sans-serif;color:#fff;text-align:center}
+.etine-radio-wrap{max-width:700px;margin:20px auto;border:3px solid #FF0000;border-radius:25px;background:#021a1a;padding:22px 16px;box-shadow:0 0 25px #FF0000,0 0 40px #008080}
+.etine-onair{display:inline-block;background:#FF0000;color:#fff;padding:8px 18px;border-radius:20px;font-weight:900;letter-spacing:2px;animation:etineBlink 1.2s infinite}
+@keyframes etineBlink{0%,100%{opacity:1}50%{opacity:0.3}}
+.etine-title{font-size:32px;font-weight:900;margin:14px 0 4px;color:#fff}
+.etine-title span{color:#00e5ff}
+.etine-sub{color:#a8e8e0;font-size:13px;letter-spacing:1px}
+.etine-now{background:#000;border:2px solid #00e5d4;border-radius:16px;padding:14px;margin:16px 0;text-align:left}
+.etine-now b{color:#00e5d4;font-size:14px;letter-spacing:1px}
+.etine-now p{color:#fff;font-size:17px;line-height:1.6;margin:8px 0 0;min-height:52px}
+.etine-big-btn{width:100%;background:#FF0000;color:#fff;border:none;border-radius:16px;padding:18px;font-size:20px;font-weight:900;cursor:pointer;margin:6px 0;box-shadow:0 0 20px #FF0000}
+.etine-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.etine-row button{background:#042525;color:#00e5d4;border:2px solid #00e5d4;border-radius:14px;padding:13px;font-weight:900;cursor:pointer;font-size:15px}
+.etine-list{background:#000;border:2px solid #333;border-radius:14px;padding:12px;margin-top:14px;text-align:left}
+.etine-list h3{color:#00e5ff;font-size:15px;margin:0 0 8px}
+.etine-list div{padding:9px 8px;border-bottom:1px solid #222;color:#ccc;font-size:14px;cursor:pointer}
+.etine-list div.active{background:#042525;color:#fff;border-left:4px solid #FF0000;font-weight:900}
+.etine-home{display:inline-block;margin-top:16px;background:#00c2a8;color:#000;font-weight:900;text-decoration:none;border-radius:12px;padding:12px 20px}
+.etine-note{color:#aaa;font-size:12px;line-height:1.6;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="etine-radio-wrap">
+<div class="etine-onair">● ON AIR • LIVE</div>
+<div class="etine-title">📻 ETINE <span>AI RADIO</span> 📻</div>
+<div class="etine-sub">FROM NYAGBO TO THE WORLD 🇬🇭 • SROE • FIAFE • GAGBEFE • ANYIGBE • KONDA • ODUMASE</div>
+
+<div class="etine-now">
+<b id="radioNowTitle">NOW PLAYING: WELCOME</b>
+<p id="radioNowText">Tap PLAY RADIO to start listening. ETINE will keep talking as long as you want.</p>
+<div style="color:#00e5d4;font-size:12px;margin-top:8px" id="radioStatus">Status: Stopped • Loop: ON • Playlist: 8 Programmes</div>
+</div>
+
+<button class="etine-big-btn" id="radioPlayBtn" onclick="etineRadioPlay()">▶️ PLAY RADIO — TAP TO LISTEN</button>
+<div class="etine-row">
+<button onclick="etineRadioNext()">⏭️ NEXT PROGRAMME</button>
+<button onclick="etineRadioStop()">⏸️ STOP RADIO</button>
+</div>
+<div class="etine-row">
+<button onclick="etineRadioPrev()">◀️ PREVIOUS</button>
+<button onclick="etineRadioRepeat()">🔁 LOOP: ON</button>
+</div>
+
+<div class="etine-list">
+<h3>📋 TODAY'S PROGRAMMES — TAP ANY ONE TO PLAY</h3>
+<div id="radioItem0" onclick="etineRadioPlayIndex(0)">1. Welcome — Sɛ Wɔgã o — From Nyagbo To The World</div>
+<div id="radioItem1" onclick="etineRadioPlayIndex(1)">2. Weather — Wind, Rain, Farm Advice for 6 Towns</div>
+<div id="radioItem2" onclick="etineRadioPlayIndex(2)">3. Quote of the Day — 365 Days</div>
+<div id="radioItem3" onclick="etineRadioPlayIndex(3)">4. Tutrugbu Word of the Day</div>
+<div id="radioItem4" onclick="etineRadioPlayIndex(4)">5. Farm Advice — Yam, Cassava, Maize</div>
+<div id="radioItem5" onclick="etineRadioPlayIndex(5)">6. Nyagbo News — Breaking News</div>
+<div id="radioItem6" onclick="etineRadioPlayIndex(6)">7. Nyagbo Story — Sweet Stories</div>
+<div id="radioItem7" onclick="etineRadioPlayIndex(7)">8. Market Prices — Buy, Sell, MoMo</div>
+</div>
+
+<p class="etine-note">ETINE AI Voice is talking now. Later, Founder's real voice will replace the robot voice for Welcome and Special Announcements. Radio keeps talking — Auto-Next + Loop Forever — until you press STOP.</p>
+<a class="etine-home" href="index.html">⬅️ BACK TO ETINE HOME</a>
+</div>
+
+<script>
+var etineRadioList = [
+{title:"WELCOME", text:"Sɛ Wɔgã o. Welcome to ETINE AI Radio. From Nyagbo Sroe, to the whole world. I am ETINE AI. Your voice from Nyagbo. SROE, FIAFE, GAGBEFE, ANYIGBE, KONDA, ODUMASE. From Nyagbo to the world. Stay with me. I will keep talking for you."},
+{title:"WEATHER", text:"Now, Nyagbo Weather. Today, the wind is blowing from Nyagbo. Farmers, check your farm. If rain is coming, cover your yam. If wind is strong, tie your roof. SROE, FIAFE, GAGBEFE, ANYIGBE, KONDA, ODUMASE. ETINE AI is watching the sky for you with NASA satellites."},
+{title:"QUOTE OF THE DAY", text:"Quote of the day. From Nyagbo to the world. Small village, big satellite. Nyagbo dey watch the world. Our language is our power. Batugbuitsale. ETINE AI never sleeps."},
+{title:"TUTRUGBU WORD", text:"Tutrugbu Word of the Day. Sɛ Wɔgã o means welcome. Batugbuitsale means our language is our power. Learn one Tutrugbu word every day. Teach your children. Teach the world. Google Tutrugbu goes global."},
+{title:"FARM ADVICE", text:"Farm Advice. For yam, cassava, and maize. Good soil, good rain, good harvest. Check your soil. Check your rain. Do not burn your farm. Protect your land. Nyagbo farmers are the best farmers in the world."},
+{title:"NYAGBO NEWS", text:"Nyagbo News. Breaking News from Nyagbo Sroe. ETINE AI Laboratories is building automation. Fire, Rain, Soil, Clouds, Wind automation for all six towns. From Nyagbo to the world."},
+{title:"NYAGBO STORY", text:"Nyagbo Story. Sweet Stories from Nyagbo. Long ago, in Nyagbo Sroe, our people lived with love, with farm, with music. Our stories are sweet. Our heritage is strong. ETINE AI will keep our stories for our children."},
+{title:"MARKET PRICES", text:"Market Prices. Market women, listen. Sell your goods. Buy your goods. Check your debt book. Use MoMo. ETINE Market is for you. From Nyagbo Market to the whole world."}
+];
+var etineRadioIndex = 0;
+var etineRadioPlaying = false;
+var etineRadioLoop = true;
+
+function etineRadioSetText(id, txt){ var e=document.getElementById(id); if(e) e.textContent=txt; }
+function etineRadioMark(){
+  for(var i=0;i<8;i++){ var el=document.getElementById('radioItem'+i); if(el) el.classList.remove('active'); }
+  var cur=document.getElementById('radioItem'+etineRadioIndex); if(cur) cur.classList.add('active');
+}
+function etineRadioSpeak(){
+  if(!etineRadioPlaying) return;
+  var item = etineRadioList[etineRadioIndex];
+  etineRadioSetText('radioNowTitle','NOW PLAYING: '+item.title);
+  etineRadioSetText('radioNowText', item.text);
+  etineRadioSetText('radioStatus','Status: Playing • Programme '+(etineRadioIndex+1)+' of 8 • Loop: '+(etineRadioLoop?'ON':'OFF'));
+  etineRadioMark();
+  try{
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(item.text);
+    u.lang='en-GH'; u.rate=0.95; u.pitch=1;
+    u.onend=function(){
+      if(!etineRadioPlaying) return;
+      etineRadioIndex++;
+      if(etineRadioIndex>=etineRadioList.length){
+        if(etineRadioLoop){ etineRadioIndex=0; } else { etineRadioStop(); return; }
+      }
+      setTimeout(etineRadioSpeak, 600);
+    };
+    speechSynthesis.speak(u);
+  }catch(e){
+    setTimeout(function(){ if(etineRadioPlaying){ etineRadioNext(); } }, 2000);
+  }
+}
+function etineRadioPlay(){
+  etineRadioPlaying=true;
+  var b=document.getElementById('radioPlayBtn');
+  if(b) b.textContent='🔴 ON AIR — LISTENING... TAP STOP TO STOP';
+  etineRadioSpeak();
+}
+function etineRadioStop(){
+  etineRadioPlaying=false;
+  try{ speechSynthesis.cancel(); }catch(e){}
+  etineRadioSetText('radioStatus','Status: Stopped • Loop: ON • Tap PLAY to continue');
+  var b=document.getElementById('radioPlayBtn');
+  if(b) b.textContent='▶️ PLAY RADIO — TAP TO LISTEN';
+}
+function etineRadioNext(){
+  etineRadioIndex++; if(etineRadioIndex>=etineRadioList.length) etineRadioIndex=0;
+  if(etineRadioPlaying) etineRadioSpeak();
+  else { var item=etineRadioList[etineRadioIndex]; etineRadioSetText('radioNowTitle','NEXT: '+item.title); etineRadioSetText('radioNowText', item.text); etineRadioMark(); }
+}
+function etineRadioPrev(){
+  etineRadioIndex--; if(etineRadioIndex<0) etineRadioIndex=etineRadioList.length-1;
+  if(etineRadioPlaying) etineRadioSpeak();
+}
+function etineRadioRepeat(){ etineRadioLoop=!etineRadioLoop; alert(etineRadioLoop ? "🔁 Loop ON — Radio will keep talking forever" : "Loop OFF — Radio will stop after last programme"); }
+function etineRadioPlayIndex(i){
+  etineRadioIndex=i; etineRadioPlaying=true;
+  var b=document.getElementById('radioPlayBtn');
+  if(b) b.textContent='🔴 ON AIR — LISTENING... TAP STOP TO STOP';
+  etineRadioSpeak();
+}
+</script>
+</body>
+</html>
