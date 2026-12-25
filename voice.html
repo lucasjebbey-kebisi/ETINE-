@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ETINE VOICE | Voice Space For Everybody | ETINE AI</title>
+<meta name="description" content="ETINE VOICE. Talk, listen, learn. Tutrugbu Ewe English. Nyagbo Ghana.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#000;padding:15px;font-family:Arial,sans-serif;color:#fff}
+.etime-live-header{max-width:1100px;margin:20px auto 14px;border-radius:25px;background:#021a1a;padding:20px;text-align:center;border:3px solid #4285F4;box-shadow:0 0 20px #4285F4}
+.head-logo{font-size:28px;font-weight:900}.head-logo span{color:#4285F4}
+.back-btn{background:#4285F4;color:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:900;cursor:pointer}
+.voice-space{background:#000;border:3px solid #4285F4;border-radius:20px;padding:16px;margin:14px 0;text-align:center}
+.voice-space p{font-size:14px;line-height:1.7}
+.voice-big{background:#4285F4;color:#fff;border:3px solid #fff;width:120px;height:120px;border-radius:50%;font-weight:900;cursor:pointer;font-size:18px;box-shadow:0 0 20px #4285F4}
+.sec{background:#021a1a;border:2px solid #4285F4;border-radius:16px;padding:14px;margin:14px 0}.sec h2{color:#6EC6FF;font-size:18px;margin:0 0 10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mini{background:#1a3a6a;color:#fff;border:2px solid #4285F4;padding:12px;border-radius:12px;font-weight:900;cursor:pointer;text-align:center}
+.btn{width:100%;background:#4285F4;color:#fff;border:none;padding:13px;border-radius:12px;font-weight:900;cursor:pointer}
+.result{background:#000;border:1px solid #4285F4;border-radius:10px;padding:12px;margin-top:10px;font-size:14px;line-height:1.7}
+.lang{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}.lang button{background:#000;color:#fff;border:2px solid #4285F4;padding:8px 12px;border-radius:20px;font-weight:900;cursor:pointer}
+.lang button.active{background:#4285F4}
+.footer-links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}.footer-links a{background:#1a3a6a;color:#fff;padding:10px 14px;border-radius:12px;text-decoration:none;font-weight:900;font-size:13px}
+.footer{text-align:center;font-size:11px;color:#888;margin-top:12px}
+</style>
+<script>
+var etineLang='en-GH';
+function etineSetLang(l,el){etineLang=l;document.querySelectorAll('.lang button').forEach(function(b){b.classList.remove('active');});el.classList.add('active');etineSpeak(l==='tutrugbu'?'Wɔgã o. ETINE Voice. Talk now.':l==='ewe'?'Mia wo ezɔ. ETINE Voice. Talk now.':'Welcome. ETINE Voice. Talk now.');}
+function etineSpeak(t){try{var u=new SpeechSynthesisUtterance(t);u.lang=etineLang==='tutrugbu'?'en-GH':etineLang;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function etineStartVoice(){var p=document.getElementById('voiceText');if(p)p.textContent='🎙️ Listening... Talk now in Tutrugbu / Ewe / English.';etineSpeak('I am listening. Talk now.');try{var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){if(p)p.textContent='Voice not supported on this browser. Use Chrome.';return;}var r=new SR();r.lang=etineLang;r.interimResults=false;r.onresult=function(e){var s=e.results[0][0].transcript;if(p)p.textContent='You said: '+s;etineVoiceAnswer(s);};r.start();}catch(e){}}
+function etineVoiceAnswer(s){var l=s.toLowerCase();var ans='';if(l.indexOf('life')!==-1)ans='Opening ETINE Life. Health, farm, weather.';else if(l.indexOf('safe')!==-1||l.indexOf('fire')!==-1||l.indexOf('help')!==-1)ans='Opening ETINE Safe. Fire, flood, emergency.';else if(l.indexOf('market')!==-1||l.indexOf('sell')!==-1||l.indexOf('buy')!==-1)ans='Opening ETINE Market. Shop, farm, delivery.';else if(l.indexOf('hello')!==-1||l.indexOf('wɔgã')!==-1||l.indexOf('woezɔ')!==-1)ans='Wɔgã o! Welcome to ETINE Voice. From Nyagbo to the World.';else if(l.indexOf('weather')!==-1||l.indexOf('rain')!==-1)ans='For weather, open ETINE Life. It shows live rain, soil, fire for your town.';else if(l.indexOf('thank')!==-1)ans='You are welcome. ETINE is here for you.';else ans='I heard: '+s+'. Say Life, Safe, Market, or Hello.';document.getElementById('voiceAnswer').textContent=ans;etineSpeak(ans);if(l.indexOf('life')!==-1)setTimeout(function(){location.href='life.html';},1500);else if(l.indexOf('safe')!==-1)setTimeout(function(){location.href='safe.html';},1500);else if(l.indexOf('market')!==-1)setTimeout(function(){location.href='market.html';},1500);}
+function etineVoiceLearn(w){var m={hello:'Hello = Wɔgã o',thank:'Thank you = Akpe',water:'Water = Tsi',farm:'Farm = Agble',fire:'Fire = Dzo',rain:'Rain = Tsidzadza'};var a=m[w]||w;document.getElementById('voiceAnswer').textContent='📖 '+a;etineSpeak(a);}
+</script>
+</head>
+<body>
+<div class="etime-live-header">
+<div style="display:flex;justify-content:space-between;align-items:center"><button class="back-btn" onclick="location.href='index.html'">← BACK</button><div class="head-logo">🎙️ ETINE <span>VOICE</span></div><button class="back-btn" onclick="etineSpeak('ETINE Voice. Talk, listen, learn.')">🔊</button></div>
+<p style="color:#ccc;font-size:12px">VOICE SPACE FOR EVERYBODY • TUTRUGBU • EWE • ENGLISH 🇬🇭</p>
+<div class="lang"><button class="active" onclick="etineSetLang('en-GH',this)">🇬🇧 ENGLISH</button><button onclick="etineSetLang('ewe',this)">🇬🇭 EWE</button><button onclick="etineSetLang('tutrugbu',this)">🇬🇭 TUTRUGBU</button></div>
+<div class="voice-space"><p id="voiceText">🎙️ PRESS THE BIG BUTTON AND TALK.<br>ETINE will listen and answer by voice.<br>Say: Life, Safe, Market, Hello, Weather, Thank you.</p><br><button class="voice-big" onclick="etineStartVoice()">🎙️<br>TALK</button><div id="voiceAnswer" class="result">ETINE is listening...</div></div>
+<div class="sec"><h2>🗣️ QUICK VOICE BUTTONS</h2><div class="grid2"><button class="mini" onclick="etineSpeak('Welcome to ETINE Voice. From Nyagbo to the World.')">👋 HELLO</button><button class="mini" onclick="etineSpeak('ETINE Life. Health, farm, weather.')">❤️ LIFE</button><button class="mini" onclick="etineSpeak('ETINE Safe. Fire, flood, emergency.')">🚨 SAFE</button><button class="mini" onclick="etineSpeak('ETINE Market. Shop, farm, delivery.')">🛒 MARKET</button></div></div>
+<div class="sec"><h2>📖 LEARN — TUTRUGBU / EWE / ENGLISH</h2><div class="grid2"><button class="mini" onclick="etineVoiceLearn('hello')">👋 HELLO</button><button class="mini" onclick="etineVoiceLearn('thank')">🙏 THANK YOU</button><button class="mini" onclick="etineVoiceLearn('water')">💧 WATER</button><button class="mini" onclick="etineVoiceLearn('farm')">🌱 FARM</button><button class="mini" onclick="etineVoiceLearn('fire')">🔥 FIRE</button><button class="mini" onclick="etineVoiceLearn('rain')">🌧️ RAIN</button></div></div>
+<div class="sec"><h2>📢 LEAVE A VOICE MESSAGE FOR THE TOWN</h2><p style="font-size:13px;color:#ccc">Press TALK and say your message. Then share it on WhatsApp to your town group.</p><button class="btn" onclick="etineStartVoice()">🎙️ LEAVE VOICE MESSAGE →</button></div>
+<div class="footer-links"><a href="index.html">🏠 HOME</a><a href="life.html">❤️ LIFE</a><a href="safe.html">🚨 SAFE</a><a href="market.html">🛒 MARKET</a></div>
+<div class="footer">ETINE AI LABORATORIES • From Nyagbo to the World • © 2026</div>
+</div>
+</body>
+</html>
