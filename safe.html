@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ETINE SAFE | Disaster + Emergency | ETINE AI</title>
+<meta name="description" content="ETINE SAFE. Fire, flood, emergency, nearest hospital, I need help. Nyagbo Ghana.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#000;padding:15px;font-family:Arial,sans-serif;color:#fff}
+.etime-live-header{max-width:1100px;margin:20px auto 14px;border-radius:25px;background:#021a1a;padding:20px;text-align:center;border:3px solid #ff2d2d;box-shadow:0 0 20px #ff2d2d}
+.head-logo{font-size:28px;font-weight:900}.head-logo span{color:#ff2d2d}
+.back-btn{background:#ff2d2d;color:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:900;cursor:pointer}
+.voice-space{background:#000;border:2px solid #ff2d2d;border-radius:16px;padding:12px;margin:14px 0;text-align:center}
+.voice-space p{font-size:13px;line-height:1.6}.voice-big{background:#ff2d2d;color:#fff;border:none;padding:12px 18px;border-radius:20px;font-weight:900;cursor:pointer;font-size:15px}
+.help-big{background:#ff2d2d;color:#fff;border:3px solid #fff;width:100%;padding:20px;border-radius:16px;font-weight:900;font-size:20px;cursor:pointer;box-shadow:0 0 20px #ff2d2d}
+.sec{background:#021a1a;border:2px solid #ff2d2d;border-radius:16px;padding:14px;margin:14px 0}
+.sec h2{color:#ff8080;font-size:18px;margin:0 0 10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mini{background:#7a0000;color:#fff;border:2px solid #ff2d2d;padding:12px;border-radius:12px;font-weight:900;cursor:pointer;text-align:center}
+.btn{width:100%;background:#ff2d2d;color:#fff;border:none;padding:13px;border-radius:12px;font-weight:900;cursor:pointer}
+.result{background:#000;border:1px solid #ff2d2d;border-radius:10px;padding:12px;margin-top:10px;font-size:14px;line-height:1.6}
+.footer-links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}.footer-links a{background:#7a0000;color:#fff;padding:10px 14px;border-radius:12px;text-decoration:none;font-weight:900;font-size:13px}
+.footer{text-align:center;font-size:11px;color:#888;margin-top:12px}
+</style>
+<script>
+function etineSpeak(t){try{var u=new SpeechSynthesisUtterance(t);u.lang='en-GH';speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function etineStartVoice(){var p=document.getElementById('voiceText');if(p)p.textContent='Listening... Say: Fire, Flood, Hospital, I need help.';etineSpeak('I am listening. Say Fire, Flood, Hospital, or I need help.');try{var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;var r=new SR();r.lang='en-GH';r.onresult=function(e){var s=e.results[0][0].transcript.toLowerCase();if(p)p.textContent='You said: '+s;if(s.indexOf('fire')!==-1)etineSafeCheck('fire');else if(s.indexOf('flood')!==-1||s.indexOf('rain')!==-1)etineSafeCheck('flood');else if(s.indexOf('hospital')!==-1)etineSafeCheck('hospital');else if(s.indexOf('help')!==-1)etineNeedHelp();else etineSpeak('I heard '+s+'. Say Fire, Flood, Hospital, or I need help.');};r.start();}catch(e){}}
+function etineSafeCheck(type){var r=document.getElementById('safeResult');var m='';if(type==='fire')m='🔥 FIRE — Check fire.html for live fire risk. No burn bush. Keep water near. If fire is big, move away fast and call for help.';else if(type==='flood')m='🌧️ FLOOD — Move to high ground. Do NOT cross running water. Keep children and animals safe.';else if(type==='hospital')m='🏥 NEAREST HOSPITAL — Go to nearest hospital / clinic in Hohoe / Nyagbo area. If emergency, call family + chief + hospital now. Share your location on WhatsApp.';r.textContent=m;etineSpeak(m);}
+function etineNeedHelp(){var name=prompt('Your name?');var town=prompt('Your town? SROE / FIAFE / GAGBEFE / ANYIGBE / KONDA / ODUMASE');var msg='🚨 I NEED HELP — '+ (name||'ETINE User') +' — Town: '+(town||'Nyagbo')+' — Please call me. From ETINE SAFE.';document.getElementById('safeResult').textContent=msg+' — Copied. Now share it on WhatsApp to family + chief.';try{navigator.clipboard.writeText(msg);}catch(e){}var wa='https://wa.me/?text='+encodeURIComponent(msg);window.open(wa,'_blank');etineSpeak('Help message ready. Share it on WhatsApp now.');}
+async function etineSafeLive(){try{var w=await fetch('https://api.open-meteo.com/v1/forecast?latitude=6.60&longitude=0.44&current=temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation&timezone=Africa%2FAccra').then(function(r){return r.json();});document.getElementById('safeResult').textContent='LIVE SROE — Temp '+w.current.temperature_2m+'°C • Hum '+w.current.relative_humidity_2m+'% • Wind '+w.current.wind_speed_10m+' km/h • Updated '+new Date().toLocaleTimeString('en-GB')+' GMT';}catch(e){document.getElementById('safeResult').textContent='Live data no load — check network.';}}
+document.addEventListener('DOMContentLoaded',function(){etineSafeLive();});
+</script>
+</head>
+<body>
+<div class="etime-live-header">
+<div style="display:flex;justify-content:space-between;align-items:center"><button class="back-btn" onclick="location.href='index.html'">← BACK</button><div class="head-logo">🚨 ETINE <span>SAFE</span></div><button class="back-btn" onclick="etineSpeak('ETINE Safe. Fire, flood, emergency.')">🔊</button></div>
+<p style="color:#ccc;font-size:12px">DISASTER + EMERGENCY • NYAGBO TO THE WORLD 🇬🇭</p>
+<div class="voice-space"><p id="voiceText">🎙️ VOICE SPACE — SAFE — Press and talk: “Fire” / “Flood” / “Hospital” / “I need help”</p><button class="voice-big" onclick="etineStartVoice()">🎙️ PRESS TO TALK</button></div>
+<button class="help-big" onclick="etineNeedHelp()">🚨 I NEED HELP — TAP NOW</button>
+<div class="sec"><h2>🚨 WHAT IS HAPPENING?</h2><div class="grid2"><button class="mini" onclick="etineSafeCheck('fire')">🔥 FIRE</button><button class="mini" onclick="etineSafeCheck('flood')">🌧️ FLOOD</button><button class="mini" onclick="etineSafeCheck('hospital')">🏥 HOSPITAL</button><button class="mini" onclick="etineNeedHelp()">📍 SHARE LOCATION</button></div><div id="safeResult" class="result">Tap Fire, Flood, Hospital, or I Need Help.</div><button class="btn" style="margin-top:10px" onclick="etineSafeLive()">🔄 REFRESH LIVE SAFE DATA</button></div>
+<div class="sec"><h2>🔥 LIVE FIRE RISK — QUICK</h2><p style="font-size:13px;color:#ccc">Full breakdown is in FIRE page. This is quick check.</p><button class="btn" onclick="location.href='fire.html'">🔥 OPEN FULL FIRE PAGE →</button></div>
+<div class="sec"><h2>📞 EMERGENCY CONTACTS</h2><p style="font-size:14px;line-height:1.8">• Family — call your family first<br>• Chief / Town Elder — call your chief<br>• Hospital / Clinic — go now if danger<br>• Share your location on WhatsApp from the I NEED HELP button</p></div>
+<div class="footer-links"><a href="index.html">🏠 HOME</a><a href="life.html">❤️ LIFE</a><a href="market.html">🛒 MARKET</a><a href="voice.html">🎙️ VOICE</a></div>
+<div class="footer">ETINE AI LABORATORIES • From Nyagbo to the World • © 2026</div>
+</div>
+</body>
+</html>
